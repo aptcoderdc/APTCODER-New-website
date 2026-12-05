@@ -63,13 +63,13 @@ describe("footer links", () => {
     }
   });
 
-  it("names the company and links its three brands' sites in the bottom line", () => {
+  it("ends with the company's brands, each linked to its site", () => {
     withProviders(<Footer navigate={vi.fn()} />);
-    expect(screen.getByText(/A brand of SNN EDUWORLD Private Limited/)).toBeInTheDocument();
+    expect(screen.getByText(/SNN Eduworld Pvt Ltd brands:/)).toBeInTheDocument();
     for (const [name, href] of [
-      [/APTCODER, aptcoder\.com/, "https://aptcoder.com/"],
-      [/Kaushal Hub, kaushalhub\.in/, "https://kaushalhub.in/"],
-      [/Edubate, edubate\.in/, "https://www.edubate.in/"],
+      [/^APTCODER \(aptcoder\.com/, "https://aptcoder.com/"],
+      [/^Kaushal Hub \(kaushalhub\.in/, "https://kaushalhub.in/"],
+      [/^Edubate \(edubate\.in/, "https://www.edubate.in/"],
     ] as const) {
       const link = screen.getByRole("link", { name });
       expect(link).toHaveAttribute("href", href);

@@ -5,7 +5,7 @@ import { CODELY_PORTAL_URL } from "../data/contact";
 import { useLanguage } from "./LanguageContext";
 import AptcoderLogo from "./AptcoderLogo";
 import SocialLinks from "./SocialLinks";
-import { GROUP_COMPANY, groupBrands } from "../data/groupBrands";
+import { GROUP_COMPANY_SHORT, groupBrands } from "../data/groupBrands";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -203,30 +203,25 @@ export default function Footer({ navigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col gap-2 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:text-left">
+        <div className="mt-12 pt-8 border-t border-gray-800 text-center sm:text-left">
           <p className="text-gray-500 text-sm">
             © {new Date().getFullYear()} APTCODER. All rights reserved.
           </p>
-          {/* The company and its brands: a quiet line, mainly so search engines connect the sites. */}
-          <p className="text-gray-500 text-xs leading-relaxed">
-            {/* Phones: the company on one line, the three sites on the next. */}
-            <span className="block sm:inline">A brand of {GROUP_COMPANY}</span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              {" "}
-              ·{" "}
-            </span>
-            <span className="sr-only">. </span>
+          {/* The company's brands, last and quiet: mainly so search engines connect the sites. */}
+          <p className="mt-3 text-gray-500 text-xs leading-relaxed">
+            {/* Phones: the company on its own line, so the three names stay together. */}
+            <span className="block sm:inline">{GROUP_COMPANY_SHORT} brands: </span>
             {groupBrands.map((brand, i) => (
-              <span key={brand.domain}>
+              <span key={brand.domain} className="whitespace-nowrap">
                 {i > 0 && <span aria-hidden="true"> · </span>}
                 <a
                   href={brand.url}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${brand.name}, ${brand.domain} (opens in a new tab)`}
+                  aria-label={`${brand.name} (${brand.domain}, opens in a new tab)`}
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  {brand.domain}
+                  {brand.name}
                 </a>
               </span>
             ))}

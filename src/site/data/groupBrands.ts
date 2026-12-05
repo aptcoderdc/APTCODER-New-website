@@ -3,6 +3,8 @@
  * structured data, so search engines can connect the three sites to one company.
  */
 export const GROUP_COMPANY = "SNN EDUWORLD Private Limited";
+/** How the company is named in the footer line. */
+export const GROUP_COMPANY_SHORT = "SNN Eduworld Pvt Ltd";
 
 export const groupBrands = [
   { name: "APTCODER", domain: "aptcoder.com", url: "https://aptcoder.com/" },
