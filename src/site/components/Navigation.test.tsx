@@ -63,6 +63,20 @@ describe("footer links", () => {
     }
   });
 
+  it("names the company and links its three brands' sites in the bottom line", () => {
+    withProviders(<Footer navigate={vi.fn()} />);
+    expect(screen.getByText(/A brand of SNN EDUWORLD Private Limited/)).toBeInTheDocument();
+    for (const [name, href] of [
+      [/APTCODER, aptcoder\.com/, "https://aptcoder.com/"],
+      [/Kaushal Hub, kaushalhub\.in/, "https://kaushalhub.in/"],
+      [/Edubate, edubate\.in/, "https://www.edubate.in/"],
+    ] as const) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+
   it("has no placeholder links and no association line", () => {
     const { container } = withProviders(<Footer navigate={vi.fn()} />);
     for (const a of container.querySelectorAll("a"))

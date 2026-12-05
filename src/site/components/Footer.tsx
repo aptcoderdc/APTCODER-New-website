@@ -5,6 +5,7 @@ import { CODELY_PORTAL_URL } from "../data/contact";
 import { useLanguage } from "./LanguageContext";
 import AptcoderLogo from "./AptcoderLogo";
 import SocialLinks from "./SocialLinks";
+import { GROUP_COMPANY, groupBrands } from "../data/groupBrands";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -202,9 +203,33 @@ export default function Footer({ navigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-800">
-          <p className="text-gray-500 text-sm text-center sm:text-left">
+        <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col gap-2 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:text-left">
+          <p className="text-gray-500 text-sm">
             © {new Date().getFullYear()} APTCODER. All rights reserved.
+          </p>
+          {/* The company and its brands: a quiet line, mainly so search engines connect the sites. */}
+          <p className="text-gray-500 text-xs leading-relaxed">
+            {/* Phones: the company on one line, the three sites on the next. */}
+            <span className="block sm:inline">A brand of {GROUP_COMPANY}</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              {" "}
+              ·{" "}
+            </span>
+            <span className="sr-only">. </span>
+            {groupBrands.map((brand, i) => (
+              <span key={brand.domain}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <a
+                  href={brand.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${brand.name}, ${brand.domain} (opens in a new tab)`}
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  {brand.domain}
+                </a>
+              </span>
+            ))}
           </p>
         </div>
       </div>

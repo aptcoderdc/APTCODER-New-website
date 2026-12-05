@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { absoluteUrl, pageHead, SITE_URL } from "./seo";
+import { absoluteUrl, organizationJsonLd, pageHead, SITE_URL } from "./seo";
 import { catalogueCourses } from "./data/courseCatalogue";
 import { courseHead } from "@/routes/courses/$slug";
 import { sitePages } from "../../scripts/site-pages.mjs";
@@ -40,6 +40,21 @@ describe("page head tags", () => {
     expect(script?.type).toBe("application/ld+json");
     expect(script?.children).not.toContain("</script>");
     expect(JSON.parse(script!.children).name).toBe("</script><b>");
+  });
+});
+
+describe("organisation structured data", () => {
+  it("names SNN EDUWORLD as the parent company, with its three brands", () => {
+    const parent = organizationJsonLd()["parentOrganization"] as {
+      name: string;
+      subOrganization: { name: string; url: string }[];
+    };
+    expect(parent.name).toBe("SNN EDUWORLD Private Limited");
+    expect(parent.subOrganization.map((brand) => brand.url)).toEqual([
+      "https://aptcoder.com/",
+      "https://kaushalhub.in/",
+      "https://www.edubate.in/",
+    ]);
   });
 });
 

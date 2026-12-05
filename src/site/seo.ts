@@ -1,5 +1,6 @@
 import site from "./data/site.json";
 import { CONTACT_EMAIL, CONTACT_PHONE, OFFICE_ADDRESS_LINES, socialLinks } from "./data/contact";
+import { GROUP_COMPANY, groupBrands } from "./data/groupBrands";
 
 /**
  * Search-engine and link-preview tags for every page, built in one place so each page gets the
@@ -114,6 +115,16 @@ export function organizationJsonLd(): JsonLd {
       addressCountry: "IN",
     },
     sameAs: socialLinks.map((link) => link.url),
+    // The company behind APTCODER, with its brands (each its own site).
+    parentOrganization: {
+      "@type": "Organization",
+      name: GROUP_COMPANY,
+      subOrganization: groupBrands.map((brand) => ({
+        "@type": "Organization",
+        name: brand.name,
+        url: brand.url,
+      })),
+    },
   };
 }
 
