@@ -95,7 +95,10 @@
         tinyText: tinyText.length,
         smallTargets: smallTargets.length,
         screens: +(doc.documentElement.scrollHeight / 800).toFixed(1),
-        details: { tinyText: [...new Set(tinyText)].slice(0, 8), smallTargets: smallTargets.slice(0, 8) },
+        details: {
+          tinyText: [...new Set(tinyText)].slice(0, 8),
+          smallTargets: smallTargets.slice(0, 8),
+        },
       });
       frame.remove();
     }

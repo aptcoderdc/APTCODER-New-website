@@ -57,6 +57,8 @@ describe("contact details", () => {
       expect(phone.getAttribute("href")).toBe(CONTACT_PHONE_HREF);
       const maps = container.querySelector<HTMLAnchorElement>(`a[href="${OFFICE_MAPS_URL}"]`)!;
       for (const line of OFFICE_ADDRESS_LINES) expect(maps.textContent).toContain(line);
+      expect(OFFICE_ADDRESS_LINES[0]).toBe("APTCODER");
+      expect(maps.textContent).not.toContain("BHARAT IMPACT");
       expect(maps.target).toBe("_blank");
       unmount();
     }

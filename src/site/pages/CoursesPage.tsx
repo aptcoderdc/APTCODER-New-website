@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Search, SlidersHorizontal, X } from "lucide-react";
+import { toast } from "sonner";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Sheet,
@@ -15,7 +16,6 @@ import {
   emptyCatalogueFilters,
   gradeOptions,
   getCatalogueOptionCount,
-  getCourseFacetValues,
   getFacetOptions,
   getGradeOptions,
   matchesCatalogueFilters,
@@ -28,6 +28,12 @@ import {
   type CourseRecord,
 } from "@/site/data/courseCatalogue";
 import { hasActiveCatalogueSearch, serializeCatalogueSearch } from "@/site/data/catalogueSearch";
+import {
+  countActiveSheetFilters,
+  emptyOptionMessage,
+  filterOptionLabel,
+  type SheetFilterKey,
+} from "@/site/data/catalogueFilterHints";
 import type { Page } from "../page";
 
 interface Props {
@@ -36,13 +42,8 @@ interface Props {
   navigate: (page: Page) => void;
 }
 
-/** Sidebar groups. Subjects are chosen in the subject bar above the results, not here. */
-type FilterKey = Exclude<CatalogueFilterKey, "subjects">;
+type FilterKey = SheetFilterKey;
 type FilterValue = CatalogueFilterValue;
-
-function filterOptionLabel(key: FilterKey, value: FilterValue): string {
-  return key === "models" ? String(value).replace(/\s*\([^)]*\)/g, "") : String(value);
-}
 
 function filterKeyLabel(key: FilterKey): string {
   return {
@@ -86,6 +87,16 @@ function FilterGroup({
           const label = filterOptionLabel(filterKey, option);
           const id = `${filterKey}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}${chips ? "-chip" : ""}`;
           const isSelected = selected.includes(option);
+          // Options with no matching course stay visible and tappable (solid grey); picking one
+          // explains why instead of filtering down to an empty list.
+          const isEmpty = count === 0 && !isSelected;
+          const pick = (checked: boolean) => {
+            if (isEmpty) {
+              toast(emptyOptionMessage(filterKey, option), { id: `empty-${id}` });
+              return;
+            }
+            onChange(filterKey, option, checked);
+          };
           if (chips)
             return (
               <label
@@ -94,18 +105,18 @@ function FilterGroup({
                 className={`flex min-h-12 flex-col items-center justify-center rounded-xl border text-sm font-bold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#E8401C] ${
                   isSelected
                     ? "border-[#E8401C] bg-[#FFF5F2] text-[#E8401C]"
-                    : count
-                      ? "cursor-pointer border-gray-200 text-gray-800"
-                      : "cursor-not-allowed border-gray-100 text-gray-300"
+                    : isEmpty
+                      ? "cursor-pointer border-gray-200 bg-gray-100 text-gray-400"
+                      : "cursor-pointer border-gray-200 text-gray-800"
                 }`}
+                data-empty={isEmpty || undefined}
               >
                 <input
                   type="checkbox"
                   id={id}
                   className="sr-only"
                   checked={isSelected}
-                  disabled={count === 0 && !isSelected}
-                  onChange={(event) => onChange(filterKey, option, event.target.checked)}
+                  onChange={(event) => pick(event.target.checked)}
                 />
                 <span>{label}</span>
                 <span className="text-[11px] font-medium tabular-nums opacity-70">{count}</span>
@@ -115,13 +126,14 @@ function FilterGroup({
             <label
               key={label}
               htmlFor={id}
-              className={`flex min-h-11 items-center gap-2 text-sm lg:min-h-8 ${count ? "cursor-pointer text-gray-700" : "cursor-not-allowed text-gray-400"}`}
+              className={`flex min-h-11 cursor-pointer items-center gap-2 text-sm lg:min-h-8 ${isEmpty ? "text-gray-400" : "text-gray-700"}`}
+              data-empty={isEmpty || undefined}
             >
               <Checkbox
                 id={id}
-                checked={selected.includes(option)}
-                disabled={count === 0 && !selected.includes(option)}
-                onCheckedChange={(checked) => onChange(filterKey, option, checked === true)}
+                checked={isSelected}
+                className={isEmpty ? "border-gray-300 bg-gray-200" : undefined}
+                onCheckedChange={(checked) => pick(checked === true)}
               />
               <span className="flex-1">{label}</span>
               <span className="text-xs tabular-nums">{count}</span>
@@ -153,16 +165,13 @@ export function FilterPanel({
     onChange({ ...filters, [key]: next } as CatalogueFilters);
   };
 
-  // Options come from the courses in the chosen subjects (all courses when none is chosen), so
-  // a group only lists values those courses actually have. Selected values always stay visible
-  // so they can be removed, e.g. after choosing a subject that does not use them.
-  const scopedCourses = courses.filter(
-    (course) =>
-      filters.subjects.length === 0 ||
-      getCourseFacetValues(course, "subjects").some((subject) =>
-        filters.subjects.includes(subject),
-      ),
-  );
+  // Every group always lists the full master list of values in the catalogue, so options never
+  // disappear when a subject or another filter is chosen; options no course matches right now
+  // show a 0 count in grey. Selected values always stay visible so they can be removed.
+  const gradeOptions = getGradeOptions(courses);
+  const modelOptions = getFacetOptions(courses, "models");
+  const languageOptions = getFacetOptions(courses, "languages");
+  const programTypeOptions = getFacetOptions(courses, "programTypes");
   const withSelected = <T extends FilterValue>(options: T[], selected: readonly T[]): T[] => [
     ...options,
     ...selected.filter((value) => !options.includes(value)),
@@ -171,22 +180,22 @@ export function FilterPanel({
     {
       title: "Learning Model",
       key: "models",
-      options: withSelected(getFacetOptions(scopedCourses, "models"), filters.models),
+      options: withSelected(modelOptions, filters.models),
     },
     {
       title: "Grade",
       key: "grades",
-      options: withSelected(getGradeOptions(scopedCourses), filters.grades),
+      options: withSelected(gradeOptions, filters.grades),
     },
     {
       title: "Language",
       key: "languages",
-      options: withSelected(getFacetOptions(scopedCourses, "languages"), filters.languages),
+      options: withSelected(languageOptions, filters.languages),
     },
     {
       title: "Program Type",
       key: "programTypes",
-      options: withSelected(getFacetOptions(scopedCourses, "programTypes"), filters.programTypes),
+      options: withSelected(programTypeOptions, filters.programTypes),
     },
   ];
 
@@ -223,6 +232,7 @@ export function FilterPanel({
 
 export default function CoursesPage({ filters, onFiltersChange, navigate }: Props) {
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const activeSheetFilters = countActiveSheetFilters(filters);
   const [visibleCount, setVisibleCount] = useState(12);
 
   // Choosing other subjects starts the list at the first page again.
@@ -372,8 +382,20 @@ export default function CoursesPage({ filters, onFiltersChange, navigate }: Prop
                 type="button"
                 onClick={() => setFilterSheetOpen(true)}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-200 px-4 text-sm font-semibold text-gray-800 lg:hidden"
+                aria-label={
+                  activeSheetFilters ? `Filters, ${activeSheetFilters} active` : undefined
+                }
               >
                 <SlidersHorizontal aria-hidden="true" className="h-4 w-4" /> Filters
+                {activeSheetFilters > 0 && (
+                  <span
+                    aria-hidden="true"
+                    data-testid="active-filter-count"
+                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E8401C] px-1.5 text-xs font-bold tabular-nums text-white"
+                  >
+                    {activeSheetFilters}
+                  </span>
+                )}
               </button>
               {/* Only the options scroll; the footer stays pinned so the button (with the live
                   result count, as filters apply as soon as they are ticked) is always in reach. */}
@@ -456,7 +478,9 @@ export default function CoursesPage({ filters, onFiltersChange, navigate }: Prop
           <div>
             {results.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {/* Two cards per row up to 1280px (next to the filter sidebar), so both card buttons fit
+                    on one line; three from 1280px. */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                   {results.slice(0, visibleCount).map((course) => (
                     <CourseCard key={course.id} course={course} />
                   ))}

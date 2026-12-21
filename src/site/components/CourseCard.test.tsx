@@ -34,11 +34,12 @@ function fixture(overrides: Partial<CourseRecord> = {}): CourseRecord {
     learningModel: "Live",
     level: "Easy",
     language: "English",
-    lessons: 8,
+    lessons: 20,
+    plannedSessions: 20,
     gradeFrom: 4,
     gradeTo: 6,
     ageGroup: "10-13 years",
-    duration: "12 weeks",
+    duration: "6 Months",
     shortDescription: "A test description.",
     overview: "Test-only overview.",
     learningOutcomes: ["Build", "Create", "Debug", "Share"],
@@ -59,10 +60,14 @@ describe("CourseCard", () => {
     );
     expect(screen.getByRole("img", { name: "Approved test course" })).toBeInTheDocument();
     expect(screen.getByText("Grade 4–6")).toBeInTheDocument();
-    expect(screen.getByText("10-13 years")).toBeInTheDocument();
-    expect(screen.getByText("Camp")).toBeInTheDocument();
-    expect(screen.getByText("8 lessons")).toBeInTheDocument();
-    expect(screen.getByText("Python")).toBeInTheDocument();
+    // The age group is no longer shown on cards.
+    expect(screen.queryByText("10-13 years")).not.toBeInTheDocument();
+    expect(screen.getByText("20 lessons")).toBeInTheDocument();
+    expect(screen.getByText("English")).toBeInTheDocument();
+    // Subject, program type and duration are no longer shown on cards.
+    expect(screen.queryByText("Python")).toBeNull();
+    expect(screen.queryByText("Camp")).toBeNull();
+    expect(screen.queryByText("6 Months")).toBeNull();
     expect(screen.getByText("View Course")).toBeInTheDocument();
   });
 
@@ -92,7 +97,6 @@ describe("CourseCard", () => {
       />,
     );
 
-    expect(screen.getByText("Python")).toBeInTheDocument();
     expect(screen.getByText("Approved test course")).toBeInTheDocument();
     expect(screen.queryByText("Not specified")).not.toBeInTheDocument();
     expect(screen.queryByText("ALTS (meaning to confirm)")).not.toBeInTheDocument();
@@ -101,76 +105,74 @@ describe("CourseCard", () => {
   });
 });
 
-describe("CourseCard type label and level", () => {
-  it.each(["Course", "Camp", "Capstone"])("shows the orange %s label", (programType) => {
+describe("CourseCard labels", () => {
+  it.each(["Course", "Camp", "Capstone"])("no longer shows a %s label", (programType) => {
     render(<CourseCard course={fixture({ programType })} />);
-    const label = screen.getByText(programType);
-    expect(label.className).toContain("text-[#E8401C]");
+    expect(screen.queryByText(programType)).toBeNull();
   });
 
-  it("shows the Live Level for live courses and the difficulty for the rest", () => {
-    const { unmount } = render(
-      <CourseCard
-        course={fixture({ learningModel: "Live", liveLevel: "Level 3", level: "Hard" })}
-      />,
-    );
-    expect(screen.getByText("Level 3")).toBeInTheDocument();
-    expect(screen.queryByText("Hard")).toBeNull();
-    unmount();
-    render(
-      <CourseCard
-        course={fixture({
-          learningModel: "Self Learning (SL)",
-          level: "Very Easy",
-          liveLevel: null,
-        })}
-      />,
-    );
-    expect(screen.getByText("Very Easy")).toBeInTheDocument();
-    expect(screen.queryByText("VE")).toBeNull();
+  it("no longer shows the subject label above the title", () => {
+    render(<CourseCard course={fixture({ subject: "Coding" })} />);
+    expect(screen.queryByText("Coding")).toBeNull();
   });
 });
 
-describe("CourseCard detail slots", () => {
-  const slots = (container: HTMLElement) =>
-    [...container.querySelectorAll("dl > div")].map(
-      (slot) => slot.querySelector("dd")?.textContent ?? "",
-    );
+describe("CourseCard details and actions", () => {
+  const details = (container: HTMLElement) =>
+    [...container.querySelectorAll("dl > div")].map((item) => ({
+      label: item.querySelector("dt")?.textContent,
+      value: item.querySelector("dd")?.textContent,
+    }));
 
-  it("keeps age group on the left and duration on the right", () => {
-    const { container } = render(<CourseCard course={fixture()} />);
-    expect(slots(container).slice(0, 2)).toEqual(["10-13 years", "12 weeks"]);
-  });
-
-  it("keeps level on the left and language on the right", () => {
+  it("shows only language and lessons, on one line", () => {
     const { container } = render(
-      <CourseCard
-        course={fixture({
-          learningModel: "Self Learning (SL)",
-          level: "Moderate",
-          language: "Hindi",
-        })}
-      />,
+      <CourseCard course={fixture({ language: "English", lessons: 20, level: "Moderate" })} />,
     );
-    expect(slots(container).slice(2, 4)).toEqual(["Moderate", "Hindi"]);
+    expect(details(container)).toEqual([
+      { label: "Language", value: "English" },
+      { label: "Lessons", value: "20 lessons" },
+    ]);
+    expect(container.querySelectorAll("dl")).toHaveLength(1);
+    expect(container.querySelector("dl")!.className).toContain("flex-nowrap");
+    expect(screen.queryByText("6 Months")).toBeNull();
+    expect(screen.queryByText("Moderate")).toBeNull();
   });
 
-  it("keeps language on the right even when there is no level", () => {
+  it.each(["Course", "Camp", "Capstone"])("shows lessons on every %s card", (programType) => {
     const { container } = render(
-      <CourseCard
-        course={fixture({
-          learningModel: "Not specified",
-          level: "Not specified",
-          language: "English",
-        })}
-      />,
+      <CourseCard course={fixture({ programType, lessons: 5, duration: "1 Week" })} />,
     );
-    expect(slots(container).slice(2, 4)).toEqual(["", "English"]);
+    expect(details(container).map((d) => d.value)).toContain("5 lessons");
+    expect(screen.queryByText("1 Week")).toBeNull();
   });
 
-  it("puts the details above the button, never after it", () => {
-    const { container } = render(<CourseCard course={fixture()} />);
-    const footer = container.querySelector("dl")!.parentElement!;
-    expect(footer.lastElementChild?.textContent).toContain("View Course");
+  it("leaves out unknown language or lessons", () => {
+    const { container } = render(
+      <CourseCard course={fixture({ language: "Not specified", lessons: 12 })} />,
+    );
+    expect(details(container)).toEqual([{ label: "Lessons", value: "12 lessons" }]);
+  });
+
+  it("shows the price, or a free trial cue when there is none", () => {
+    const { unmount } = render(
+      <CourseCard course={fixture({ priceDisplay: "₹19,000", priceAmount: 19000 })} />,
+    );
+    expect(screen.getByText("₹19,000")).toBeInTheDocument();
+    expect(screen.queryByText("Free trial class available")).toBeNull();
+    unmount();
+    render(<CourseCard course={fixture({ priceDisplay: null })} />);
+    expect(screen.getByText("Free trial class available")).toBeInTheDocument();
+  });
+
+  it("puts Book Free Trial and View Course side by side, outside the course link", () => {
+    render(<CourseCard course={fixture()} />);
+    const trial = screen.getByRole("button", {
+      name: "Book a free trial class for Approved test course",
+    });
+    const view = screen.getByText("View Course");
+    expect(trial.closest("a")).toBeNull();
+    expect(trial.parentElement).toBe(view.parentElement);
+    expect(trial.parentElement!.className).toContain("grid-cols-2");
+    expect(trial.className).toContain("whitespace-nowrap");
   });
 });

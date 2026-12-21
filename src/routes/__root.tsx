@@ -8,10 +8,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Navbar from "@/site/components/Navbar";
 import Footer from "@/site/components/Footer";
 import WhatsAppButton from "@/site/components/WhatsAppButton";
+import { Toaster } from "@/components/ui/sonner";
 import SectionScroller from "@/site/components/SectionScroller";
 import { KccJoinProvider } from "@/site/components/kcc/KccContext";
 import { FreeClassProvider } from "@/site/components/freeClass/FreeClassContext";
@@ -24,6 +25,7 @@ import { useLocation } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 import { assetUrl } from "@/site/assetUrl";
 import site from "@/site/data/site.json";
+import { isChunkLoadError, listenForStaleChunks, reloadForNewVersion } from "@/site/chunkReload";
 
 function NotFoundComponent() {
   return (
@@ -48,8 +50,32 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
   const router = useRouter();
+  // A page file from an earlier build (after a deploy): reload to get the current site instead
+  // of showing an error. src/site/chunkReload.ts explains why.
+  const staleBuild = isChunkLoadError(error);
+  const [reloading, setReloading] = useState(staleBuild);
+  useEffect(() => {
+    if (!staleBuild) {
+      console.error(error);
+      return;
+    }
+    if (!reloadForNewVersion()) {
+      console.error(error);
+      setReloading(false);
+    }
+  }, [error, staleBuild]);
+
+  if (reloading) {
+    return (
+      <div
+        role="status"
+        className="flex min-h-screen items-center justify-center bg-background px-4 text-sm text-muted-foreground"
+      >
+        Loading the latest version…
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -63,6 +89,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
+              // The router keeps a failed page-file import, so only a full reload helps then.
+              if (staleBuild) {
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}
@@ -120,7 +151,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         sizes: "192x192",
       },
       { rel: "manifest", href: assetUrl("/site.webmanifest") },
-      { rel: "apple-touch-icon", href: assetUrl("/images/brand/apple-touch-icon.png?v=2"), sizes: "180x180" },
+      {
+        rel: "apple-touch-icon",
+        href: assetUrl("/images/brand/apple-touch-icon.png?v=2"),
+        sizes: "180x180",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -152,6 +187,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // After a deploy, reload instead of failing when an old page file is gone.
+  useEffect(() => listenForStaleChunks(), []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -176,16 +213,18 @@ function SiteLayout() {
   if (pathname === pagePaths.privacy || pathname === pagePaths.terms) return <Outlet />;
   return (
     <KccJoinProvider>
-    <FreeClassProvider>
-    <div className="min-h-screen bg-white">
-      <SectionScroller />
-      <Navbar currentPage={current} navigate={navigate} />
-      <Outlet />
-      <Footer navigate={navigate} />
-      {/* Global: appears on every route; pages must not add their own. */}
-      <WhatsAppButton />
-    </div>
-    </FreeClassProvider>
+      <FreeClassProvider>
+        <div className="min-h-screen bg-white">
+          <SectionScroller />
+          <Navbar currentPage={current} navigate={navigate} />
+          <Outlet />
+          <Footer navigate={navigate} />
+          {/* Global: appears on every route; pages must not add their own. */}
+          <WhatsAppButton />
+          {/* Global toasts (e.g. catalogue filter hints, course registration). */}
+          <Toaster position="top-center" closeButton />
+        </div>
+      </FreeClassProvider>
     </KccJoinProvider>
   );
 }

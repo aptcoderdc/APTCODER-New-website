@@ -37,10 +37,21 @@ something here conflicts with a new request.
 
 ## Course catalogue
 - Source: `docs/Course_Catalogue_Website.xlsx`, sheet "Course Master (2)", with allowed values in
-  "Lists (2)". `scripts/sync-course-catalogue.py` regenerates
-  `src/site/data/courseCatalogue.generated.json`, checks every value against Lists (2) and fails on
-  anything unexpected; `scripts/test_sync_course_catalogue.py` tests it. So far the workbook has been
-  treated as read-only input.
+  "Lists (2)" (or "Lists" if there is no "Lists (2)"). Its "Live Level" column (called "Level" on
+  older sheets; both are accepted) is checked against Lists' "Live Level" column.
+  `scripts/sync-course-catalogue.py` opens it read-only, regenerates
+  `src/site/data/courseCatalogue.generated.json`, checks every value against Lists and fails on
+  anything unexpected; `scripts/test_sync_course_catalogue.py` tests it. The workbook is read-only
+  input. `docs/Courses.xlsx` is an earlier workbook; nothing reads it any more.
+- Pricing comes from the same sheet: lessons, plannedSessions (must equal lessons),
+  ratePerSession, priceAmount/priceDisplay (sessions × rate must equal the price) and
+  extraSessionsPolicy. Pricing is shown on course cards and in the registration card's price
+  block (`CoursePriceSummary` in `src/site/components/CoursePricing.tsx`) only; there is no
+  "Pricing & Sessions" block. Cards show Language | Lessons, the price and two buttons on one
+  line (no subject, Course/Camp/Capstone label, duration or level). Course pages show
+  durations as "Up to …".
+- Short descriptions (≤120 characters) and overviews (80–120 words) live in
+  `src/site/data/courseDescriptions.json`, keyed by Record ID; the sync script merges them in.
 - Filters:
   - The horizontal subject bar on /courses is the Subject filter. It supports multi-select, and its
     order comes from `SUBJECT_BAR_ORDER` in `src/site/data/courseCatalogue.ts`. The URL form is
@@ -50,7 +61,7 @@ something here conflicts with a new request.
   - Difficulty/Level filters and the old category system were removed on purpose. Old
     `?category=` and `/courses/category/<slug>` links redirect to the matching subjects.
 - Grades can span several values; `formatCourseGrades` shows labels like "Grade 10–12". Cards show
-  age group and duration.
+  duration and language in the first detail row, level and lessons below (no age group).
 - The Vernatics courses (Robo Star/Orbit/Galaxy) are hand-added in
   `src/site/data/vernaticsCourses.ts`, not in the workbook.
 - Thumbnails:

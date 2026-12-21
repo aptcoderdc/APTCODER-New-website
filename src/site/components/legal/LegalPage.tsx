@@ -10,6 +10,8 @@ import { LEGAL_LAST_UPDATED, type LegalBlock, type LegalDocument } from "@/site/
  */
 
 /** Emails, www.aptcoder.com and [[privacy]] / [[terms]] become links. */
+// www.aptcoder.com currently answers HTTP 521, so its mentions link to the live site.
+const APTCODER_SITE_URL = "https://newweb.aptcoder.com/";
 const LINK_PATTERN =
   /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|www\.aptcoder\.com|\[\[privacy\]\]|\[\[terms\]\])/g;
 
@@ -35,7 +37,7 @@ function RichText({ text }: { text: string }) {
           );
         if (part === "www.aptcoder.com")
           return (
-            <a key={i} href="https://www.aptcoder.com" className={linkClass}>
+            <a key={i} href={APTCODER_SITE_URL} className={linkClass}>
               {part}
             </a>
           );

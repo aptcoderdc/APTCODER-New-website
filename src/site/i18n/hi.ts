@@ -36,7 +36,8 @@ export const hi: Record<string, string> = {
   "Website language": "वेबसाइट की भाषा",
   Language: "भाषा",
   "Search courses": "कोर्स खोजें",
-  "Sign In": "साइन इन",
+  "Student Login": "छात्र लॉगिन",
+  "Student Login / Sign Up": "छात्र लॉगिन / साइन अप",
   "Join for Free": "मुफ़्त जुड़ें",
   "Close menu": "मेन्यू बंद करें",
   "Open menu": "मेन्यू खोलें",
@@ -71,6 +72,7 @@ export const hi: Record<string, string> = {
     "आप जो पेज ढूँढ रहे हैं वह मौजूद नहीं है या हटा दिया गया है।",
   "Go home": "होम पर जाएँ",
   "This page didn't load": "यह पेज लोड नहीं हुआ",
+  "Loading the latest version…": "नया संस्करण लोड हो रहा है…",
   "Something went wrong on our end. You can try refreshing or head back home.":
     "हमारी ओर से कुछ गड़बड़ हो गई। आप पेज रिफ़्रेश कर सकते हैं या होम पर लौट सकते हैं।",
   "Try again": "फिर से कोशिश करें",
@@ -127,8 +129,7 @@ export const hi: Record<string, string> = {
   "Quiz Game": "क्विज़ गेम",
   "Block Coding": "ब्लॉक कोडिंग",
   "Build a strong foundation with visual code.": "विज़ुअल कोड के साथ मज़बूत नींव बनाएँ।",
-  "Bring game ideas to life with text-based code.":
-    "टेक्स्ट-आधारित कोड से गेम के विचारों को साकार करें।",
+  "Bring game ideas to life with text-based code.": "टेक्स्ट-आधारित कोड से गेम के विचारों को साकार करें।",
   Websites: "वेबसाइट",
   "Design and build interactive pages that share an idea.":
     "ऐसे इंटरैक्टिव पेज डिज़ाइन करें और बनाएँ जो कोई विचार साझा करें।",
@@ -224,8 +225,7 @@ export const hi: Record<string, string> = {
   LIVE: "लाइव",
   "Learn with an instructor in real time.": "इंस्ट्रक्टर के साथ रियल टाइम में सीखें।",
   "ASSISTED LEARNING": "असिस्टेड लर्निंग",
-  "Learn independently with support when needed.":
-    "स्वतंत्र रूप से सीखें, ज़रूरत पड़ने पर मदद के साथ।",
+  "Learn independently with support when needed.": "स्वतंत्र रूप से सीखें, ज़रूरत पड़ने पर मदद के साथ।",
   "SELF-LEARNING": "सेल्फ़-लर्निंग",
   "Learn at your own pace with recorded lessons and practice.":
     "रिकॉर्डेड पाठों और अभ्यास के साथ अपनी गति से सीखें।",
@@ -263,8 +263,7 @@ export const hi: Record<string, string> = {
   "What will my child actually learn?": "मेरा बच्चा असल में क्या सीखेगा?",
   "Children learn to think through problems, build working outcomes, test ideas and improve what they create.":
     "बच्चे समस्याओं पर सोचना, काम करने वाले नतीजे बनाना, विचारों को परखना और अपनी रचना को बेहतर बनाना सीखते हैं।",
-  "How do Live, Assisted and Self-Learning work?":
-    "लाइव, असिस्टेड और सेल्फ़-लर्निंग कैसे काम करते हैं?",
+  "How do Live, Assisted and Self-Learning work?": "लाइव, असिस्टेड और सेल्फ़-लर्निंग कैसे काम करते हैं?",
   "Live includes real-time instruction, Assisted combines independent learning with support, and Self-Learning uses recorded lessons and practice.":
     "लाइव में रियल-टाइम पढ़ाई होती है, असिस्टेड में स्वतंत्र पढ़ाई के साथ मदद मिलती है, और सेल्फ़-लर्निंग में रिकॉर्डेड पाठ और अभ्यास होते हैं।",
   "What is Vernatics?": "Vernatics क्या है?",
@@ -329,8 +328,7 @@ export const hi: Record<string, string> = {
   "APTCODER student": "APTCODER विद्यार्थी",
   "Class 8": "कक्षा 8",
   "Computer Teacher": "कंप्यूटर शिक्षक",
-  "A parent shares their child’s APTCODER journey":
-    "एक अभिभावक अपने बच्चे का APTCODER सफ़र साझा करते हैं",
+  "A parent shares their child’s APTCODER journey": "एक अभिभावक अपने बच्चे का APTCODER सफ़र साझा करते हैं",
   "A parent speaking about APTCODER": "APTCODER के बारे में बात करते एक अभिभावक",
   "The principal of Atal Awasiya Vidyalaya speaking about APTCODER":
     "APTCODER के बारे में बात करते अटल आवासीय विद्यालय के प्रधानाचार्य",
@@ -362,8 +360,7 @@ export const hi: Record<string, string> = {
   Instructions: "निर्देश",
   "Steps run": "चले कदम",
   "Squares moved": "तय किए खाने",
-  "That's the shortest possible program. Brilliant!":
-    "यह सबसे छोटा संभव प्रोग्राम है। बहुत बढ़िया!",
+  "That's the shortest possible program. Brilliant!": "यह सबसे छोटा संभव प्रोग्राम है। बहुत बढ़िया!",
   "Play Again": "फिर से खेलें",
   "Try Another Challenge": "दूसरी चुनौती आज़माएँ",
   "Back to Challenge 1": "चुनौती 1 पर लौटें",
@@ -396,8 +393,7 @@ export const hi: Record<string, string> = {
   "Turn Right": "दाएँ मुड़ें",
   "Press Run Program to see what your code does.":
     "आपका कोड क्या करता है, देखने के लिए प्रोग्राम चलाएँ दबाएँ।",
-  "Program changed. Run it to see what happens!":
-    "प्रोग्राम बदल गया। क्या होता है, देखने के लिए चलाएँ!",
+  "Program changed. Run it to see what happens!": "प्रोग्राम बदल गया। क्या होता है, देखने के लिए चलाएँ!",
   "Add some instructions first!": "पहले कुछ निर्देश जोड़ें!",
   "Getting ready…": "तैयारी हो रही है…",
   "Turning right…": "दाएँ मुड़ रहा है…",
@@ -412,8 +408,7 @@ export const hi: Record<string, string> = {
   "Move the robot forward until it reaches the star.":
     "रोबोट को तब तक आगे बढ़ाएँ जब तक वह तारे तक न पहुँच जाए।",
   "Turn the corner": "कोना मोड़ें",
-  "The star is around a corner. Use a turn to reach it.":
-    "तारा कोने के पार है। वहाँ पहुँचने के लिए मुड़ें।",
+  "The star is around a corner. Use a turn to reach it.": "तारा कोने के पार है। वहाँ पहुँचने के लिए मुड़ें।",
   "Around the block": "ब्लॉक के चारों ओर",
   "Blocks are in the way! Find a route around them to the star.":
     "रास्ते में ब्लॉक हैं! उनके चारों ओर से तारे तक का रास्ता ढूँढें।",
@@ -421,8 +416,7 @@ export const hi: Record<string, string> = {
     "तारा रोबोट के पीछे है। पहले उसे पीछे मुड़ना होगा।",
   "The star is on the robot's right side. Try a Turn Right.":
     "तारा रोबोट के दाईं ओर है। दाएँ मुड़ें आज़माएँ।",
-  "The star is on the robot's left side. Try a Turn Left.":
-    "तारा रोबोट के बाईं ओर है। बाएँ मुड़ें आज़माएँ।",
+  "The star is on the robot's left side. Try a Turn Left.": "तारा रोबोट के बाईं ओर है। बाएँ मुड़ें आज़माएँ।",
   "Your program is empty": "आपका प्रोग्राम खाली है",
   "The robot is waiting for instructions.": "रोबोट निर्देशों का इंतज़ार कर रहा है।",
   "Click Move Forward, Turn Left or Turn Right to add your first instruction.":
@@ -438,8 +432,7 @@ export const hi: Record<string, string> = {
   "The robot turned right, but it needed to turn left. Try swapping that turn.":
     "रोबोट दाएँ मुड़ा, पर उसे बाएँ मुड़ना था। वह मोड़ बदलकर देखें।",
   "So close! Keep going": "बस थोड़ा और! जारी रखें",
-  "You ran out of instructions before reaching the star.":
-    "तारे तक पहुँचने से पहले आपके निर्देश ख़त्म हो गए।",
+  "You ran out of instructions before reaching the star.": "तारे तक पहुँचने से पहले आपके निर्देश ख़त्म हो गए।",
 
   // Free recorded class box (homepage)
   "FREE RECORDED CLASS": "मुफ़्त रिकॉर्डेड क्लास",
@@ -495,13 +488,10 @@ export const hi: Record<string, string> = {
   "Continue learning beyond regular classes.": "नियमित क्लास के बाद भी सीखते रहें।",
   "Explore new ideas and technology.": "नए विचार और तकनीक जानें।",
   "Build and share creative projects.": "रचनात्मक प्रोजेक्ट बनाएँ और साझा करें।",
-  "Learn through collaboration and problem-solving.":
-    "मिलकर काम करते हुए और समस्याएँ हल करते हुए सीखें।",
-  "Stay connected with a community of young creators.":
-    "युवा रचनाकारों की कम्युनिटी से जुड़े रहें।",
+  "Learn through collaboration and problem-solving.": "मिलकर काम करते हुए और समस्याएँ हल करते हुए सीखें।",
+  "Stay connected with a community of young creators.": "युवा रचनाकारों की कम्युनिटी से जुड़े रहें।",
   KCC: "KCC",
-  "A Community Where Young Creators Keep Growing.":
-    "एक कम्युनिटी जहाँ युवा रचनाकार आगे बढ़ते रहते हैं।",
+  "A Community Where Young Creators Keep Growing.": "एक कम्युनिटी जहाँ युवा रचनाकार आगे बढ़ते रहते हैं।",
   "The Kids Coding Community (KCC) is APTCODER’s lifetime-free learning community where children can continue exploring technology beyond their regular classes.":
     "किड्स कोडिंग कम्युनिटी (KCC), APTCODER की आजीवन मुफ़्त लर्निंग कम्युनिटी है, जहाँ बच्चे अपनी नियमित क्लास के बाद भी तकनीक को जानते रह सकते हैं।",
   "It’s a place to keep learning, building projects, sharing ideas, solving problems and growing alongside other young learners.":
@@ -511,8 +501,7 @@ export const hi: Record<string, string> = {
   "Your interest in joining KCC has been received. Our team will get in touch with you shortly.":
     "KCC से जुड़ने में आपकी रुचि हमें मिल गई है। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
   "Become a KCC Member": "KCC सदस्य बनें",
-  "Tell us a little about yourself to get started.":
-    "शुरू करने के लिए हमें अपने बारे में थोड़ा बताएँ।",
+  "Tell us a little about yourself to get started.": "शुरू करने के लिए हमें अपने बारे में थोड़ा बताएँ।",
   "Student’s Full Name": "विद्यार्थी का पूरा नाम",
   "Parent’s/Guardian’s Name": "अभिभावक/संरक्षक का नाम",
   "Student’s Class/Grade": "विद्यार्थी की कक्षा",
@@ -546,8 +535,7 @@ export const hi: Record<string, string> = {
     "कृपया सही ईमेल पता लिखें, या इसे खाली छोड़ दें।",
   "Please agree to be contacted so we can set up your membership.":
     "आपकी सदस्यता शुरू करने के लिए कृपया संपर्क किए जाने की सहमति दें।",
-  "Please choose what your child would like to learn.":
-    "कृपया चुनें कि आपका बच्चा क्या सीखना चाहता है।",
+  "Please choose what your child would like to learn.": "कृपया चुनें कि आपका बच्चा क्या सीखना चाहता है।",
   "Please choose a class language.": "कृपया क्लास की भाषा चुनें।",
   "Please choose a preferred time.": "कृपया पसंदीदा समय चुनें।",
   "Please agree to be contacted so we can schedule the free class.":
@@ -633,8 +621,7 @@ export const hi: Record<string, string> = {
     "अपनी खोज या फ़िल्टर बदलकर देखें, या मुफ़्त क्लास के लिए APTCODER से संपर्क करें।",
   "Clear all filters": "सभी फ़िल्टर हटाएँ",
   "Not sure which course fits your child?": "पक्का नहीं कि कौन-सा कोर्स आपके बच्चे के लिए सही है?",
-  "Talk with APTCODER and find a suitable starting point.":
-    "APTCODER से बात करें और सही शुरुआत चुनें।",
+  "Talk with APTCODER and find a suitable starting point.": "APTCODER से बात करें और सही शुरुआत चुनें।",
   All: "सभी",
   "Learning Model": "सीखने का मॉडल",
   Level: "स्तर",
@@ -643,6 +630,10 @@ export const hi: Record<string, string> = {
   Lessons: "पाठ",
   Duration: "अवधि",
   "View Course": "कोर्स देखें",
+  "Book Free Trial": "मुफ़्त ट्रायल बुक करें",
+  "Book a Free Trial →": "मुफ़्त ट्रायल बुक करें →",
+  "Book a Free Trial Class": "मुफ़्त ट्रायल क्लास बुक करें",
+  "Free trial class available": "मुफ़्त ट्रायल क्लास उपलब्ध",
   "View Course →": "कोर्स देखें →",
   Live: "लाइव",
   "Assisted Learning (AL)": "असिस्टेड लर्निंग (AL)",
@@ -668,7 +659,7 @@ export const hi: Record<string, string> = {
   Subject: "विषय",
   "Age group": "आयु वर्ग",
   "Age Group": "आयु वर्ग",
-  // Subjects (Course Master (2) › Subject); brand and product names stay in English.
+  // Subjects (Course Master › Subject); brand and product names stay in English.
   "Creative Coding (p5.js)": "क्रिएटिव कोडिंग (p5.js)",
   "Game Development": "गेम डेवलपमेंट",
   "AI & ML": "AI और ML",
@@ -732,8 +723,7 @@ export const hi: Record<string, string> = {
   "Every child has the potential to create.": "हर बच्चे में कुछ नया रचने की क्षमता है।",
   "Technology education should be practical, not just theoretical.":
     "तकनीकी शिक्षा व्यावहारिक होनी चाहिए, सिर्फ़ सैद्धांतिक नहीं।",
-  "Learning is more effective in a familiar language.":
-    "परिचित भाषा में सीखना ज़्यादा असरदार होता है।",
+  "Learning is more effective in a familiar language.": "परिचित भाषा में सीखना ज़्यादा असरदार होता है।",
   "Hands-on projects build confidence and real skills.":
     "हैंड्स-ऑन प्रोजेक्ट आत्मविश्वास और असली कौशल बनाते हैं।",
   "Our Impact So Far": "अब तक हमारा असर",
@@ -831,8 +821,7 @@ export const hi: Record<string, string> = {
     "प्रगति पर नज़र रखें और समय के साथ कक्षाएँ और प्रोग्राम बढ़ाएँ।",
   "WHAT SCHOOLS SAY": "स्कूल क्या कहते हैं",
   "Trusted by Educators and School Leaders": "शिक्षकों और स्कूल प्रमुखों का भरोसा",
-  "Let's Bring Future-Ready Learning to Your School":
-    "आइए आपके स्कूल में भविष्य के लिए तैयार पढ़ाई लाएँ",
+  "Let's Bring Future-Ready Learning to Your School": "आइए आपके स्कूल में भविष्य के लिए तैयार पढ़ाई लाएँ",
   "Partner with AptCoder and empower your students with real skills for tomorrow.":
     "AptCoder के साथ साझेदारी करें और अपने विद्यार्थियों को कल के असली कौशल दें।",
   "FOR SCHOOL LEADERS": "स्कूल प्रमुखों के लिए",
@@ -882,14 +871,12 @@ export const hi: Record<string, string> = {
   "Together.": "आगे का रास्ता।",
   "Have questions about our courses, school programs, partnerships or events? We're here to help. Get in touch and our team will be happy to assist you.":
     "हमारे कोर्स, स्कूल प्रोग्राम, साझेदारी या कार्यक्रमों के बारे में सवाल हैं? हम मदद के लिए यहाँ हैं। संपर्क करें, हमारी टीम ख़ुशी से आपकी मदद करेगी।",
-  "Friendly student waving, ready to connect":
-    "हाथ हिलाता एक मिलनसार विद्यार्थी, जुड़ने के लिए तैयार",
+  "Friendly student waving, ready to connect": "हाथ हिलाता एक मिलनसार विद्यार्थी, जुड़ने के लिए तैयार",
   "Ask Questions": "सवाल पूछें",
   "Get Guidance": "मार्गदर्शन पाएँ",
   "Start a Conversation": "बातचीत शुरू करें",
   "Send Us a Message": "हमें संदेश भेजें",
-  "Fill in your details and we'll get back to you soon.":
-    "अपनी जानकारी भरें, हम जल्द आपसे संपर्क करेंगे।",
+  "Fill in your details and we'll get back to you soon.": "अपनी जानकारी भरें, हम जल्द आपसे संपर्क करेंगे।",
   "Full Name *": "पूरा नाम *",
   "Your full name": "आपका पूरा नाम",
   "Email Address *": "ईमेल पता *",
@@ -912,8 +899,7 @@ export const hi: Record<string, string> = {
   and: "और",
   "Other Ways to Reach Us": "हमसे संपर्क के अन्य तरीके",
   "Email Us": "हमें ईमेल करें",
-  "We typically respond within 1–2 business days.":
-    "हम आमतौर पर 1–2 कार्यदिवसों में जवाब देते हैं।",
+  "We typically respond within 1–2 business days.": "हम आमतौर पर 1–2 कार्यदिवसों में जवाब देते हैं।",
   "Call Us": "हमें कॉल करें",
   "Mon – Sat, 9:00 AM – 6:00 PM (IST)": "सोम – शनि, सुबह 9:00 – शाम 6:00 (IST)",
   "Our Office": "हमारा कार्यालय",
@@ -996,11 +982,9 @@ export const hi: Record<string, string> = {
   "HOW IT WORKS": "यह कैसे काम करता है",
   "Three Steps to Recognition": "पहचान तक तीन कदम",
   "Choose Your Track": "अपना ट्रैक चुनें",
-  "Strengthen logical thinking and computational skills.":
-    "तार्किक सोच और कम्प्यूटेशनल कौशल मज़बूत करें।",
+  "Strengthen logical thinking and computational skills.": "तार्किक सोच और कम्प्यूटेशनल कौशल मज़बूत करें।",
   "Take the Challenge": "चुनौती लें",
-  "Apply coding concepts to solve challenges.":
-    "चुनौतियाँ हल करने के लिए कोडिंग की अवधारणाएँ लागू करें।",
+  "Apply coding concepts to solve challenges.": "चुनौतियाँ हल करने के लिए कोडिंग की अवधारणाएँ लागू करें।",
   "Earn Recognition": "पहचान पाएँ",
   "Put your skills to the test and earn recognition.": "अपने कौशल को परखें और पहचान पाएँ।",
   THINK: "सोचें",
@@ -1026,8 +1010,7 @@ export const hi: Record<string, string> = {
   "Vernatics robot driving on a table with its LED display lit up":
     "मेज़ पर चलता Vernatics रोबोट, जिसका LED डिस्प्ले जल रहा है",
   "THE VERNATICS EXPERIENCE": "Vernatics का अनुभव",
-  "Not Just a Robot. A Hands-On Learning Experience.":
-    "सिर्फ़ एक रोबोट नहीं। सीखने का हैंड्स-ऑन अनुभव।",
+  "Not Just a Robot. A Hands-On Learning Experience.": "सिर्फ़ एक रोबोट नहीं। सीखने का हैंड्स-ऑन अनुभव।",
   "Children don’t just learn what code does. They discover it by making things happen.":
     "बच्चे सिर्फ़ यह नहीं सीखते कि कोड क्या करता है। वे चीज़ों को होते हुए देखकर उसे खोजते हैं।",
   "Give the robot instructions and learn how programming works.":
@@ -1061,11 +1044,9 @@ export const hi: Record<string, string> = {
     "गतिविधि पूरी करने के लिए आपको क़दम-दर-क़दम राह दिखाता है।",
   "Run the program and see the output.": "प्रोग्राम चलाएँ और नतीजा देखें।",
   Blocks: "ब्लॉक्स",
-  "Choose coding in Blocks, Code (syntax) or both.":
-    "ब्लॉक्स, कोड (सिंटैक्स) या दोनों में कोडिंग चुनें।",
+  "Choose coding in Blocks, Code (syntax) or both.": "ब्लॉक्स, कोड (सिंटैक्स) या दोनों में कोडिंग चुनें।",
   Link: "लिंक",
-  "Get the activity link to share with others.":
-    "दूसरों के साथ साझा करने के लिए गतिविधि का लिंक पाएँ।",
+  "Get the activity link to share with others.": "दूसरों के साथ साझा करने के लिए गतिविधि का लिंक पाएँ।",
   "Share Access": "एक्सेस साझा करें",
   "Share remote access and control devices with others and vice versa.":
     "दूसरों के साथ रिमोट एक्सेस साझा करें और डिवाइस कंट्रोल करें, और दूसरे भी आपके साथ।",
@@ -1093,6 +1074,26 @@ export const hi: Record<string, string> = {
   "Give your child the opportunity to explore robotics, discover programming and turn imagination into action.":
     "अपने बच्चे को रोबोटिक्स जानने, प्रोग्रामिंग खोजने और कल्पना को हक़ीक़त में बदलने का मौका दें।",
   "Explore APTCODER Classes →": "APTCODER क्लास देखें →",
+  // Course page registration card (Phase 6).
+  "Course Registration": "कोर्स पंजीकरण",
+  "Student Name": "विद्यार्थी का नाम",
+  "Parent Email": "अभिभावक का ईमेल",
+  Phone: "फ़ोन",
+  "Phone (+91)": "फ़ोन (+91)",
+  "Select grade": "ग्रेड चुनें",
+  "Register for this Course": "इस कोर्स के लिए पंजीकरण करें",
+  "Sign In on Student Portal →": "स्टूडेंट पोर्टल पर साइन इन करें →",
+  "Register on Student Portal →": "स्टूडेंट पोर्टल पर पंजीकरण करें →",
+  Register: "पंजीकरण",
+  "Thank you! Your registration was received.": "धन्यवाद! आपका पंजीकरण मिल गया है।",
+  "Enter a 10-digit mobile number.": "10 अंकों का मोबाइल नंबर लिखें।",
+  "Sorry, your registration could not be sent. Please try again.":
+    "माफ़ कीजिए, आपका पंजीकरण नहीं भेजा जा सका। कृपया फिर से कोशिश करें।",
+  "Registration received. Our team will contact you shortly.":
+    "पंजीकरण मिल गया। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+  // Registration card price block (Course Master (2) pricing columns).
+  "Course price": "कोर्स शुल्क",
+  "Extra sessions to finish: ₹0": "पूरा करने के लिए अतिरिक्त सत्र: ₹0",
 };
 
 /** Turns an English category name into Hindi, or leaves it as it is. */
@@ -1130,6 +1131,9 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
     (l, sp, d) => `वीडियो चलाएँ: ${hi[l.toUpperCase()] ?? l}, ${hi[sp] ?? sp} (${d})`,
   ],
   [/^(\d+) lessons$/, (n) => `${n} पाठ`],
+  [/^(\d+) sessions$/, (n) => `${n} सत्र`],
+  [/^(\d+) sessions · (₹[\d,]+) \/ session$/, (n, r) => `${n} सत्र · ${r} / सत्र`],
+  [/^(₹[\d,]+) \/ session$/, (r) => `${r} / सत्र`],
   [/^Grade (\d+)$/, (n) => `कक्षा ${n}`],
   [/^Grades? (\d+)[-–](\d+)$/, (a, b) => `कक्षा ${a}–${b}`],
   [/^Grades$/, () => "कक्षाएँ"],
@@ -1137,6 +1141,9 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
   [/^1 Month$/, () => "1 महीना"],
   [/^(\d+) Months$/, (n) => `${n} महीने`],
   [/^(\d+) Weeks?$/, (n) => `${n} सप्ताह`],
+  [/^Up to 1 Month$/, () => "1 महीने तक"],
+  [/^Up to (\d+) Months$/, (n) => `${n} महीने तक`],
+  [/^Up to (\d+) Weeks?$/, (n) => `${n} सप्ताह तक`],
   [/^(\d+)-(\d+) years$/, (a, b) => `${a}-${b} वर्ष`],
   [/^Show all (\d+) features \+$/, (n) => `सभी ${n} सुविधाएँ देखें +`],
   [/^Show all (\d+) questions \+$/, (n) => `सभी ${n} प्रश्न देखें +`],
@@ -1180,6 +1187,24 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
   [/^Portrait of (.+)$/, (n) => `${n} का चित्र`],
   [/^(.+) logo$/, (n) => `${n} लोगो`],
   [/^View course: (.+)$/, (t) => `कोर्स देखें: ${t}`],
+  [
+    /^Register for (.+) and our team will contact you to get started\.$/,
+    (t) => `${t} के लिए पंजीकरण करें, हमारी टीम शुरुआत के लिए आपसे संपर्क करेगी।`,
+  ],
+  [/^We will contact you at (.+) or on (.+)\.$/, (e, p) => `हम आपसे ${e} या ${p} पर संपर्क करेंगे।`],
+  [
+    /^No courses available in Grade (\d+) for the selected filters\.$/,
+    (g) => `चुने गए फ़िल्टर में ग्रेड ${g} के लिए कोई कोर्स उपलब्ध नहीं है।`,
+  ],
+  [
+    /^No courses available in (.+) for the selected filters\.$/,
+    (l) => `चुने गए फ़िल्टर में ${hi[l] ?? l} में कोई कोर्स उपलब्ध नहीं है।`,
+  ],
+  [
+    /^No (.+) courses available for the selected filters\.$/,
+    (m) => `चुने गए फ़िल्टर में कोई ${hi[m] ?? m} कोर्स उपलब्ध नहीं है।`,
+  ],
+  [/^Filters, (\d+) active$/, (n) => `फ़िल्टर, ${n} चालू`],
   [/^Apply for (.+)$/, (t) => `${t} के लिए आवेदन करें`],
   [/^Level (\d+) of (\d+)$/, (a, b) => `स्तर ${a} / ${b}`],
   [/^(.+) \(opens in a new tab\)$/, (t) => `${hi[t] ?? t} (नए टैब में खुलता है)`],

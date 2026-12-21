@@ -51,7 +51,7 @@ describe("organisation structured data", () => {
     };
     expect(parent.name).toBe("SNN EDUWORLD Private Limited");
     expect(parent.subOrganization.map((brand) => brand.url)).toEqual([
-      "https://aptcoder.com/",
+      "https://newweb.aptcoder.com/",
       "https://kaushalhub.in/",
       "https://www.edubate.in/",
     ]);

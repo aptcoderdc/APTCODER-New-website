@@ -15,7 +15,7 @@
       "runtimeExecutable": "/bin/sh",
       "runtimeArgs": [
         "-c",
-        "PATH=\"$HOME/.local/node/node-v22.23.4-darwin-arm64/bin:$PATH\" exec node \"$HOME/Documents/APTCODER-New-website/scripts/serve-pages-build.mjs\""
+        "PATH=\"$HOME/.local/node/node-v22.23.4-darwin-arm64/bin:$PATH\" exec node scripts/serve-pages-build.mjs"
       ],
       "port": 8090
     }

@@ -21,6 +21,7 @@ import { assetUrl } from "../assetUrl";
 import CourseSubjectLink from "../components/CourseSubjectLink";
 import VernaticsVideo, { VERNATICS_POSTER_SRC } from "../components/VernaticsVideo";
 import { VERNATICS_SUBJECT } from "../data/vernaticsCourses";
+import { useFreeClass } from "../components/freeClass/FreeClassContext";
 
 interface Props {
   navigate: (page: Page) => void;
@@ -148,6 +149,7 @@ const PHONE_PORTAL_FEATURES = 4;
 
 export default function VernaticsPage({ navigate }: Props) {
   const [showAllFeatures, setShowAllFeatures] = useState(false);
+  const openFreeClass = useFreeClass();
   return (
     <div>
       {/* Hero: same split layout as the School and Contact heroes. */}
@@ -182,6 +184,19 @@ export default function VernaticsPage({ navigate }: Props) {
                 Explore Its Features
               </a>
             </div>
+            {/* Programme cue and a direct trial booking (prices to be added later). */}
+            <p className="mt-5 text-sm text-gray-600">
+              3 levels: Robo Star, Robo Orbit, Robo Galaxy ·{" "}
+              <span className="font-semibold text-gray-800">Free trial class available</span>{" "}
+              <button
+                type="button"
+                onClick={openFreeClass}
+                aria-haspopup="dialog"
+                className="inline-flex min-h-11 items-center font-bold text-primary underline-offset-2 hover:underline"
+              >
+                Book a Free Trial →
+              </button>
+            </p>
           </div>
 
           <div className="relative">
@@ -428,13 +443,23 @@ export default function VernaticsPage({ navigate }: Props) {
             Give your child the opportunity to explore robotics, discover programming and turn
             imagination into action.
           </p>
-          <button
-            type="button"
-            onClick={() => navigate("courses")}
-            className="rounded-full bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-primary-dark"
-          >
-            Explore APTCODER Classes →
-          </button>
+          <div className="flex flex-wrap justify-center gap-3 max-sm:flex-col">
+            <button
+              type="button"
+              onClick={openFreeClass}
+              aria-haspopup="dialog"
+              className="rounded-full bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-primary-dark"
+            >
+              Book a Free Trial Class
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("courses")}
+              className="rounded-full border-2 border-gray-300 bg-white px-8 py-4 font-bold text-gray-800 transition-colors hover:border-primary"
+            >
+              Explore APTCODER Classes →
+            </button>
+          </div>
         </div>
       </section>
     </div>

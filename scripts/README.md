@@ -1,8 +1,12 @@
 # Course catalogue data sync
 
 `src/site/data/courseCatalogue.generated.json` is generated from
-`docs/Course_Catalogue_Website.xlsx` by `scripts/sync-course-catalogue.py`. The workbook is
-read-only input; the script never writes to it. Refresh the JSON after the workbook changes:
+`docs/Course_Catalogue_Website.xlsx` (sheets "Course Master (2)" and "Lists (2)", falling back
+to "Lists") by `scripts/sync-course-catalogue.py`, which also merges the descriptions in
+`src/site/data/courseDescriptions.json`. The workbook is read-only input; the script opens it
+with `read_only=True` and never writes to it. (`docs/Courses.xlsx` is an earlier workbook and is
+no longer read.)
+Refresh the JSON after the workbook changes:
 
 ```sh
 python3 -m pip install -r requirements-catalogue.txt
@@ -17,12 +21,13 @@ python3 -m pytest -q scripts/test_sync_course_catalogue.py
 
 ## Sheets
 
-- **Course Master (2)** has one row per course. The older "Course Master" sheet is no longer
-  used.
-- **Lists (2)** holds the allowed dropdown values. Every Type, Subject, Learning Model, Language
-  and Grade cell on Course Master (2) must use one of these values, or the script stops with an
-  error naming the record. Lists (2) also sets the order of the Subject, Learning Model and
-  Language filter options.
+- **Course Master (2)** has one row per course. Its column J is "Live Level"; a sheet that
+  calls it "Level" is read the same way.
+- **Lists (2)** (or **Lists**) holds the allowed dropdown values. Every Type, Subject, Learning
+  Model, Language, Grade and Level cell must use one of these values (Level is checked against
+  Lists' "Live Level" column; "N/A" is also allowed), or the script stops with an error naming
+  the record. Lists also sets the order of the Subject, Learning Model and Language filter
+  options.
 
 ## What becomes a website course
 
@@ -35,11 +40,18 @@ python3 -m pytest -q scripts/test_sync_course_catalogue.py
   when a row has no display name, and the report lists those rows.
 - Subject, Type (shown as Program Type), Learning Model and Language are copied as written.
   "Not specified" is kept as data, but the site never shows it as a filter option or badge.
-- Age Group and Course Duration are copied as written and shown on the cards.
-- Difficulty and Live Level are kept for reference only; the site has no Level filter.
+- Age Group and Course Duration are copied as written; cards show the duration (and language).
+- Difficulty and Level are kept for reference only; the site has no Level filter.
 - Display order is the row order on the sheet.
-- Fields the workbook does not contain (description, lessons, syllabus, price, ...) stay empty,
-  and the site hides them. Publication approval is never inferred.
+- Short descriptions and overviews come from `src/site/data/courseDescriptions.json` (keyed by
+  Record ID; ≤120 characters and 80–120 words). The report lists any course without one.
+- Pricing: "Number Of Lessons" → `lessons`, "Planned Sessions" → `plannedSessions`,
+  "Rate / Session (₹)" → `ratePerSession`, "Course Price (MRP ₹)" → `priceAmount` and
+  `priceDisplay` ("₹19,000", Indian digit grouping), "Extra Sessions Policy" →
+  `extraSessionsPolicy`. The script stops if lessons and planned sessions differ, or if
+  sessions × rate is not the price. The report lists any course without lessons or a price.
+- Other fields the workbook does not contain (syllabus, outcomes, ...) stay empty, and the site
+  hides them. Publication approval (`offeringApproved`) is never inferred.
 
 ## Grades
 

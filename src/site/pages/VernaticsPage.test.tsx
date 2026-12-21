@@ -46,6 +46,19 @@ describe("Vernatics page", () => {
     expect(video.muted && video.loop && video.hasAttribute("playsinline")).toBe(true);
   });
 
+  it("offers a direct free trial booking in the hero and the closing section", async () => {
+    await renderPage();
+    expect(screen.getByText("Free trial class available")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Book a Free Trial →" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
+    expect(screen.getByRole("button", { name: "Book a Free Trial Class" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
+  });
+
   it("has working buttons", async () => {
     const navigate = await renderPage();
     // Start Learning opens the catalogue with the Vernatics category selected.

@@ -31,7 +31,7 @@ function VideoCard({
         {/* Still frame from the video; the video itself loads only when played. */}
         <img
           src={testimonial.poster}
-          alt=""
+          alt={testimonial.posterAlt}
           loading="lazy"
           decoding="async"
           draggable={false}

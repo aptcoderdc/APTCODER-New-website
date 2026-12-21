@@ -11,7 +11,9 @@ function LogoGroup({ copy }: { copy: boolean }) {
         <li key={partner.name} className="flex shrink-0 items-center px-5 sm:px-7">
           <img
             src={partner.src}
-            alt={copy ? "" : partner.fullName}
+            // Both copies carry the partner's name (crawlers and audits read every image); the
+            // copy's list is aria-hidden, so screen readers still hear each partner once.
+            alt={partner.fullName}
             width={partner.width}
             height={partner.height}
             // Load up front (lazy loading would make logos pop in mid-scroll), but after the

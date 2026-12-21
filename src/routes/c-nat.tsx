@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/site/seo";
+import { pageHead, serviceJsonLd, webPageJsonLd } from "@/site/seo";
 import CnatPage from "@/site/pages/CnatPage";
 
 import { useSiteNavigate } from "@/site/useSiteNavigate";
@@ -14,6 +14,19 @@ export const Route = createFileRoute("/c-nat")({
       path: "/c-nat",
       title: TITLE,
       description: DESCRIPTION,
+      jsonLd: [
+        ...webPageJsonLd({
+          path: "/c-nat",
+          name: "C-NAT Coding Olympiad",
+          description: DESCRIPTION,
+        }),
+        serviceJsonLd({
+          path: "/c-nat",
+          name: "C-NAT Coding Olympiad",
+          description: DESCRIPTION,
+          serviceType: "Coding olympiad for school students",
+        }),
+      ],
     }),
   component: CnatRoute,
 });

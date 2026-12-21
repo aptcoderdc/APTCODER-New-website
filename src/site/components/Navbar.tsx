@@ -152,14 +152,14 @@ export default function Navbar({ currentPage, navigate }: NavbarProps) {
                 <path d="m21 21-4.35-4.35" />
               </svg>
             </button>
-            {/* Sign in and sign up happen on APTCODER's coding platform (opened in a new tab). */}
+            {/* Student Login and Join for Free open the student portal (aptcoder.edubate.in) in a new tab. */}
             <a
               href={SIGN_IN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gray-800 border border-gray-300 rounded-full px-4 py-2 hover:border-gray-500 transition-colors"
             >
-              {t("Sign In", "साइन इन")}
+              {t("Student Login", "छात्र लॉगिन")}
             </a>
             <a
               href={SIGN_UP_URL}
@@ -322,7 +322,7 @@ export default function Navbar({ currentPage, navigate }: NavbarProps) {
                 rel="noopener noreferrer"
                 className="flex min-h-11 flex-1 items-center justify-center text-center text-sm font-semibold text-gray-800 border border-gray-300 rounded-full px-4 py-2"
               >
-                {t("Sign In", "साइन इन")}
+                {t("Student Login", "छात्र लॉगिन")}
               </a>
               <a
                 href={SIGN_UP_URL}

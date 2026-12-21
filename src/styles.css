@@ -582,3 +582,98 @@ footer:has(~ .whatsapp-fab) {
     opacity: 0;
   }
 }
+
+/* School page "More Than Just Coding Classes" icons (src/site/components/SchoolFeatureIcon.tsx).
+   Small, slow loops; transforms only, so they stay cheap. */
+.school-icon-code-left,
+.school-icon-code-right,
+.school-icon-robot-antenna,
+.school-icon-robot-eyes,
+.school-icon-ai-node,
+.school-icon-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.school-icon-code-left {
+  animation: school-icon-code-left 2.4s ease-in-out infinite;
+}
+
+.school-icon-code-right {
+  animation: school-icon-code-right 2.4s ease-in-out infinite;
+}
+
+.school-icon-code-cursor {
+  animation: school-icon-blink 1.2s steps(1, end) infinite;
+}
+
+@keyframes school-icon-code-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-1.5px); }
+}
+
+@keyframes school-icon-code-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1.5px); }
+}
+
+@keyframes school-icon-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.school-icon-robot-antenna {
+  transform-origin: center bottom;
+  animation: school-icon-wiggle 2.8s ease-in-out infinite;
+}
+
+.school-icon-robot-eyes {
+  animation: school-icon-robot-blink 3.2s ease-in-out infinite;
+}
+
+@keyframes school-icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+
+@keyframes school-icon-robot-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.15); }
+}
+
+.school-icon-ai-node {
+  animation: school-icon-ai-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes school-icon-ai-pulse {
+  0%, 60%, 100% { transform: scale(1); opacity: 0.55; }
+  25% { transform: scale(1.25); opacity: 1; }
+}
+
+.school-icon-bar {
+  transform-origin: center bottom;
+  animation: school-icon-bar-grow 2.6s ease-in-out infinite;
+}
+
+@keyframes school-icon-bar-grow {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+
+.school-icon-delay-1 { animation-delay: 0.3s; }
+.school-icon-delay-2 { animation-delay: 0.6s; }
+.school-icon-delay-3 { animation-delay: 0.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .school-icon-code-left,
+  .school-icon-code-right,
+  .school-icon-code-cursor,
+  .school-icon-robot-antenna,
+  .school-icon-robot-eyes,
+  .school-icon-ai-node,
+  .school-icon-bar {
+    animation: none;
+    opacity: 1;
+  }
+}

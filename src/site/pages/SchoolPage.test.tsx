@@ -28,6 +28,29 @@ describe("School page", () => {
     ).toBeInTheDocument();
   });
 
+  it("uses animated SVG icons, not emojis, under More Than Just Coding Classes", () => {
+    renderPage();
+    const section = screen.getByRole("heading", {
+      name: "More Than Just Coding Classes",
+    }).parentElement!;
+    const icons = [...section.querySelectorAll("svg[data-icon]")];
+    expect(icons.map((icon) => icon.getAttribute("data-icon"))).toEqual([
+      "coding",
+      "robotics",
+      "ai",
+      "assessments",
+    ]);
+    for (const icon of icons) {
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon.querySelector('[class*="school-icon-"]')).not.toBeNull();
+    }
+    // Each icon keeps its card's accent colour.
+    expect(icons.map((icon) => icon.parentElement!.className.match(/text-(\w+)-600/)?.[1])).toEqual(
+      ["blue", "orange", "purple", "green"],
+    );
+    for (const emoji of ["</>", "🤖", "🧠", "📊"]) expect(section.textContent).not.toContain(emoji);
+  });
+
   it("shows exactly three programme highlights", () => {
     renderPage();
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section")!);

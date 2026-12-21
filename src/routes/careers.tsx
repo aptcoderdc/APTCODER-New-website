@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/site/seo";
+import { pageHead, webPageJsonLd } from "@/site/seo";
 import CareersPage from "@/site/pages/CareersPage";
 
 import { useSiteNavigate } from "@/site/useSiteNavigate";
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/careers")({
       path: "/careers",
       title: TITLE,
       description: DESCRIPTION,
+      jsonLd: webPageJsonLd({ path: "/careers", name: "Careers", description: DESCRIPTION }),
     }),
   component: CareersRoute,
 });

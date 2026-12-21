@@ -1,7 +1,7 @@
 import { pageHref, sectionIds, type Page, type SiteNavigate } from "../page";
 import { useFreeClass } from "./freeClass/FreeClassContext";
 import { useKccJoin } from "./kcc/KccContext";
-import { CODELY_PORTAL_URL } from "../data/contact";
+import { CODELY_PORTAL_URL, SIGN_IN_URL } from "../data/contact";
 import { useLanguage } from "./LanguageContext";
 import AptcoderLogo from "./AptcoderLogo";
 import SocialLinks from "./SocialLinks";
@@ -29,6 +29,8 @@ const offeringLinks: FooterLinkTarget[] = [
   { label: "C-NAT Olympiad", page: "cnat" },
   { label: "Kids Coding Community", action: "kcc" },
   { label: "School Partnership", page: "school" },
+  // Two different portals: the student portal (Edubate) and the Codely coding platform.
+  { label: "Student Login / Sign Up", external: SIGN_IN_URL },
   { label: "Codely Platform", external: CODELY_PORTAL_URL },
 ];
 

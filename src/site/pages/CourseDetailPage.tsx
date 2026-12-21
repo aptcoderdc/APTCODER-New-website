@@ -7,6 +7,8 @@ import {
   type CourseRecord,
 } from "@/site/data/courseCatalogue";
 import CourseCard from "@/site/components/CourseCard";
+import CourseRegistrationCard from "@/site/components/CourseRegistrationCard";
+import { formatCourseDuration } from "@/site/data/coursePricing";
 import { siteWideFaqs } from "@/site/data/siteFaqs";
 
 function actionLabel(course: CourseRecord): string | null | undefined {
@@ -65,6 +67,8 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
   }, [course.syllabus]);
 
   const gradeLabel = formatCourseGrades(course);
+  // "Up to 6 Months": the workbook's duration is the longest a course takes.
+  const duration = formatCourseDuration(course.duration);
   const facts: [string, string][] = [
     ...(course.programType !== "Course"
       ? [["Program Type", course.programType] as [string, string]]
@@ -72,7 +76,7 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
     ...(isDisplayable(course.subject) ? [["Subject", course.subject] as [string, string]] : []),
     ...(gradeLabel ? [["Grade", gradeLabel] as [string, string]] : []),
     ...(isDisplayable(course.ageGroup) ? [["Age Group", course.ageGroup] as [string, string]] : []),
-    ...(isDisplayable(course.duration) ? [["Duration", course.duration] as [string, string]] : []),
+    ...(duration ? [["Duration", duration] as [string, string]] : []),
     ...(typeof course.lessons === "number"
       ? [["Lessons", String(course.lessons)] as [string, string]]
       : []),
@@ -145,9 +149,9 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
                   {gradeLabel}
                 </span>
               )}
-              {isDisplayable(course.duration) && (
+              {duration && (
                 <span className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-gray-800">
-                  {course.duration}
+                  {duration}
                 </span>
               )}
               {displayLearningModel(course.learningModel) && (
@@ -402,35 +406,39 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
           )}
         </div>
 
-        {/* Below 1024px the fixed bottom bar already shows the title and "Book a Free Class", so
-            this box is hidden there unless it carries something extra (a price or an action). */}
-        <aside
-          className={`h-fit rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:sticky lg:top-24 ${
-            course.priceDisplay || actionLabel(course) ? "" : "hidden lg:block"
-          }`}
-        >
-          <h2 className="text-lg font-black text-gray-900" data-translate="no">
-            {course.title}
-          </h2>
-          {course.priceDisplay && (
-            <p className="mt-3 text-2xl font-black text-gray-900">{course.priceDisplay}</p>
-          )}
-          {actionLabel(course) && (
+        {/* Right-hand column from 1024px; below that it follows the course content. It is not
+            sticky: with the registration form it can be taller than the screen. */}
+        <aside className="h-fit space-y-5">
+          {/* Below 1024px the fixed bottom bar already shows the title and "Book a Free Class",
+              so this box is hidden there unless it carries an extra action. The price is shown
+              in the registration card below. */}
+          <div
+            className={`rounded-2xl border border-gray-200 bg-white p-5 shadow-sm ${
+              actionLabel(course) ? "" : "hidden lg:block"
+            }`}
+          >
+            <h2 className="text-lg font-black text-gray-900" data-translate="no">
+              {course.title}
+            </h2>
+            {actionLabel(course) && (
+              <button
+                type="button"
+                onClick={() => navigate("contact")}
+                className="mt-5 min-h-12 w-full rounded-full bg-[#E8401C] px-5 font-bold text-white hover:bg-[#C73516]"
+              >
+                {actionLabel(course)}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => navigate("contact")}
-              className="mt-5 min-h-12 w-full rounded-full bg-[#E8401C] px-5 font-bold text-white hover:bg-[#C73516]"
+              className="mt-3 min-h-12 w-full rounded-full border border-gray-300 px-5 font-bold text-gray-800 hover:border-[#E8401C]"
             >
-              {actionLabel(course)}
+              Book a Free Class
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => navigate("contact")}
-            className="mt-3 min-h-12 w-full rounded-full border border-gray-300 px-5 font-bold text-gray-800 hover:border-[#E8401C]"
-          >
-            Book a Free Class
-          </button>
+          </div>
+          {/* Shown on every screen size; the phone bottom bar's "Register" button jumps here. */}
+          <CourseRegistrationCard course={course} />
         </aside>
       </div>
 
@@ -445,10 +453,16 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
           >
             {course.title}
           </span>
+          <a
+            href="#register"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#E8401C] px-4 text-sm font-bold text-[#E8401C]"
+          >
+            Register
+          </a>
           <button
             type="button"
             onClick={() => navigate("contact")}
-            className="min-h-11 shrink-0 rounded-full bg-[#E8401C] px-5 text-sm font-bold text-white"
+            className="min-h-11 shrink-0 rounded-full bg-[#E8401C] px-4 text-sm font-bold text-white sm:px-5"
           >
             Book a Free Class
           </button>

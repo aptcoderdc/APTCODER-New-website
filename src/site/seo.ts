@@ -152,3 +152,76 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonL
     })),
   };
 }
+
+/**
+ * Structured data for a main page: the page itself (WebPage or a more specific type such as
+ * AboutPage or ContactPage), linked to the site and the organisation, plus its breadcrumb.
+ */
+export function webPageJsonLd({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  extra = {},
+}: {
+  path: string;
+  name: string;
+  description: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  /** Extra schema.org properties for the page (e.g. mainEntity). */
+  extra?: JsonLd;
+}): JsonLd[] {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": type,
+      "@id": `${absoluteUrl(path)}#webpage`,
+      url: absoluteUrl(path),
+      name,
+      description,
+      inLanguage: ["en", "hi"],
+      isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/` },
+      publisher: {
+        "@type": "EducationalOrganization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+      },
+      ...extra,
+    },
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name, path },
+    ]),
+  ];
+}
+
+/** A programme APTCODER offers (School Partnership, Vernatics, C-NAT), as a schema.org Service. */
+export function serviceJsonLd({
+  path,
+  name,
+  description,
+  serviceType,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  serviceType: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name,
+    description,
+    serviceType,
+    url: absoluteUrl(path),
+    areaServed: { "@type": "Country", name: "India" },
+    availableLanguage: ["en", "hi"],
+    provider: {
+      "@type": "EducationalOrganization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}

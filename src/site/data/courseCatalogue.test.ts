@@ -70,11 +70,17 @@ describe("course catalogue publication and filtering", () => {
       title: "Coding Fundamentals",
       subject: "Coding",
       programType: "Course",
-      learningModel: "Not specified",
-      language: "Not specified",
+      learningModel: "Assisted Learning (AL)",
+      language: "English",
       grades: [5],
       ageGroup: "10-11 years",
       duration: "6 Months",
+      lessons: 20,
+      plannedSessions: 20,
+      ratePerSession: 950,
+      priceAmount: 19000,
+      priceDisplay: "₹19,000",
+      extraSessionsPolicy: "Included by APTCODER (₹0 extra to student)",
     });
     expect(workbookCourses.find((course) => course.id === "CRS-028")).toMatchObject({
       title: "Block-Based Coding Applications",
@@ -95,6 +101,30 @@ describe("course catalogue publication and filtering", () => {
         ),
       ),
     ).toBe(false);
+  });
+
+  it("prices every workbook course: lessons = sessions and sessions × rate = price", () => {
+    for (const course of workbookCourses) {
+      expect(course.lessons, course.id).toBeGreaterThan(0);
+      expect(course.plannedSessions, course.id).toBe(course.lessons);
+      expect(course.ratePerSession, course.id).toBe(course.programType === "Capstone" ? 1140 : 950);
+      expect(course.priceAmount, course.id).toBe(course.plannedSessions! * course.ratePerSession!);
+      expect(course.priceDisplay, course.id).toBe(
+        `₹${course.priceAmount!.toLocaleString("en-IN")}`,
+      );
+      expect(course.extraSessionsPolicy, course.id).toMatch(/₹0 extra/);
+      expect(course.offeringApproved, course.id).toBe(false);
+    }
+  });
+
+  it("gives every course a short description (≤120 characters) and an 80–120 word overview", () => {
+    for (const course of catalogueCourses) {
+      expect(course.shortDescription?.trim(), course.id).toBeTruthy();
+      expect(course.shortDescription!.length, course.id).toBeLessThanOrEqual(120);
+      const words = (course.overview ?? "").trim().split(/\s+/).filter(Boolean).length;
+      expect(words, course.id).toBeGreaterThanOrEqual(80);
+      expect(words, course.id).toBeLessThanOrEqual(120);
+    }
   });
 
   it("keeps the Subject column as each course's subject, with no separate category", () => {
@@ -134,7 +164,7 @@ describe("course catalogue publication and filtering", () => {
     expect([...SUBJECT_BAR_ORDER].sort()).toEqual(
       [...new Set(workbookCourses.map((c) => c.subject!))].sort(),
     );
-    expect(learningModelOptions).toEqual(["Live", "Self Learning (SL)"]);
+    expect(learningModelOptions).toEqual(["Live", "Assisted Learning (AL)", "Self Learning (SL)"]);
     expect(languageOptions).toEqual(["English", "Hindi"]);
   });
 

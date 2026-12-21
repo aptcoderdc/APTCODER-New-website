@@ -1,0 +1,457 @@
+{
+  "about": "Short descriptions (at most 120 characters) and overviews (80–120 words) for every course in docs/Course_Catalogue_Website.xlsx › Course Master (2), keyed by Record ID. scripts/sync-course-catalogue.py merges them into courseCatalogue.generated.json. Edit the text here, then run npm run catalogue:sync.",
+  "descriptions": {
+    "CRS-001": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 5 projects.",
+      "overview": "Coding Fundamentals introduces Grade 5 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-002": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 6 projects.",
+      "overview": "Coding Fundamentals introduces Grade 6 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-003": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 7 projects.",
+      "overview": "Coding Fundamentals introduces Grade 7 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-004": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 8 projects.",
+      "overview": "Coding Fundamentals introduces Grade 8 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-005": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 9 projects.",
+      "overview": "Coding Fundamentals introduces Grade 9 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-006": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 10 projects.",
+      "overview": "Coding Fundamentals introduces Grade 10 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-007": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 11 projects.",
+      "overview": "Coding Fundamentals introduces Grade 11 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-008": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 12 projects.",
+      "overview": "Coding Fundamentals introduces Grade 12 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-009": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 5 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 5 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-010": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 6 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 6 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-011": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 7 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 7 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-012": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 8 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 8 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-013": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 9 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 9 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-014": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 10 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 10 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-015": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 11 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 11 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-016": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 12 projects.",
+      "overview": "Intermediate Coding Concepts takes Grade 12 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-017": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 5 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 5 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-018": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 6 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 6 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-019": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 7 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 7 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-020": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 8 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 8 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-021": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 9 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 9 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-022": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 10 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 10 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-023": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 11 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 11 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-024": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 12 projects.",
+      "overview": "Advanced Coding Concepts stretches Grade 12 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-025": {
+      "shortDescription": "A playful first step into coding: snap blocks together to make characters move, talk and react.",
+      "overview": "Block-Based Coding Fundamentals is a gentle first coding course for Grades 1–3 students. Using drag-and-drop blocks instead of typed code, students make characters move, speak and react, learn about sequences, loops and simple events, and build short stories and games that show what they have learned. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 1–3 (ages 6–9)."
+    },
+    "CRS-026": {
+      "shortDescription": "Use blocks to add loops, conditions and variables, and build interactive games and stories.",
+      "overview": "Intermediate Block-Based Coding helps Grades 4–6 students do much more with blocks. Students combine loops, conditions, events and variables to build interactive games, quizzes and animated stories, and learn to plan a project, test it and fix bugs along the way. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-027": {
+      "shortDescription": "Design bigger block-based projects with more complex logic, scoring, levels and data.",
+      "overview": "Advanced Block-Based Coding challenges Grades 7–9 students with larger visual programming projects. Students design games and simulations with scoring, levels and multiple characters, use variables and lists to manage data, and organise their logic so that bigger projects stay readable and easy to change. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-028": {
+      "shortDescription": "Apply block-based programming to real problems and build complete, well-planned projects.",
+      "overview": "Block-Based Coding Applications uses visual programming to solve real-world problems with Grades 10–12 students. Students plan complete projects from an idea to a working program, model real situations with variables, lists and conditions, test and refine their solutions, and build the computational thinking that carries over to text-based languages. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 10–12 (ages 15–18)."
+    },
+    "CRS-029": {
+      "shortDescription": "Discover how web pages are made and build simple pages with text, pictures and colour.",
+      "overview": "Web Development Fundamentals shows Grades 1–3 students how the pages they see online are put together. Students learn what a web page is made of, add headings, text, pictures and links, choose colours and layouts, and build simple pages of their own step by step. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 1–3 (ages 6–9)."
+    },
+    "CRS-030": {
+      "shortDescription": "Build multi-section web pages with HTML and CSS, and learn how layout and styling work.",
+      "overview": "Intermediate Web Development helps Grades 4–6 students build more complete web pages. Students structure pages with HTML, style them with CSS, work with lists, tables, images and links, and arrange content into clear, attractive layouts across several connected pages. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. By the end, students have a set of finished projects that show what they can do. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-031": {
+      "shortDescription": "Create responsive, interactive websites with HTML, CSS and a first taste of JavaScript.",
+      "overview": "Advanced Web Development takes Grades 7–9 students from static pages to more interactive websites. Students build multi-page sites with HTML and CSS, make layouts that work on phones and computers, add forms and simple interactivity with JavaScript, and learn to test and improve their pages. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-032": {
+      "shortDescription": "Plan and build complete, interactive web projects that solve real problems.",
+      "overview": "Web Development Applications helps Grades 10–12 students turn their web skills into complete projects. Students plan a site around a real need, build it with HTML, CSS and JavaScript, handle user input and interactivity, organise their code and files, and test, refine and present a finished web application. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 10–12 (ages 15–18)."
+    },
+    "CRS-033": {
+      "shortDescription": "Meet Python through friendly blocks: give instructions, repeat steps and make simple programs.",
+      "overview": "Python Fundamentals with Block Coding introduces Grades 1–3 students to Python ideas without the typing. Using blocks that match Python commands, students give instructions in order, repeat actions, make simple decisions and build small programs, getting familiar with the ideas they will later write as Python code. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 1–3 (ages 6–9)."
+    },
+    "CRS-034": {
+      "shortDescription": "Use Python-style blocks for variables, loops and conditions, and see the matching Python code.",
+      "overview": "Intermediate Python with Block Coding builds Grades 4–6 students' confidence with Python concepts. Students use Python-style blocks for variables, loops, conditions and simple input and output, compare their blocks with the matching Python code, and build small programs that solve everyday puzzles. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-035": {
+      "shortDescription": "Bridge blocks and Python code with functions, lists and multi-step problem solving.",
+      "overview": "Advanced Python with Block Coding helps Grades 7–9 students bridge the gap between blocks and real Python. Students work with functions, lists and more complex conditions, move between block and text versions of their programs, and solve multi-step problems with code that is clear and well organised. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-036": {
+      "shortDescription": "Apply Python concepts to real problems, moving from block-based design to working code.",
+      "overview": "Python Programming Applications with Block Coding helps Grades 10–12 students apply Python to real problems. Students design solutions with blocks, translate them into Python, work with data, functions and logic, and build complete programs such as calculators, quizzes and simple data tools that they test and improve. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 10–12 (ages 15–18)."
+    },
+    "CRS-037": {
+      "shortDescription": "Learn core programming ideas step by step on Codely, APTCODER's coding platform, for Grades 1–12, with teacher support.",
+      "overview": "Programming Fundamentals with Codely teaches the building blocks of programming on Codely, APTCODER's own coding platform. Students learn sequences, loops, conditions and variables through short, guided coding challenges that check their work as they go, then put these ideas together in small programs of their own. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 4 months and is designed for Grades 1–12 (ages 6–18)."
+    },
+    "CRS-038": {
+      "shortDescription": "A playful first step into coding: snap blocks together to make characters move, talk and react, in Hindi.",
+      "overview": "Block-Based Coding Fundamentals is a gentle first coding course for Grades 1–12 students. Using drag-and-drop blocks instead of typed code, students make characters move, speak and react, learn about sequences, loops and simple events, and build short stories and games that show what they have learned. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 1–12 (ages 6–18), taught in Hindi."
+    },
+    "CRS-039": {
+      "shortDescription": "Learn core programming ideas step by step on Codely, APTCODER's coding platform, in Hindi, with teacher support.",
+      "overview": "Programming Fundamentals with Codely teaches the building blocks of programming on Codely, APTCODER's own coding platform. Students learn sequences, loops, conditions and variables through short, guided coding challenges that check their work as they go, then put these ideas together in small programs of their own. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 4 months and is designed for Grades 1–12 (ages 6–18), taught in Hindi."
+    },
+    "CRS-040": {
+      "shortDescription": "Discover how web pages are made and build simple pages with text, pictures and colour, in Hindi.",
+      "overview": "Web Development Fundamentals shows Grades 1–3 students how the pages they see online are put together. Students learn what a web page is made of, add headings, text, pictures and links, choose colours and layouts, and build simple pages of their own step by step. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 1–3 (ages 6–9), taught in Hindi."
+    },
+    "CRS-041": {
+      "shortDescription": "Code your own browser games with p5.js: movement, collisions, scores and levels.",
+      "overview": "Game Development using p5.js teaches Grades 7–9 students to build games that run in the browser. Using the p5.js JavaScript library, students draw and animate game characters, handle keyboard and mouse input, detect collisions, keep score and add levels, finishing with an original game they can share. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-042": {
+      "shortDescription": "Turn code into art: draw, animate and create interactive visuals with p5.js.",
+      "overview": "Creative Coding with p5.js shows Grades 7–9 students how code can be used to make art. Students draw shapes and colours with JavaScript, use loops and randomness to create patterns, animate their drawings and make them respond to the mouse and keyboard, building a portfolio of interactive sketches. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 4 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-043": {
+      "shortDescription": "Explore secret codes and ciphers, and learn how cryptography keeps information safe online.",
+      "overview": "Introduction to Cryptography takes Grades 7–9 students into the world of secret codes. Students start with classic ciphers, encode and decode messages, discover how codes can be broken, and learn the ideas behind the encryption, passwords and digital security that protect information online today. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-044": {
+      "shortDescription": "Create colourful digital art with code: shapes, patterns, colours and simple animation.",
+      "overview": "Creative Art with Coding helps Grades 4–6 students express their creativity through code. Students use code to draw shapes, mix colours, repeat patterns and create simple animations, learning loops and sequences through art projects that they design, share and improve. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. By the end, students have a set of finished projects that show what they can do. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-045": {
+      "shortDescription": "Make music with code: build beats, melodies and sound effects step by step.",
+      "overview": "Music Creation with Coding lets Grades 4–6 students compose music by writing code. Students build beats, melodies and sound effects, use loops for rhythm and repetition, layer sounds into songs and connect music to events in their programs, learning core coding ideas through sound. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-046": {
+      "shortDescription": "Understand how blockchains work: blocks, hashes, ledgers and why they are hard to tamper with.",
+      "overview": "Introduction to Blockchain explains to Grades 7–9 students the technology behind digital ledgers and cryptocurrencies. Students learn what a block and a chain are, how hashing links records together, why a shared ledger is hard to tamper with, and where blockchains are used beyond money, through simple simulations and activities. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-047": {
+      "shortDescription": "Collect, clean and explore data, then turn it into charts that answer real questions, with teacher support.",
+      "overview": "Foundations of Data Science introduces Grades 7–9 students to working with data. Students learn to ask questions that data can answer, collect and organise data, spot patterns and errors, calculate simple statistics and present their findings with clear charts and graphs. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-048": {
+      "shortDescription": "Write real Python: variables, loops, conditions, functions and lists in practical programs.",
+      "overview": "Python Programming Concepts teaches Grades 7–9 students to write programs in Python. Students work with variables, input and output, loops, conditions, functions and lists, read and fix errors, and build practical programs such as quizzes, calculators and simple games. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. By the end, students have a set of finished projects that show what they can do. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-049": {
+      "shortDescription": "Learn core programming ideas step by step on Codely, APTCODER's coding platform, for Grades 4–6, with teacher support.",
+      "overview": "Programming Fundamentals with Codely teaches the building blocks of programming on Codely, APTCODER's own coding platform. Students learn sequences, loops, conditions and variables through short, guided coding challenges that check their work as they go, then put these ideas together in small programs of their own. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 4 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-050": {
+      "shortDescription": "Learn JavaScript basics and make web pages interactive with buttons, events and logic.",
+      "overview": "JavaScript Fundamentals introduces Grades 4–6 students to the language that makes websites interactive. Students learn variables, conditions, loops and functions in JavaScript, respond to clicks and other events, and change what a web page shows, building small interactive pages and games. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-051": {
+      "shortDescription": "Discover how AI learns from data, train simple models and think about using AI responsibly, with teacher support.",
+      "overview": "Foundations of Artificial Intelligence & Machine Learning introduces Grades 7–9 students to how computers learn. Students explore what AI is and where they meet it every day, see how machines learn from examples, train simple models to recognise patterns, test how well they work and discuss fairness and responsible use of AI. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-052": {
+      "shortDescription": "Design and code simple games on Codely: characters, controls, scores and levels.",
+      "overview": "Game Development Fundamentals with Codely teaches Grades 4–6 students to design and code their own games on Codely, APTCODER's own coding platform. Students plan a game idea, code characters and controls, add scores, timers and levels, and test their games with friends, learning loops, conditions and events along the way. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 3 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-053": {
+      "shortDescription": "Build and program robots with Vernatics: motors, sensors and simple automated tasks.",
+      "overview": "Vernatics Fundamentals introduces Grades 4–6 students to robotics with APTCODER's Vernatics programme. Students learn how robots sense and move, connect motors and sensors, and program their robots to follow instructions, react to their surroundings and complete simple challenges. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. By the end, students have a set of finished projects that show what they can do. The course runs for 6 months and is designed for Grades 4–6 (ages 9–12)."
+    },
+    "CRS-054": {
+      "shortDescription": "Take robotics further with Vernatics: sensor logic, automation and robot challenges.",
+      "overview": "Advanced Vernatics Concepts takes Grades 7–9 students deeper into robotics. Students combine several sensors and motors, write more complex control logic, design robots that make decisions on their own and solve multi-step challenges, while learning to test and improve their builds. In the Assisted Learning model, students work through guided lessons at their own pace, with a teacher on hand to help whenever they get stuck. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-055": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 1 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 1 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 1 (ages 6–7)."
+    },
+    "CRS-056": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 2 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 2 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 2 (ages 7–8)."
+    },
+    "CRS-057": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 3 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 3 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 3 (ages 8–9)."
+    },
+    "CRS-058": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 4 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 4 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 4 (ages 9–10)."
+    },
+    "CRS-059": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 5 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 5 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-060": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 6 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 6 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-061": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 7 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 7 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-062": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 8 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 8 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-063": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 9 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 9 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-064": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 10 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 10 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-065": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 11 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 11 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-066": {
+      "shortDescription": "Start coding the right way: sequences, loops, conditions and debugging through guided Grade 12 projects, taught live.",
+      "overview": "Coding Fundamentals introduces Grade 12 students to the way programmers think. Students learn to break a problem into steps, write instructions in the right order, repeat actions with loops, make decisions with conditions and find and fix mistakes, building small programs and animations that get a little more ambitious each week. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 3 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-067": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 1 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 1 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 1 (ages 6–7)."
+    },
+    "CRS-068": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 2 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 2 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 2 (ages 7–8)."
+    },
+    "CRS-069": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 3 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 3 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 3 (ages 8–9)."
+    },
+    "CRS-070": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 4 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 4 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 4 (ages 9–10)."
+    },
+    "CRS-071": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 5 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 5 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-072": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 6 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 6 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-073": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 7 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 7 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-074": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 8 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 8 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-075": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 9 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 9 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-076": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 10 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 10 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-077": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 11 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 11 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-078": {
+      "shortDescription": "Build on the basics with variables, events and functions, and combine them into bigger Grade 12 projects, taught live.",
+      "overview": "Intermediate Coding Concepts takes Grade 12 students beyond their first programs. Students work with variables to store and change information, respond to events and user input, organise code into reusable functions and combine these ideas into interactive projects, while practising how to plan a program before writing it. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 9 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-079": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 1 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 1 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 1 (ages 6–7)."
+    },
+    "CRS-080": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 2 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 2 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 2 (ages 7–8)."
+    },
+    "CRS-081": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 3 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 3 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 3 (ages 8–9)."
+    },
+    "CRS-082": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 4 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 4 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 4 (ages 9–10)."
+    },
+    "CRS-083": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 5 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 5 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 5 (ages 10–11)."
+    },
+    "CRS-084": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 6 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 6 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 6 (ages 11–12)."
+    },
+    "CRS-085": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 7 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 7 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 7 (ages 12–13)."
+    },
+    "CRS-086": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 8 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 8 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 8 (ages 13–14)."
+    },
+    "CRS-087": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 9 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 9 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 9 (ages 14–15)."
+    },
+    "CRS-088": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 10 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 10 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 10 (ages 15–16)."
+    },
+    "CRS-089": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 11 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 11 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 11 (ages 16–17)."
+    },
+    "CRS-090": {
+      "shortDescription": "Tackle complex logic, data and multi-step problem solving in larger, more independent Grade 12 projects, taught live.",
+      "overview": "Advanced Coding Concepts stretches Grade 12 students who are comfortable with the basics. Students handle more complex logic, work with lists and data, design multi-step solutions, test their work carefully and improve their code, finishing with larger projects that they plan and build with growing independence. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. Lessons are pitched so that beginners can start comfortably while more confident students are kept challenged. The course runs for 12 months and is designed for Grade 12 (ages 17–18)."
+    },
+    "CRS-091": {
+      "shortDescription": "Learn block-based coding at your own pace: make characters move, react and play games, in Hindi.",
+      "overview": "Block-Based Coding Fundamentals is a self-paced introduction to coding for Grades 4–7 students. Using drag-and-drop blocks, students make characters move and react, learn sequences, loops, conditions and events, and build simple games and animations, all through short recorded lessons with practice after each one. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13), taught in Hindi."
+    },
+    "CRS-092": {
+      "shortDescription": "Learn block-based coding at your own pace: make characters move, react and play games.",
+      "overview": "Block-Based Coding Fundamentals is a self-paced introduction to coding for Grades 4–7 students. Using drag-and-drop blocks, students make characters move and react, learn sequences, loops, conditions and events, and build simple games and animations, all through short recorded lessons with practice after each one. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13)."
+    },
+    "CRS-093": {
+      "shortDescription": "Learn core programming ideas step by step on Codely, APTCODER's coding platform, in Hindi, at your own pace.",
+      "overview": "Programming Fundamentals with Codely teaches the building blocks of programming on Codely, APTCODER's own coding platform. Students learn sequences, loops, conditions and variables through short, guided coding challenges that check their work as they go, then put these ideas together in small programs of their own. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 4 months and is designed for Grades 1–12, taught in Hindi."
+    },
+    "CRS-094": {
+      "shortDescription": "Learn core programming ideas step by step on Codely, APTCODER's coding platform, at your own pace.",
+      "overview": "Programming Fundamentals with Codely teaches the building blocks of programming on Codely, APTCODER's own coding platform. Students learn sequences, loops, conditions and variables through short, guided coding challenges that check their work as they go, then put these ideas together in small programs of their own. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 4 months and is designed for Grades 4–7 (ages 9–13)."
+    },
+    "CRS-095": {
+      "shortDescription": "Move from block coding to typed Python: variables, loops and conditions in real code.",
+      "overview": "The Python Transition Program helps Grades 4–7 students who know block coding take the step to typed Python code. Students see how familiar blocks map to Python, then write their own code with variables, input and output, loops and conditions, learning to read error messages and fix their programs as they go. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13)."
+    },
+    "CRS-096": {
+      "shortDescription": "Move from block coding to typed Python: variables, loops and conditions in real code, in Hindi.",
+      "overview": "The Python Transition Program helps Grades 4–7 students who know block coding take the step to typed Python code. Students see how familiar blocks map to Python, then write their own code with variables, input and output, loops and conditions, learning to read error messages and fix their programs as they go. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13), taught in Hindi."
+    },
+    "CRS-097": {
+      "shortDescription": "Build your first web pages at your own pace with HTML for structure and CSS for style.",
+      "overview": "Web Development Fundamentals is a self-paced introduction to building websites for Grades 4–7 students. Students learn how HTML gives a page its structure and CSS gives it style, add text, images and links, arrange layouts and build a small website of their own, one short recorded lesson at a time. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13)."
+    },
+    "CRS-098": {
+      "shortDescription": "Build your first web pages at your own pace with HTML for structure and CSS for style, in Hindi.",
+      "overview": "Web Development Fundamentals is a self-paced introduction to building websites for Grades 4–7 students. Students learn how HTML gives a page its structure and CSS gives it style, add text, images and links, arrange layouts and build a small website of their own, one short recorded lesson at a time. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 3 months and is designed for Grades 4–7 (ages 9–13), taught in Hindi."
+    },
+    "CRS-099": {
+      "shortDescription": "Collect, clean and explore data, then turn it into charts that answer real questions, at your own pace.",
+      "overview": "Foundations of Data Science introduces Grades 7–9 students to working with data. Students learn to ask questions that data can answer, collect and organise data, spot patterns and errors, calculate simple statistics and present their findings with clear charts and graphs. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. By the end, students have a set of finished projects that show what they can do. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-100": {
+      "shortDescription": "Discover how AI learns from data, train simple models and think about using AI responsibly, at your own pace.",
+      "overview": "Foundations of Artificial Intelligence & Machine Learning introduces Grades 7–9 students to how computers learn. Students explore what AI is and where they meet it every day, see how machines learn from examples, train simple models to recognise patterns, test how well they work and discuss fairness and responsible use of AI. As a Self Learning course, it uses recorded lessons and practice activities that students can follow independently, at a time that suits them. The course runs for 6 months and is designed for Grades 7–9 (ages 12–15)."
+    },
+    "CRS-101": {
+      "shortDescription": "Bring your block coding skills together and build a complete game or story, from idea to finished project.",
+      "overview": "The Block-Based Coding Capstone gives Grades 2–6 students the chance to bring together everything they have learned in block-based coding. Working through the stages of a real project, students plan an idea, build a complete game, story or interactive project built with blocks, test it, fix problems and improve it based on feedback, then present their finished work. Along the way they practise planning, problem solving and explaining their thinking, skills that matter well beyond coding. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. The capstone runs for 6 months and is open to Grades 2–6 (ages 7–11) at all levels."
+    },
+    "CRS-102": {
+      "shortDescription": "Bring your web skills together and build a complete multi-page website, from idea to finished project.",
+      "overview": "The Web Development Capstone gives Grades 2–6 students the chance to bring together everything they have learned in web development. Working through the stages of a real project, students plan an idea, build a complete website with several pages, styling and simple interactivity, test it, fix problems and improve it based on feedback, then present their finished work. Along the way they practise planning, problem solving and explaining their thinking, skills that matter well beyond coding. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. The capstone runs for 6 months and is open to Grades 2–6 (ages 7–11) at all levels."
+    },
+    "CRS-103": {
+      "shortDescription": "Bring your Python skills together and build a complete program that solves a problem you choose.",
+      "overview": "The Python Programming Capstone gives Grades 2–6 students the chance to bring together everything they have learned in Python. Working through the stages of a real project, students plan an idea, build a complete Python program that solves a problem they choose, test it, fix problems and improve it based on feedback, then present their finished work. Along the way they practise planning, problem solving and explaining their thinking, skills that matter well beyond coding. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. The capstone runs for 6 months and is open to Grades 2–6 (ages 7–11) at all levels."
+    },
+    "CRS-104": {
+      "shortDescription": "Bring cloud computing ideas together in a project about online storage, sharing and internet apps.",
+      "overview": "The Cloud Computing Capstone gives Grades 2–6 students the chance to bring together everything they have learned in cloud computing. Working through the stages of a real project, students plan an idea, build a project that uses cloud ideas such as online storage and sharing, test it, fix problems and improve it based on feedback, then present their finished work. Along the way they practise planning, problem solving and explaining their thinking, skills that matter well beyond coding. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. The capstone runs for 6 months and is open to Grades 2–6 (ages 7–11) at all levels."
+    },
+    "CRS-105": {
+      "shortDescription": "Bring your app skills together and design and build a simple app with screens, buttons and logic.",
+      "overview": "The Application Development Capstone gives Grades 2–6 students the chance to bring together everything they have learned in app development. Working through the stages of a real project, students plan an idea, build a simple app with screens, buttons and logic that they design themselves, test it, fix problems and improve it based on feedback, then present their finished work. Along the way they practise planning, problem solving and explaining their thinking, skills that matter well beyond coding. Classes are taught live by an APTCODER instructor, so students can ask questions and get feedback in real time. The capstone runs for 6 months and is open to Grades 2–6 (ages 7–11) at all levels."
+    },
+    "CRS-106": {
+      "shortDescription": "Build a web page in a week: HTML structure, CSS style and a finished page to share.",
+      "overview": "The Web Development Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how websites are built and create a small web page with HTML and CSS. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-107": {
+      "shortDescription": "A fun one-week coding camp: build games and animations with drag-and-drop blocks.",
+      "overview": "The Block-Based Coding Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn the basics of coding with drag-and-drop blocks and build games and animations. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-108": {
+      "shortDescription": "Write your first Python programs in one week of hands-on coding.",
+      "overview": "The Python Programming Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how to write their first Python programs using variables, loops and conditions. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-109": {
+      "shortDescription": "One week of exploring data: collect it, find patterns and present it with charts.",
+      "overview": "The Data Science Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how to collect and explore data, find patterns and present what they discover with charts. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-110": {
+      "shortDescription": "Make digital art and music with code in a creative one-week camp.",
+      "overview": "The Art and Music with Coding Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how to make digital art and music with code, using loops and patterns to create visuals and sounds. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-111": {
+      "shortDescription": "Explore AI in one week: see how machines learn and train a simple model of your own.",
+      "overview": "The Artificial Intelligence & Machine Learning Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn what artificial intelligence is, how machines learn from examples and how to train a simple model. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-112": {
+      "shortDescription": "Discover how blockchains work in one week of hands-on activities and simulations.",
+      "overview": "The Blockchain Concepts Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how blockchains link records with hashes and why shared ledgers are hard to tamper with. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    },
+    "CRS-113": {
+      "shortDescription": "Crack and create secret codes in a one-week camp about ciphers and online security.",
+      "overview": "The Cryptography Concepts Camp is a short, hands-on introduction for Grades 5–9 students who want to try something new. Over one week, students learn how classic ciphers work, how to encode and decode messages and how encryption keeps data safe. Every session is practical and beginner-friendly, so no previous experience is needed, and students who already code will still find ideas to stretch them. Each day of the camp mixes short demonstrations with hands-on build time, so students leave with something they made themselves. The camp is open to Grades 5–9 (ages 10–15) at all levels and is a great way to discover whether they would enjoy a longer course."
+    }
+  }
+}

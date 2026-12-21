@@ -1,33 +1,33 @@
-import { useState } from "react"
-import type { Page } from "../page"
-import CodelyDemo from "../components/CodelyDemo"
-import HeroBackgroundVideo from "../components/HeroBackgroundVideo"
-import SpotlightSection from "../components/spotlight/SpotlightSection"
-import TestimonialsSection from "../components/testimonials/TestimonialsSection"
-import VernaticsVideo from "../components/VernaticsVideo"
-import RecordedClassLead from "../components/RecordedClassLead"
-import { useKccJoin } from "../components/kcc/KccContext"
-import { useLanguage } from "../components/LanguageContext"
-import { siteWideFaqs } from "../data/siteFaqs"
-import { homeCourseSubjects } from "../data/homeCourseSubjects"
-import CourseSubjectLink from "../components/CourseSubjectLink"
-import FreeClassModal from "../components/freeClass/FreeClassModal"
+import { useState } from "react";
+import type { Page } from "../page";
+import CodelyDemo from "../components/CodelyDemo";
+import HeroBackgroundVideo from "../components/HeroBackgroundVideo";
+import SpotlightSection from "../components/spotlight/SpotlightSection";
+import TestimonialsSection from "../components/testimonials/TestimonialsSection";
+import VernaticsVideo from "../components/VernaticsVideo";
+import RecordedClassLead from "../components/RecordedClassLead";
+import { useKccJoin } from "../components/kcc/KccContext";
+import { useLanguage } from "../components/LanguageContext";
+import { siteWideFaqs } from "../data/siteFaqs";
+import { homeCourseSubjects } from "../data/homeCourseSubjects";
+import CourseSubjectLink from "../components/CourseSubjectLink";
+import FreeClassModal from "../components/freeClass/FreeClassModal";
 
 interface Props {
-  navigate: (page: Page) => void
+  navigate: (page: Page) => void;
 }
 
 interface ProjectCategory {
-  title: string
-  description: string
-  skills: string[]
-  examples: string[]
+  title: string;
+  description: string;
+  skills: string[];
+  examples: string[];
   learning: {
-    title: string
-    description: string
-  }[]
-  iconPath: string
-  tone: string
+    title: string;
+    description: string;
+  }[];
+  iconPath: string;
+  tone: string;
 }
 
 const projects: ProjectCategory[] = [
@@ -58,8 +58,7 @@ const projects: ProjectCategory[] = [
     learning: [
       {
         title: "Web Development",
-        description:
-          "Design and build your own websites using HTML, CSS and modern tools.",
+        description: "Design and build your own websites using HTML, CSS and modern tools.",
       },
     ],
     iconPath:
@@ -74,8 +73,7 @@ const projects: ProjectCategory[] = [
     learning: [
       {
         title: "App Development",
-        description:
-          "Build your own mobile apps and turn your ideas into real applications.",
+        description: "Build your own mobile apps and turn your ideas into real applications.",
       },
     ],
     iconPath:
@@ -90,8 +88,7 @@ const projects: ProjectCategory[] = [
     learning: [
       {
         title: "Robotics with Vernatics",
-        description:
-          "Program physical robots and bring code to life in the real world.",
+        description: "Program physical robots and bring code to life in the real world.",
       },
     ],
     iconPath:
@@ -100,8 +97,7 @@ const projects: ProjectCategory[] = [
   },
   {
     title: "Animation & Interactive Stories",
-    description:
-      "Bring characters and stories to life through choices and motion.",
+    description: "Bring characters and stories to life through choices and motion.",
     skills: ["Sequencing", "Events", "Storytelling"],
     examples: ["Interactive story", "Character scene", "Animation"],
     learning: [
@@ -116,8 +112,7 @@ const projects: ProjectCategory[] = [
   },
   {
     title: "AI Projects",
-    description:
-      "Explore patterns, data and machine learning through experiments.",
+    description: "Explore patterns, data and machine learning through experiments.",
     skills: ["Patterns", "Data", "AI concepts"],
     examples: ["Classifier", "Prediction experiment", "Simple chatbot"],
     learning: [
@@ -131,7 +126,7 @@ const projects: ProjectCategory[] = [
       "M9 4a3 3 0 0 0-5 3 4 4 0 0 0-1 7 4 4 0 0 0 6 5V4ZM15 4a3 3 0 0 1 5 3 4 4 0 0 1 1 7 4 4 0 0 1-6 5V4ZM9 12h6",
     tone: "bg-purple-soft text-violet-600",
   },
-]
+];
 
 const possibilities = [
   {
@@ -164,19 +159,13 @@ const possibilities = [
     note: "Use code, controls and sensors as one system.",
     path: "M7 7h10v10H7V7Zm5-4v4m0 10v4M3 12h4m10 0h4",
   },
-]
+];
 
-const faqs = siteWideFaqs
+const faqs = siteWideFaqs;
 /** Phones show this many FAQs, then a "Show all" button; wider screens show every one. */
-const PHONE_FAQS = 5
+const PHONE_FAQS = 5;
 
-function LineIcon({
-  path,
-  className = "h-6 w-6",
-}: {
-  path: string
-  className?: string
-}) {
+function LineIcon({ path, className = "h-6 w-6" }: { path: string; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -190,20 +179,20 @@ function LineIcon({
     >
       <path d={path} />
     </svg>
-  )
+  );
 }
 
 export default function HomePage({ navigate }: Props) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
-  const [activeProject, setActiveProject] = useState(0)
-  const [showMorePossibilities, setShowMorePossibilities] = useState(false)
-  const [freeClassOpen, setFreeClassOpen] = useState(false)
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeProject, setActiveProject] = useState(0);
+  const [showMorePossibilities, setShowMorePossibilities] = useState(false);
+  const [freeClassOpen, setFreeClassOpen] = useState(false);
   // Phones only: extra detail that is folded away to keep the page short (always shown from 640px).
-  const [showProjectDetails, setShowProjectDetails] = useState(false)
-  const [showAllFaqs, setShowAllFaqs] = useState(false)
-  const openKccJoin = useKccJoin()
-  const { t } = useLanguage()
-  const selectedProject = projects[activeProject]!
+  const [showProjectDetails, setShowProjectDetails] = useState(false);
+  const [showAllFaqs, setShowAllFaqs] = useState(false);
+  const openKccJoin = useKccJoin();
+  const { t } = useLanguage();
+  const selectedProject = projects[activeProject]!;
 
   return (
     <div>
@@ -216,14 +205,10 @@ export default function HomePage({ navigate }: Props) {
           <div className="grid w-full grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:grid-cols-[minmax(0,1fr)_28rem] gap-8 lg:gap-14 items-center">
             <div>
               <div className="section-label mb-4 sm:mb-5">
-                {t(
-                  "CHILDREN · TECHNOLOGY · BRIGHTER TOMORROWS",
-                  "बच्चे · तकनीक · उज्ज्वल भविष्य",
-                )}
+                {t("CHILDREN · TECHNOLOGY · BRIGHTER TOMORROWS", "बच्चे · तकनीक · उज्ज्वल भविष्य")}
               </div>
               <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-dark mb-5 sm:mb-6">
-                {t("From Curious Minds", "जिज्ञासु मन से")}
-                <br />
+                {t("From Curious Minds", "जिज्ञासु मन से")} <br />
                 <span className="text-primary">
                   {t("to Confident Creators.", "आत्मविश्वासी रचनाकार तक।")}
                 </span>
@@ -249,8 +234,7 @@ export default function HomePage({ navigate }: Props) {
                   onClick={() => setFreeClassOpen(true)}
                   className="rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white hover:bg-primary-dark transition-colors max-sm:w-full max-sm:py-4"
                 >
-                  {t("Book a Free Class", "मुफ़्त क्लास बुक करें")}{" "}
-                  <span aria-hidden="true">→</span>
+                  {t("Book a Free Class", "मुफ़्त क्लास बुक करें")} <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
@@ -268,7 +252,10 @@ export default function HomePage({ navigate }: Props) {
                     className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold text-primary hover:text-primary-dark max-lg:min-h-11"
                   >
                     Explore Programs
-                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-0.5"
+                    >
                       →
                     </span>
                   </CourseSubjectLink>
@@ -278,7 +265,8 @@ export default function HomePage({ navigate }: Props) {
                   AI &amp; Robotics Programs
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-gray-500">
-                  Explore AI, robotics and technology through engaging, hands-on learning experiences.
+                  Explore AI, robotics and technology through engaging, hands-on learning
+                  experiences.
                 </p>
               </div>
             </div>
@@ -292,9 +280,7 @@ export default function HomePage({ navigate }: Props) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-9">
-            <div className="section-label justify-center mb-4">
-              REAL PROJECTS. REAL SKILLS.
-            </div>
+            <div className="section-label justify-center mb-4">REAL PROJECTS. REAL SKILLS.</div>
             <h2
               id="project-builder-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-dark mb-4"
@@ -302,8 +288,8 @@ export default function HomePage({ navigate }: Props) {
               What Can Your Child Build?
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-gray-500 max-w-3xl mx-auto">
-              From games and websites to AI, robotics and smart devices,
-              children learn by turning ideas into things that actually work.
+              From games and websites to AI, robotics and smart devices, children learn by turning
+              ideas into things that actually work.
             </p>
           </div>
 
@@ -317,8 +303,8 @@ export default function HomePage({ navigate }: Props) {
                 key={project.title}
                 type="button"
                 onClick={() => {
-                  setActiveProject(index)
-                  setShowMorePossibilities(false)
+                  setActiveProject(index);
+                  setShowMorePossibilities(false);
                 }}
                 className={`shrink-0 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors max-lg:min-h-11 ${
                   activeProject === index
@@ -332,9 +318,7 @@ export default function HomePage({ navigate }: Props) {
             ))}
             <button
               type="button"
-              onClick={() =>
-                setShowMorePossibilities((isShowing) => !isShowing)
-              }
+              onClick={() => setShowMorePossibilities((isShowing) => !isShowing)}
               className={`shrink-0 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-black tracking-wide transition-colors max-lg:min-h-11 ${
                 showMorePossibilities
                   ? "border-dark bg-dark text-white"
@@ -344,9 +328,7 @@ export default function HomePage({ navigate }: Props) {
               aria-expanded={showMorePossibilities}
               aria-controls="more-possibilities-panel"
             >
-              {showMorePossibilities
-                ? "SHOW LESS −"
-                : "MORE POSSIBILITIES +"}
+              {showMorePossibilities ? "SHOW LESS −" : "MORE POSSIBILITIES +"}
             </button>
           </div>
 
@@ -354,13 +336,8 @@ export default function HomePage({ navigate }: Props) {
             <div className="rounded-3xl border border-gray-200 bg-white p-5 sm:p-6 max-sm:border-0 max-sm:bg-transparent max-sm:p-0">
               <div className="grid md:grid-cols-2 lg:grid-cols-[0.95fr_1.05fr_1.35fr] gap-5 lg:gap-6 items-stretch">
                 <div className={`rounded-2xl p-5 ${selectedProject.tone}`}>
-                  <LineIcon
-                    path={selectedProject.iconPath}
-                    className="h-8 w-8 mb-4"
-                  />
-                  <h3 className="text-2xl font-black text-dark mb-2">
-                    {selectedProject.title}
-                  </h3>
+                  <LineIcon path={selectedProject.iconPath} className="h-8 w-8 mb-4" />
+                  <h3 className="text-2xl font-black text-dark mb-2">{selectedProject.title}</h3>
                   <p className="text-sm leading-relaxed text-gray-600">
                     {selectedProject.description}
                   </p>
@@ -379,15 +356,14 @@ export default function HomePage({ navigate }: Props) {
                       </span>
                     ))}
                   </div>
-                  <p className={`mt-5 text-xs font-black tracking-widest text-gray-400 mb-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}>
+                  <p
+                    className={`mt-5 text-xs font-black tracking-widest text-gray-400 mb-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}
+                  >
                     EXAMPLE PROJECTS
                   </p>
                   <ul className={`grid gap-2 ${showProjectDetails ? "" : "max-sm:hidden"}`}>
                     {selectedProject.examples.map((example) => (
-                      <li
-                        key={example}
-                        className="flex items-center gap-3 text-sm text-gray-600"
-                      >
+                      <li key={example} className="flex items-center gap-3 text-sm text-gray-600">
                         <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                         {example}
                       </li>
@@ -395,18 +371,20 @@ export default function HomePage({ navigate }: Props) {
                   </ul>
                 </div>
                 <div className="rounded-2xl border border-red-100 bg-peach p-5 md:col-span-2 lg:col-span-1">
-                  <p className={`text-xs font-black tracking-widest text-primary mb-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}>
+                  <p
+                    className={`text-xs font-black tracking-widest text-primary mb-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}
+                  >
                     RELEVANT APTCODER LEARNING
                   </p>
-                  <div className={`grid sm:grid-cols-2 lg:grid-cols-1 gap-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}>
+                  <div
+                    className={`grid sm:grid-cols-2 lg:grid-cols-1 gap-3 ${showProjectDetails ? "" : "max-sm:hidden"}`}
+                  >
                     {selectedProject.learning.map((course) => (
                       <div
                         key={course.title}
                         className="rounded-xl border border-red-100 bg-white p-3.5"
                       >
-                        <h4 className="text-sm font-black text-dark mb-1">
-                          {course.title}
-                        </h4>
+                        <h4 className="text-sm font-black text-dark mb-1">{course.title}</h4>
                         <p className="text-xs leading-relaxed text-gray-500">
                           {course.description}
                         </p>
@@ -443,8 +421,8 @@ export default function HomePage({ navigate }: Props) {
                   IDEAS BEYOND THE SCREEN
                 </p>
                 <h3 className="text-lg sm:text-xl font-black leading-snug">
-                  Technology is not just something to learn. It is something to
-                  use, question and create with.
+                  Technology is not just something to learn. It is something to use, question and
+                  create with.
                 </h3>
               </div>
               <div className="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -455,18 +433,13 @@ export default function HomePage({ navigate }: Props) {
                   >
                     <div className="flex items-start gap-3">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                        <LineIcon
-                          path={possibility.path}
-                          className="h-5 w-5"
-                        />
+                        <LineIcon path={possibility.path} className="h-5 w-5" />
                       </div>
                       <div>
                         <h4 className="text-xs font-black uppercase leading-snug mb-1">
                           {possibility.title}
                         </h4>
-                        <p className="text-xs leading-relaxed text-white/65">
-                          {possibility.note}
-                        </p>
+                        <p className="text-xs leading-relaxed text-white/65">{possibility.note}</p>
                       </div>
                     </div>
                   </article>
@@ -519,9 +492,8 @@ export default function HomePage({ navigate }: Props) {
                   Code a Robot. Watch It Respond.
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-gray-600 mb-5 sm:mb-7">
-                  Program a real robot, control it wirelessly from anywhere,
-                  work with sensors and experiment in the language you
-                  understand best.
+                  Program a real robot, control it wirelessly from anywhere, work with sensors and
+                  experiment in the language you understand best.
                 </p>
                 {/* Phones: the four-word summary is left to the Vernatics page, to keep this short. */}
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-x-10 mb-7 max-sm:hidden">
@@ -532,12 +504,8 @@ export default function HomePage({ navigate }: Props) {
                     ["CREATE", "Test. Change. Try again."],
                   ].map(([term, detail]) => (
                     <div key={term}>
-                      <dt className="text-sm font-black tracking-[0.12em] text-dark">
-                        {term}
-                      </dt>
-                      <dd className="mt-1 text-sm leading-relaxed text-gray-600">
-                        {detail}
-                      </dd>
+                      <dt className="text-sm font-black tracking-[0.12em] text-dark">{term}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-gray-600">{detail}</dd>
                     </div>
                   ))}
                 </dl>
@@ -576,9 +544,9 @@ export default function HomePage({ navigate }: Props) {
                   Courses &amp; Learning Paths
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-gray-600 mb-3 max-w-md">
-                  Find a learning approach that works for your child. Explore
-                  coding, AI and other technology learning opportunities through
-                  live instruction, guided support or self-paced learning.
+                  Find a learning approach that works for your child. Explore coding, AI and other
+                  technology learning opportunities through live instruction, guided support or
+                  self-paced learning.
                 </p>
                 <button
                   type="button"
@@ -618,9 +586,7 @@ export default function HomePage({ navigate }: Props) {
                       <h4 className="text-xs font-black tracking-widest text-dark">
                         {format.name}
                       </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
-                        {format.copy}
-                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{format.copy}</p>
                     </div>
                   </li>
                 ))}
@@ -638,14 +604,12 @@ export default function HomePage({ navigate }: Props) {
                 India’s Coding Olympiad
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-gray-600 mb-2 sm:mb-5">
-                A national coding challenge where young learners test their
-                skills, compete in coding tracks and earn recognition for what
-                they can do.
+                A national coding challenge where young learners test their skills, compete in
+                coding tracks and earn recognition for what they can do.
               </p>
               <p className="text-xs font-black tracking-wide text-gray-500 max-sm:hidden">
-                CHOOSE YOUR TRACK <span className="text-primary">→</span> TAKE
-                THE CHALLENGE <span className="text-primary">→</span> EARN
-                RECOGNITION
+                CHOOSE YOUR TRACK <span className="text-primary">→</span> TAKE THE CHALLENGE{" "}
+                <span className="text-primary">→</span> EARN RECOGNITION
               </p>
               <div className="mt-auto pt-3">
                 <button
@@ -669,8 +633,8 @@ export default function HomePage({ navigate }: Props) {
                 The Kids Coding Community
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-gray-600 mb-2 sm:mb-5">
-                Keep learning long after the class ends, in a free community
-                for continued learning, building, sharing and problem-solving.
+                Keep learning long after the class ends, in a free community for continued learning,
+                building, sharing and problem-solving.
               </p>
               <p className="text-xs font-black tracking-wide text-gray-500 max-sm:hidden">
                 LEARN <span className="text-primary">→</span> BUILD{" "}
@@ -699,19 +663,14 @@ export default function HomePage({ navigate }: Props) {
 
       <RecordedClassLead />
 
-      <section
-        className="py-12 sm:py-20 bg-white"
-        aria-labelledby="faq-heading"
-      >
+      <section className="py-12 sm:py-20 bg-white" aria-labelledby="faq-heading">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <div className="section-label mb-3">FAQS</div>
             <h2 id="faq-heading" className="text-3xl font-black text-dark mb-3">
               Questions? We’ve Got Answers.
             </h2>
-            <p className="text-sm text-gray-500">
-              Clear answers about learning with APTCODER.
-            </p>
+            <p className="text-sm text-gray-500">Clear answers about learning with APTCODER.</p>
           </div>
           <div>
             {faqs.map((faq, index) => (
@@ -735,9 +694,7 @@ export default function HomePage({ navigate }: Props) {
                   </span>
                 </button>
                 {openFaq === index && (
-                  <p className="mt-3 pr-10 text-sm leading-relaxed text-gray-500">
-                    {faq.a}
-                  </p>
+                  <p className="mt-3 pr-10 text-sm leading-relaxed text-gray-500">{faq.a}</p>
                 )}
               </div>
             ))}
@@ -756,16 +713,13 @@ export default function HomePage({ navigate }: Props) {
 
       <section className="py-12 sm:py-16 bg-peach">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-black tracking-widest text-primary mb-3">
-            READY TO BEGIN?
-          </p>
+          <p className="text-xs font-black tracking-widest text-primary mb-3">READY TO BEGIN?</p>
           {/* One line on desktop (about 980px at 40px); wraps naturally on smaller screens. */}
           <h2 className="text-3xl sm:text-4xl xl:text-[2.5rem] lg:tracking-[-0.025em] lg:whitespace-nowrap font-black text-dark mb-4">
             Turn Curiosity Into Something Your Child Can Build.
           </h2>
           <p className="text-sm text-gray-500 max-w-2xl mx-auto mb-7">
-            Start with a conversation and find a learning path that fits your
-            child.
+            Start with a conversation and find a learning path that fits your child.
           </p>
           <button
             type="button"
@@ -780,5 +734,5 @@ export default function HomePage({ navigate }: Props) {
       {/* Opened by both "Book a Free Class" buttons on this page. */}
       <FreeClassModal open={freeClassOpen} onOpenChange={setFreeClassOpen} />
     </div>
-  )
+  );
 }

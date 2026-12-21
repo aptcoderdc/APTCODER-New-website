@@ -5,19 +5,26 @@
 
 export const CONTACT_EMAIL = "hello@aptcoder.com";
 
-/** APTCODER’s learning platform (Codely). */
-export const CODELY_PORTAL_URL = "https://portal.aptcoder.com/dist/home.html";
+/** Codely Platform: APTCODER’s coding practice platform (footer "Codely Platform" link). */
+export const CODELY_PORTAL_URL = "https://codely.staging.platform.aptcoder.com/home.html";
 
-/** Header Sign In and Join for Free buttons (APTCODER coding platform, staging). */
-export const SIGN_IN_URL = "https://coding.app.staging.platform.aptcoder.com/login";
-export const SIGN_UP_URL = "https://coding.app.staging.platform.aptcoder.com/signup";
+/** Student Login and Join for Free (sign up): the student portal on Edubate. */
+export const SIGN_IN_URL = "https://aptcoder.edubate.in/";
+export const SIGN_UP_URL = "https://aptcoder.edubate.in/signup";
+
+/**
+ * Whether students may create their own account on the student portal. While false, course
+ * pages show only the registration form (our team follows up) and a "Sign In on Student
+ * Portal" link; set it to true to also show "Register on Student Portal" (SIGN_UP_URL).
+ */
+export const SELF_REGISTRATION_OPEN = false;
 
 export const CONTACT_PHONE = "+91-9318497057";
 /** `tel:` link (digits only, with country code) so phones open the dialler. */
 export const CONTACT_PHONE_HREF = "tel:+919318497057";
 
 export const OFFICE_ADDRESS_LINES = [
-  "APTCODER C/O BHARAT IMPACT",
+  "APTCODER",
   "C-26, C Block, Sector 59",
   "Noida, Uttar Pradesh 201309",
 ] as const;

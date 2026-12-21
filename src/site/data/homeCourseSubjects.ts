@@ -1,6 +1,6 @@
 /**
  * Subjects that each homepage "Explore" link opens the Courses page with, selected in the
- * subject bar. Names are the workbook's own subjects (Course Master (2) › Subject).
+ * subject bar. Names are the workbook's own subjects (Course Master › Subject).
  */
 export const homeCourseSubjects = {
   /** Hero "Enrolling Now" card: AI & Robotics Programs. */

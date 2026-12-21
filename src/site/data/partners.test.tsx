@@ -40,7 +40,10 @@ describe("brand and partner assets", () => {
     expect(section.getAllByRole("img")).toHaveLength(partners.length);
     expect(container.querySelectorAll("img")).toHaveLength(partners.length * 2);
     for (const partner of partners) {
-      expect(screen.getByAltText(partner.fullName)).toHaveAttribute("src", partner.src);
+      // Both copies carry alt text (no empty alt for audits); only one is exposed to screen readers.
+      const logos = screen.getAllByAltText(partner.fullName);
+      expect(logos).toHaveLength(2);
+      for (const logo of logos) expect(logo).toHaveAttribute("src", partner.src);
       expect(section.queryByText(partner.name)).not.toBeInTheDocument();
     }
   });

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { pageHref, pagePaths, sectionIds } from "@/site/page";
-import { CODELY_PORTAL_URL } from "@/site/data/contact";
+import { CODELY_PORTAL_URL, SIGN_IN_URL } from "@/site/data/contact";
 import { LanguageProvider } from "./LanguageContext";
 import { KccJoinProvider } from "./kcc/KccContext";
 import Footer from "./Footer";
@@ -56,6 +56,7 @@ describe("footer links", () => {
       ["Privacy Policy", pagePaths.privacy],
       ["Terms & Conditions", pagePaths.terms],
       [/Codely Platform/, CODELY_PORTAL_URL],
+      [/Student Login \/ Sign Up/, SIGN_IN_URL],
     ] as const) {
       const link = screen.getByRole("link", { name });
       expect(link).toHaveAttribute("href", href);
@@ -67,7 +68,7 @@ describe("footer links", () => {
     withProviders(<Footer navigate={vi.fn()} />);
     expect(screen.getByText(/SNN Eduworld Pvt Ltd brands:/)).toBeInTheDocument();
     for (const [name, href] of [
-      [/^APTCODER \(aptcoder\.com/, "https://aptcoder.com/"],
+      [/^APTCODER \(newweb\.aptcoder\.com/, "https://newweb.aptcoder.com/"],
       [/^Kaushal Hub \(kaushalhub\.in/, "https://kaushalhub.in/"],
       [/^Edubate \(edubate\.in/, "https://www.edubate.in/"],
     ] as const) {
@@ -87,20 +88,17 @@ describe("footer links", () => {
 });
 
 describe("navbar", () => {
-  it("search opens the course search; Sign In and Join for Free open the platform in a new tab", () => {
+  it("search opens the course search; Student Login and Join for Free open the student portal in a new tab", () => {
     const navigate = vi.fn();
     withProviders(<Navbar currentPage="home" navigate={navigate} />);
     fireEvent.click(screen.getByRole("button", { name: "Search courses" }));
     expect(navigate).toHaveBeenCalledWith("courses", sectionIds.courseSearch);
-    const signIn = screen.getByRole("link", { name: "Sign In" });
-    expect(signIn).toHaveAttribute(
-      "href",
-      "https://coding.app.staging.platform.aptcoder.com/login",
-    );
+    const signIn = screen.getByRole("link", { name: "Student Login" });
+    expect(signIn).toHaveAttribute("href", "https://aptcoder.edubate.in/");
     expect(signIn).toHaveAttribute("target", "_blank");
     expect(signIn).toHaveAttribute("rel", "noopener noreferrer");
     const join = screen.getByRole("link", { name: "Join for Free" });
-    expect(join).toHaveAttribute("href", "https://coding.app.staging.platform.aptcoder.com/signup");
+    expect(join).toHaveAttribute("href", "https://aptcoder.edubate.in/signup");
     expect(join).toHaveAttribute("target", "_blank");
     expect(join).toHaveAttribute("rel", "noopener noreferrer");
   });
@@ -109,13 +107,13 @@ describe("navbar", () => {
     withProviders(<Navbar currentPage="home" navigate={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const menu = within(screen.getByRole("dialog", { name: "Menu" }));
-    expect(menu.getByRole("link", { name: "Sign In" })).toHaveAttribute(
+    expect(menu.getByRole("link", { name: "Student Login" })).toHaveAttribute(
       "href",
-      "https://coding.app.staging.platform.aptcoder.com/login",
+      "https://aptcoder.edubate.in/",
     );
     expect(menu.getByRole("link", { name: "Join for Free" })).toHaveAttribute(
       "href",
-      "https://coding.app.staging.platform.aptcoder.com/signup",
+      "https://aptcoder.edubate.in/signup",
     );
   });
 

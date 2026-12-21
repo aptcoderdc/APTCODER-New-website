@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the website course catalogue from docs/Course_Catalogue_Website.xlsx.
 
-Source: the "Course Master (2)" sheet (one row per course), checked against the dropdown values
-on the "Lists (2)" sheet. The older "Course Master" sheet is no longer used.
+Source: the "Course Master (2)" sheet (one row per course), checked against the dropdown
+values on the "Lists (2)" sheet (or "Lists" if a workbook has no "Lists (2)"). The workbook
+is opened read-only and never written to. (docs/Courses.xlsx is an earlier workbook; nothing
+reads it any more.)
 
 Rules (all from the workbook):
   - Only rows whose Type is Course, Camp or Capstone and whose LMS Status is Active are used.
@@ -11,16 +13,25 @@ Rules (all from the workbook):
   - Title: the "Display Name (cleaned from "New Lesson Name")" column; the LMS name only if a
     row has no display name (listed in the report). Nothing is reworded.
   - Subject, Type (= Program Type), Learning Model and Language are copied as written and must be
-    values listed on Lists (2). "Not specified" is kept as data; the site never shows it as a
+    values listed on Lists. "Not specified" is kept as data; the site never shows it as a
     filter option or badge (see src/site/data/courseCatalogue.ts).
   - Grades: the "Grades Covered" column ("5" or "10, 11, 12") is the full list of grades a course
     covers. The Grade column ("Grade 5" or "Multi-Grade") must agree with it.
   - Age Group and Course Duration are copied as written.
   - The Subject is the catalogue's subject bar; there are no separate website categories.
-  - Difficulty and Live Level are kept for reference only; the site has no Level filter.
+  - Difficulty and Level are kept for reference only; the site has no Level filter. The column
+    is "Live Level" on Course Master (2) and "Level" on older sheets; both are read the same
+    way, and its allowed values are the "Live Level" column on Lists.
+  - Pricing: "Number Of Lessons" -> lessons, "Planned Sessions" -> plannedSessions,
+    "Rate / Session (₹)" -> ratePerSession, "Course Price (MRP ₹)" -> priceAmount and
+    priceDisplay ("₹19,000"), "Extra Sessions Policy" -> extraSessionsPolicy. The build stops
+    if lessons and planned sessions differ, or if sessions x rate is not the price.
   - Display order = row order on the sheet.
-  - Fields the workbook does not contain (description, lessons, overview, outcomes, syllabus,
-    price...) are left empty; the site hides them.
+  - Short descriptions and overviews are not in the workbook: they are written in
+    src/site/data/courseDescriptions.json (keyed by Record ID) and merged in here. A course
+    without one is listed in the report.
+  - Other fields the workbook does not contain (outcomes, syllabus...) are left empty; the
+    site hides them.
   - Thumbnails are handled separately (src/site/data/courseThumbnails.json).
 
     python3 -m pip install -r requirements-catalogue.txt
@@ -42,8 +53,10 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "docs" / "Course_Catalogue_Website.xlsx"
 SHEET = "Course Master (2)"
-LISTS_SHEET = "Lists (2)"
+# Dropdown values: "Lists (2)" goes with "Course Master (2)"; "Lists" is the fallback.
+LISTS_SHEETS = ("Lists (2)", "Lists")
 OUTPUT = ROOT / "src" / "site" / "data" / "courseCatalogue.generated.json"
+DESCRIPTIONS = ROOT / "src" / "site" / "data" / "courseDescriptions.json"
 
 INCLUDED_TYPES = ("Course", "Camp", "Capstone")
 ACTIVE = "Active"
@@ -57,21 +70,38 @@ COL_SUBJECT = "Subject"
 COL_MODEL = "Learning Model"
 COL_DIFFICULTY = "Difficulty"
 COL_GRADE = "Grade"
-COL_LIVE_LEVEL = "Live Level"
+COL_LEVEL = "Live Level"
+# Older sheets call the same column "Level"; it is read as "Live Level".
+COLUMN_ALIASES = {"Level": COL_LEVEL}
+LISTS_COL_LEVEL = "Live Level"
 COL_LANGUAGE = "Language"
 COL_STATUS = "LMS Status"
 COL_GRADES_COVERED = "Grades Covered"
 COL_AGE = "Age Group"
 COL_DURATION = "Course Duration"
 COL_FLAGS = "Data Flags"
+COL_LESSONS = "Number Of Lessons"
+COL_SESSIONS = "Planned Sessions"
+COL_RATE = "Rate / Session (₹)"
+COL_PRICE = "Course Price (MRP ₹)"
+COL_EXTRA = "Extra Sessions Policy"
 REQUIRED_COLUMNS = (
     COL_ID, COL_SNO, COL_LMS_NAME, COL_DISPLAY, COL_TYPE, COL_SUBJECT, COL_MODEL,
-    COL_DIFFICULTY, COL_GRADE, COL_LIVE_LEVEL, COL_LANGUAGE, COL_STATUS, COL_GRADES_COVERED,
-    COL_AGE, COL_DURATION,
+    COL_DIFFICULTY, COL_GRADE, COL_LEVEL, COL_LANGUAGE, COL_STATUS, COL_GRADES_COVERED,
+    COL_AGE, COL_DURATION, COL_LESSONS, COL_SESSIONS, COL_RATE, COL_PRICE, COL_EXTRA,
 )
 
-# Columns on Lists (2) whose values a Course Master (2) cell must use.
-LIST_COLUMNS = (COL_TYPE, COL_SUBJECT, COL_MODEL, COL_LANGUAGE, COL_GRADE)
+# Course Master column -> Lists column whose values that column's cells must use.
+LIST_COLUMNS = {
+    COL_TYPE: COL_TYPE,
+    COL_SUBJECT: COL_SUBJECT,
+    COL_MODEL: COL_MODEL,
+    COL_LANGUAGE: COL_LANGUAGE,
+    COL_GRADE: COL_GRADE,
+    COL_LEVEL: LISTS_COL_LEVEL,
+}
+# Values the Level column may hold that are not dropdown entries on Lists.
+LEVEL_EXTRA = {"N/A"}
 
 UNRESOLVED = {"", "not specified"}
 UNRESOLVED_MODELS = UNRESOLVED | {"alts (meaning to confirm)", "recorded", "n/a (assessment)"}
@@ -80,8 +110,70 @@ UNRESOLVED_MODELS = UNRESOLVED | {"alts (meaning to confirm)", "recorded", "n/a 
 def clean(value: Any) -> str | None:
     if value is None:
         return None
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)  # e.g. Source Sno. stored as 1.0
     text = re.sub(r"\s+", " ", str(value)).strip()
     return text or None
+
+
+def header_name(value: Any) -> str | None:
+    """Column header as the script knows it ("Level" is read as "Live Level")."""
+    name = clean(value)
+    return COLUMN_ALIASES.get(name, name) if name else None
+
+
+def whole_number(record_id: str, column: str, value: Any) -> int | None:
+    """A count or rupee amount cell: empty, or a whole number (19000, 19000.0, "19,000")."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    if isinstance(value, bool):
+        raise ValueError(f"{record_id}: {column} {value!r} is not a number")
+    if isinstance(value, (int, float)):
+        number = float(value)
+    else:
+        text = re.sub(r"[₹,\s]", "", str(value))
+        if not re.fullmatch(r"\d+(\.0+)?", text):
+            raise ValueError(f"{record_id}: {column} {value!r} is not a number")
+        number = float(text)
+    if not number.is_integer() or number < 0:
+        raise ValueError(f"{record_id}: {column} {value!r} is not a whole number")
+    return int(number)
+
+
+def format_rupees(amount: int | None) -> str | None:
+    """19000 -> "₹19,000" (Indian digit grouping: 150000 -> "₹1,50,000")."""
+    if amount is None:
+        return None
+    digits = str(amount)
+    head, tail = digits[:-3], digits[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return "₹" + ",".join(groups + [tail])
+
+
+def pricing(record_id: str, row: dict[str, Any]) -> dict[str, Any]:
+    lessons = whole_number(record_id, COL_LESSONS, row.get(COL_LESSONS))
+    sessions = whole_number(record_id, COL_SESSIONS, row.get(COL_SESSIONS))
+    rate = whole_number(record_id, COL_RATE, row.get(COL_RATE))
+    price = whole_number(record_id, COL_PRICE, row.get(COL_PRICE))
+    if lessons is not None and sessions is not None and lessons != sessions:
+        raise ValueError(
+            f"{record_id}: {COL_LESSONS} ({lessons}) differs from {COL_SESSIONS} ({sessions})"
+        )
+    if None not in (sessions, rate, price) and sessions * rate != price:
+        raise ValueError(f"{record_id}: {sessions} sessions x ₹{rate} is not {COL_PRICE} ₹{price}")
+    return {
+        "lessons": lessons,
+        "plannedSessions": sessions,
+        "ratePerSession": rate,
+        "priceAmount": price,
+        "priceDisplay": format_rupees(price),
+        "extraSessionsPolicy": clean(row.get(COL_EXTRA)),
+    }
 
 
 def slugify(value: str) -> str:
@@ -139,7 +231,8 @@ def row_to_course(row: dict[str, Any]) -> dict[str, Any]:
     if not subject or subject.casefold() in UNRESOLVED:
         raise ValueError(f"{record_id}: has no Subject")
     grades = parse_grades(record_id, clean(row[COL_GRADE]), row[COL_GRADES_COVERED])
-    live_level = clean(row[COL_LIVE_LEVEL])
+    live_level = clean(row[COL_LEVEL])
+    prices = pricing(record_id, row)
 
     return {
         "id": record_id,
@@ -152,11 +245,12 @@ def row_to_course(row: dict[str, Any]) -> dict[str, Any]:
         "subject": subject,
         "programType": clean(row[COL_TYPE]),
         "learningModel": clean(row[COL_MODEL]) or "Not specified",
-        # Difficulty / Live Level: reference only (no Level filter on the site).
+        # Difficulty / Level: reference only (no Level filter on the site).
         "level": clean(row[COL_DIFFICULTY]) or "Not specified",
         "liveLevel": None if live_level in (None, "N/A") else live_level,
         "language": clean(row[COL_LANGUAGE]) or "Not specified",
-        "lessons": None,
+        "lessons": prices["lessons"],
+        "plannedSessions": prices["plannedSessions"],
         "grades": grades,
         "gradeFrom": grades[0] if grades else None,
         "gradeTo": grades[-1] if grades else None,
@@ -172,7 +266,10 @@ def row_to_course(row: dict[str, Any]) -> dict[str, Any]:
         "prerequisites": None,
         "certificate": None,
         "enrolCta": None,
-        "priceDisplay": None,
+        "priceDisplay": prices["priceDisplay"],
+        "priceAmount": prices["priceAmount"],
+        "ratePerSession": prices["ratePerSession"],
+        "extraSessionsPolicy": prices["extraSessionsPolicy"],
         "faqs": [],
         "relatedCourseIds": [],
         "seoTitle": None,
@@ -198,11 +295,38 @@ def ordered_values(courses, field, unresolved=UNRESOLVED, order=()) -> list[str]
     return sorted(values, key=lambda v: (rank.get(v.casefold(), len(rank)), values.index(v)))
 
 
+def load_descriptions(path: Path = DESCRIPTIONS) -> dict[str, dict[str, str]]:
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))["descriptions"]
+
+
+def apply_descriptions(
+    courses: list[dict[str, Any]], descriptions: dict[str, dict[str, str]]
+) -> list[str]:
+    """Copies each course's shortDescription and overview in; returns IDs that have none."""
+    missing: list[str] = []
+    for course in courses:
+        entry = descriptions.get(course["id"])
+        if not entry:
+            missing.append(course["id"])
+            continue
+        course["shortDescription"] = clean(entry.get("shortDescription"))
+        course["overview"] = clean(entry.get("overview"))
+    return missing
+
+
+def lists_sheet_name(sheetnames) -> str:
+    """The first of LISTS_SHEETS the workbook has."""
+    for name in LISTS_SHEETS:
+        if name in sheetnames:
+            return name
+    raise ValueError(f"Workbook has none of the sheets {', '.join(LISTS_SHEETS)}")
+
+
 def read_lists(workbook) -> dict[str, list[str]]:
-    """Dropdown values per column on Lists (2), in sheet order."""
-    if LISTS_SHEET not in workbook.sheetnames:
-        raise ValueError(f"Workbook is missing the {LISTS_SHEET} sheet")
-    rows = workbook[LISTS_SHEET].iter_rows(values_only=True)
+    """Dropdown values per column on the Lists sheet, in sheet order."""
+    rows = workbook[lists_sheet_name(workbook.sheetnames)].iter_rows(values_only=True)
     headers = [clean(value) for value in next(rows)]
     lists: dict[str, list[str]] = {header: [] for header in headers if header}
     for values in rows:
@@ -219,19 +343,24 @@ def main() -> int:
     workbook = load_workbook(WORKBOOK, data_only=True, read_only=True)
     if SHEET not in workbook.sheetnames:
         raise ValueError(f"Workbook is missing the {SHEET} sheet")
+    lists_sheet = lists_sheet_name(workbook.sheetnames)
     lists = read_lists(workbook)
     rows = workbook[SHEET].iter_rows(values_only=True)
-    headers = [clean(value) for value in next(rows)]
+    headers = [header_name(value) for value in next(rows)]
     missing = [column for column in REQUIRED_COLUMNS if column not in headers]
     if missing:
         raise ValueError(f"{SHEET} is missing columns: {', '.join(missing)}")
 
     records = [dict(zip(headers, values)) for values in rows if any(v is not None for v in values)]
     for record in records:
-        for column in LIST_COLUMNS:
+        for column, list_column in LIST_COLUMNS.items():
             value = clean(record[column])
-            if value and value not in lists.get(column, []):
-                raise ValueError(f"{record[COL_ID]}: {column} {value!r} is not on {LISTS_SHEET}")
+            if column == COL_LEVEL and value in LEVEL_EXTRA:
+                continue
+            if value and value not in lists.get(list_column, []):
+                raise ValueError(
+                    f"{record[COL_ID]}: {column} {value!r} is not on {lists_sheet} › {list_column}"
+                )
     selected = [
         r for r in records
         if clean(r[COL_TYPE]) in INCLUDED_TYPES and clean(r[COL_STATUS]) == ACTIVE
@@ -242,6 +371,7 @@ def main() -> int:
     if len({course["id"] for course in courses}) != len(courses):
         raise ValueError("Duplicate Record IDs among selected courses")
     assign_route_slugs(courses)
+    missing_descriptions = apply_descriptions(courses, load_descriptions())
 
     options = {
         "subjects": ordered_values(courses, "subject", order=lists[COL_SUBJECT]),
@@ -261,12 +391,13 @@ def main() -> int:
 
     # ---- Report -------------------------------------------------------------------------
     by_type = Counter((clean(r[COL_TYPE]), clean(r[COL_STATUS])) for r in records)
-    print(f"{SHEET} records: {len(records)}")
+    print(f"{SHEET} records: {len(records)} (dropdowns checked against {lists_sheet})")
     for kind in INCLUDED_TYPES:
         inactive = sum(n for (t, s), n in by_type.items() if t == kind and s != ACTIVE)
         print(f"  {kind}: {by_type[(kind, ACTIVE)]} active, {inactive} not active")
     print(f"Courses written to the website catalogue: {len(courses)}")
-    for key in ("subject", "learningModel", "language", "duration"):
+    for key in ("subject", "learningModel", "language", "duration", "lessons", "priceDisplay",
+                "ratePerSession", "extraSessionsPolicy"):
         print(f"By {key}: {dict(Counter(c[key] for c in courses))}")
     print(f"Options: {json.dumps(options, ensure_ascii=False)}")
     for c in courses:
@@ -274,6 +405,13 @@ def main() -> int:
             print(f"  NO DISPLAY NAME - using LMS name for now: {c['id']} {c['title']!r}")
         if not c["grades"]:
             print(f"  NO GRADES: {c['id']} {c['title']!r}")
+    no_price = [c["id"] for c in courses if c["priceAmount"] is None or c["lessons"] is None]
+    print(f"Courses without lessons or a price: {len(no_price)}")
+    for course_id in no_price:
+        print(f"  NO PRICE / LESSONS: {course_id}")
+    print(f"Courses without a description in {DESCRIPTIONS.name}: {len(missing_descriptions)}")
+    for course_id in missing_descriptions:
+        print(f"  NO DESCRIPTION: {course_id}")
     flagged = [r for r in selected if clean(r.get(COL_FLAGS))]
     print(f"Rows with Data Flags (shown as written; please confirm in the sheet): {len(flagged)}")
     for r in flagged:

@@ -34,7 +34,7 @@ describe("homepage hero and final CTA", () => {
   it("has the new card, subheading, description and a single hero CTA", () => {
     expect(home).toContain("AI &amp; Robotics Programs");
     expect(home).not.toContain("Robotics Learning Programs");
-    expect(home).toMatch(/Explore Programs\s*<span aria-hidden="true"[^>]*>\s*→/);
+    expect(home).toMatch(/Explore Programs\s*<span\s+aria-hidden="true"[^>]*>\s*→/);
     expect(home).toContain('className="enrolling-dot"');
     expect(home).not.toMatch(/Summer Coding Camp|Explore Camp|Explore How We Teach/);
     expect(home).toContain("AI, Robotics & Coding — Made Understandable for Every Child.");
@@ -58,7 +58,10 @@ describe("footer", () => {
     expect(list.getByRole("link", { name: "Our Courses" })).toBeInTheDocument();
     expect(list.queryByText("Coding Courses")).toBeNull();
     const codely = list.getByRole("link", { name: /Codely Platform/ });
-    expect(codely).toHaveAttribute("href", "https://portal.aptcoder.com/dist/home.html");
+    expect(codely).toHaveAttribute(
+      "href",
+      "https://codely.staging.platform.aptcoder.com/home.html",
+    );
     expect(codely).toHaveAttribute("target", "_blank");
     expect(codely).toHaveAttribute("rel", "noopener noreferrer");
   });

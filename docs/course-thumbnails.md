@@ -1,8 +1,7 @@
 # Course thumbnails: mapping report
 
-- **Source:** 79 images in `public/Thumbnail Samples`, named after LMS course names (the `LMS Course Name (original)` column of `docs/Course_Catalogue_Website.xlsx`).
-- **Courses in the catalogue:** 108 (active Course, Camp and Capstone records in Course Master).
-- **Courses with a thumbnail:** 55, using 40 images. **Without:** 53 (they keep the placeholder; no matching image exists).
+- **Source:** 79 images in `public/Thumbnail Samples`, named after LMS course names (the `LMS Course Name (original)` column of `docs/Courses.xlsx`).
+- **Current state (Phase 5, 2026-12-14):** all 113 courses in `docs/Courses.xlsx` › Course Master have a 1280×720 thumbnail mapped in `src/site/data/courseThumbnails.json`. CRS-055, CRS-067 and CRS-079 (Live, All Levels, Grade 1) now use `Demo-Grade-1 (ALTS)` instead of the Grade 1 Assisted Learning images. The report below is the original, earlier mapping and is kept for history.
 
 ## Rules
 

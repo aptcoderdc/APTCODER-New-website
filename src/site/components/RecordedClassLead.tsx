@@ -1,62 +1,56 @@
-import { useState, type FormEvent } from "react"
-import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { sendToSheet } from "../api/sheetForms"
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../data/contact"
-import { FIELD_TEXT } from "./formFieldStyles"
+import { useState, type FormEvent } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { sendToSheet } from "../api/sheetForms";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../data/contact";
+import { FIELD_TEXT } from "./formFieldStyles";
 import {
   POPUP_ACTIONS,
   POPUP_CLOSE,
   POPUP_CLOSE_WRAP,
   POPUP_CONTENT,
   POPUP_OVERLAY,
-} from "./popupStyles"
+} from "./popupStyles";
 
-const interests = [
-  "Coding & Games",
-  "AI",
-  "Robotics",
-  "Websites & Apps",
-  "Not sure yet",
-]
+const interests = ["Coding & Games", "AI", "Robotics", "Websites & Apps", "Not sure yet"];
 const experienceLevels = [
   "New to technology learning",
   "Tried coding before",
   "Already builds projects",
-]
+];
 
 export default function RecordedClassLead() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [step, setStep] = useState<1 | 2 | 3>(1)
-  const [parentName, setParentName] = useState("")
-  const [email, setEmail] = useState("")
-  const [grade, setGrade] = useState("")
-  const [experience, setExperience] = useState("")
-  const [interest, setInterest] = useState("")
-  const [watching, setWatching] = useState(false)
-  const [website, setWebsite] = useState("")
+  const [isOpen, setIsOpen] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [parentName, setParentName] = useState("");
+  const [email, setEmail] = useState("");
+  const [grade, setGrade] = useState("");
+  const [experience, setExperience] = useState("");
+  const [interest, setInterest] = useState("");
+  const [watching, setWatching] = useState(false);
+  const [website, setWebsite] = useState("");
   // The answers are saved in the Google Sheet before step 3 is shown.
-  const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle")
+  const [status, setStatus] = useState<"idle" | "sending" | "failed">("idle");
 
   const submitAnswers = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!grade || !experience || !interest || status === "sending") return
-    setStatus("sending")
+    event.preventDefault();
+    if (!grade || !experience || !interest || status === "sending") return;
+    setStatus("sending");
     const result = await sendToSheet(
       "recorded_class",
       { parentName: parentName.trim(), email: email.trim(), grade, experience, interest },
       website,
-    )
+    );
     if (result.ok) {
-      setStatus("idle")
-      setStep(3)
+      setStatus("idle");
+      setStep(3);
     } else {
-      setStatus("failed")
+      setStatus("failed");
     }
-  }
+  };
 
   const close = () => {
-    if (status !== "sending") setIsOpen(false)
-  }
+    if (status !== "sending") setIsOpen(false);
+  };
 
   return (
     <>
@@ -69,14 +63,14 @@ export default function RecordedClassLead() {
             Find the Right Class for Your Child
           </h2>
           <p className="text-sm leading-relaxed text-gray-400 max-w-xl mx-auto mb-7">
-            Tell us a little about your child and we’ll recommend a recorded
-            class to try right away.
+            Tell us a little about your child and we’ll recommend a recorded class to try right
+            away.
           </p>
           <button
             type="button"
             onClick={() => {
-              setStep(1)
-              setIsOpen(true)
+              setStep(1);
+              setIsOpen(true);
             }}
             className="rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white hover:bg-primary-dark"
           >
@@ -102,19 +96,18 @@ export default function RecordedClassLead() {
                 aria-label="Close"
                 disabled={status === "sending"}
               >
-                <span aria-hidden="true" className="text-lg leading-none">×</span>
+                <span aria-hidden="true" className="text-lg leading-none">
+                  ×
+                </span>
               </DialogPrimitive.Close>
             </div>
             <div className="p-6 sm:p-8">
-
               {step < 3 && (
                 <>
                   <p className="text-xs font-black text-primary tracking-widest mb-2">
                     QUICK CHECK · STEP {step} OF 2
                   </p>
-                  <DialogPrimitive.Title
-                    className="pr-12 text-2xl sm:text-3xl font-black text-dark mb-2"
-                  >
+                  <DialogPrimitive.Title className="pr-12 text-2xl sm:text-3xl font-black text-dark mb-2">
                     Find the Right Class for Your Child
                   </DialogPrimitive.Title>
                   <p className="text-sm text-gray-500 mb-7">
@@ -128,8 +121,8 @@ export default function RecordedClassLead() {
               {step === 1 && (
                 <form
                   onSubmit={(event) => {
-                    event.preventDefault()
-                    setStep(2)
+                    event.preventDefault();
+                    setStep(2);
                   }}
                   className="space-y-5"
                 >
@@ -147,9 +140,7 @@ export default function RecordedClassLead() {
                     />
                   </label>
                   <label className="block">
-                    <span className="block text-sm font-bold text-dark mb-2">
-                      Email Address
-                    </span>
+                    <span className="block text-sm font-bold text-dark mb-2">Email Address</span>
                     <input
                       required
                       type="email"
@@ -168,17 +159,12 @@ export default function RecordedClassLead() {
                       Continue →
                     </button>
                   </div>
-                  <p className="text-center text-xs font-bold text-gray-400">
-                    Under 1 minute
-                  </p>
+                  <p className="text-center text-xs font-bold text-gray-400">Under 1 minute</p>
                 </form>
               )}
 
               {step === 2 && (
-                <form
-                  onSubmit={submitAnswers}
-                  className="space-y-6"
-                >
+                <form onSubmit={submitAnswers} className="space-y-6">
                   {/* Spam trap: hidden from people, so only bots fill it in. */}
                   <input
                     type="text"
@@ -191,34 +177,31 @@ export default function RecordedClassLead() {
                     className="hidden"
                   />
                   <fieldset>
-                    <legend className="text-sm font-bold text-dark mb-3">
-                      Child’s Grade
-                    </legend>
+                    <legend className="text-sm font-bold text-dark mb-3">Child’s Grade</legend>
                     <div className="flex flex-wrap gap-2">
-                      {Array.from(
-                        { length: 12 },
-                        (_, index) => `Grade ${index + 1}`,
-                      ).map((option) => (
-                        <label
-                          key={option}
-                          className={`rounded-full border px-3.5 py-2 text-xs font-bold cursor-pointer ${
-                            grade === option
-                              ? "border-primary bg-peach text-primary"
-                              : "border-gray-200 text-gray-600"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="grade"
-                            value={option}
-                            checked={grade === option}
-                            onChange={() => setGrade(option)}
-                            className="sr-only"
-                            required
-                          />
-                          {option}
-                        </label>
-                      ))}
+                      {Array.from({ length: 12 }, (_, index) => `Grade ${index + 1}`).map(
+                        (option) => (
+                          <label
+                            key={option}
+                            className={`rounded-full border px-3.5 py-2 text-xs font-bold cursor-pointer ${
+                              grade === option
+                                ? "border-primary bg-peach text-primary"
+                                : "border-gray-200 text-gray-600"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="grade"
+                              value={option}
+                              checked={grade === option}
+                              onChange={() => setGrade(option)}
+                              className="sr-only"
+                              required
+                            />
+                            {option}
+                          </label>
+                        ),
+                      )}
                     </div>
                   </fieldset>
                   <fieldset>
@@ -250,9 +233,7 @@ export default function RecordedClassLead() {
                     </div>
                   </fieldset>
                   <fieldset>
-                    <legend className="text-sm font-bold text-dark mb-3">
-                      Interests
-                    </legend>
+                    <legend className="text-sm font-bold text-dark mb-3">Interests</legend>
                     <div className="flex flex-wrap gap-2">
                       {interests.map((option) => (
                         <label
@@ -308,21 +289,16 @@ export default function RecordedClassLead() {
                   <p className="text-xs font-black text-primary tracking-widest mb-2">
                     YOUR FREE CLASS IS READY
                   </p>
-                  <DialogPrimitive.Title
-                    className="pr-12 text-2xl sm:text-3xl font-black text-dark mb-3"
-                  >
+                  <DialogPrimitive.Title className="pr-12 text-2xl sm:text-3xl font-black text-dark mb-3">
                     A suitable starting class is ready to try.
                   </DialogPrimitive.Title>
                   <p className="text-sm text-gray-500 mb-7">
-                    The approved recorded class can be connected here when the
-                    media is supplied.
+                    The approved recorded class can be connected here when the media is supplied.
                   </p>
                   {watching ? (
                     <div className="aspect-video rounded-2xl border border-dashed border-gray-300 bg-gray-100 flex items-center justify-center text-center p-6">
                       <div>
-                        <p className="text-sm font-black text-dark">
-                          Recorded class placeholder
-                        </p>
+                        <p className="text-sm font-black text-dark">Recorded class placeholder</p>
                         <p className="text-xs text-gray-500 mt-1">
                           Approved class video has not been supplied yet.
                         </p>
@@ -344,5 +320,5 @@ export default function RecordedClassLead() {
         </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
     </>
-  )
+  );
 }
