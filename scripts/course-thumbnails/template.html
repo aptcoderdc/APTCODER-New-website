@@ -1,0 +1,203 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Rendered by scripts/build-course-thumbnails.py: /*DATA*/ becomes the thumbnails to draw. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700&display=block" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; font-family: Poppins; }
+.t { position: relative; width: 1280px; height: 720px; overflow: hidden; color: #fff;
+  background: radial-gradient(circle at 76% 48%, var(--b) 0%, var(--a) 58%); }
+.t .dot { position: absolute; background: var(--c); opacity: .3; filter: blur(4px); border-radius: 50%; }
+.stu { position: absolute; inset: 0; width: 1280px; height: 720px;
+  -webkit-mask: linear-gradient(90deg, #0000 440px, #000 610px); }
+.lid { position: absolute; left: 0; top: 0; width: 340px; height: 200px; transform-origin: 0 0; }
+.lid img { position: absolute; left: 50px; top: 66px; width: 240px; }
+.lid .w { filter: brightness(0) invert(1); clip-path: inset(0 0 27% 22%);
+  -webkit-mask: linear-gradient(90deg, #000 58%, #0000 58%, #0000 67.1%, #000 67.1%); }
+.lid .r { clip-path: inset(0 78% 0 0); }
+.lid .b { clip-path: inset(25% 32.9% 38% 58%); }
+.logos { position: absolute; left: 0; top: 0; height: 112px; padding: 0 34px 0 36px; background: #fff;
+  border-radius: 0 0 34px 0; display: flex; align-items: center; gap: 24px; box-shadow: 0 8px 30px #0006; }
+.logos i { width: 2px; height: 58px; background: #d5d9e2; }
+.txt { position: absolute; left: 46px; top: 126px; width: 640px; height: 346px; display: flex;
+  flex-direction: column; justify-content: center; align-items: flex-start; }
+.kick { font-weight: 800; font-size: calc(38px * var(--s)); line-height: 1.15; color: var(--c); white-space: nowrap; }
+.big { font-weight: 900; line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+  text-shadow: 0 3px 0 var(--d), 0 6px 0 var(--d), 0 14px 26px #0007; }
+.band { margin-top: calc(13px * var(--s)); background: var(--c); color: #10142e; font-weight: 800; line-height: 1;
+  padding: .33em .5em .31em; border-radius: 14px; white-space: nowrap; box-shadow: 0 10px 24px #0005; }
+.tail { margin-top: calc(10px * var(--s)); font-weight: 700; font-size: calc(32px * var(--s)); line-height: 1.1; white-space: nowrap; }
+.pills { margin-top: calc(20px * var(--s)); display: flex; gap: 12px; }
+.pills b { font-weight: 700; font-size: 26px; line-height: 1; padding: 12px 21px; border-radius: 99px;
+  white-space: nowrap; background: #fff; color: #10142e; }
+.pills b:first-child { background: #e8401c; color: #fff; }
+.pills .live::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: 9px;
+  border-radius: 50%; background: #e3123b; }
+.art { position: absolute; left: 46px; top: 488px; width: 410px; height: 206px; border-radius: 18px;
+  overflow: hidden; background: #0d1330; border: 2px solid #ffffff55; box-shadow: 0 18px 40px #0008; }
+.code { padding: 15px 20px; font: 600 20.5px/1.42 "JetBrains Mono"; color: #e8ecff; white-space: pre;
+  font-variant-ligatures: none; }
+.dots { display: flex; gap: 8px; margin-bottom: 8px; }
+.dots s { width: 12px; height: 12px; border-radius: 50%; }
+.k { color: #ff8fb1; } .f { color: #7cc4ff; } .s { color: #a5e887; } .n { color: #ffc55c; }
+.blocks { background: #eef2fb; padding: 13px 18px; font-weight: 700; font-size: 22px; line-height: 1; }
+.bl { display: table; padding: 9px 14px; margin-bottom: 3px; border-radius: 8px; color: #fff; white-space: nowrap; }
+.bl u { text-decoration: none; background: #fff; color: #10142e; border-radius: 99px; padding: 2px 10px; }
+.wrap { border-left: 14px solid; border-radius: 8px; padding-left: 3px; margin-bottom: 3px; }
+.wrap .bl:first-child { margin-left: -17px; }
+.ev { background: #e09b00; } .mo { background: #3b7dea; } .lk { background: #8b4fe0; } .ct { background: #e0591f; } .va { background: #199c57; }
+.blocks.mono { font-family: "JetBrains Mono"; font-variant-ligatures: none; font-size: 20px; }
+</style>
+<body></body>
+<script>
+const DATA = /*DATA*/ [];
+
+// Corners of each student's laptop lid in the 1280x720 image: top-left, top-right, bottom-right, bottom-left.
+const LIDS = {
+  c1: [613, 459, 940, 466, 975, 670, 660, 655], a1: [700, 440, 1048, 445, 1065, 652, 727, 644],
+  a2: [931, 414, 1274, 407, 1239, 625, 904, 641], a3: [760, 424, 1102, 423, 1098, 624, 761, 624],
+  a4: [847, 452, 1206, 445, 1186, 650, 836, 657], b1: [856, 441, 1225, 437, 1205, 654, 850, 657],
+  b2: [668, 425, 1035, 433, 1049, 647, 697, 637], b3: [851, 433, 1228, 430, 1189, 635, 835, 638],
+  b4: [767, 442, 1118, 439, 1109, 647, 778, 645], c2: [1019, 425, 1290, 418, 1261, 639, 987, 656],
+  c3: [761, 439, 1126, 438, 1124, 656, 764, 655], c4: [879, 454, 1229, 454, 1199, 650, 864, 650],
+  d1: [794, 454, 1129, 454, 1121, 630, 804, 630], d2: [871, 465, 1206, 464, 1184, 651, 865, 651],
+  d3: [752, 449, 1087, 448, 1095, 643, 767, 643],
+};
+
+/** CSS matrix3d that maps a w x h box onto four corners, so the logo lies flat on the lid. */
+function onto([x0, y0, x1, y1, x2, y2, x3, y3], w, h) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / den, k = (dx1 * sy - sx * dy1) / den;
+  const m = [
+    (x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w,
+    (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1,
+  ];
+  return `matrix3d(${m.join(",")})`;
+}
+
+const K = (s) => `<span class=k>${s}</span>`, F = (s) => `<span class=f>${s}</span>`;
+const S = (s) => `<span class=s>"${s}"</span>`, N = (s) => `<span class=n>${s}</span>`;
+const code = (s) => `<div class="art code"><div class=dots><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s></div>${s}</div>`;
+const b = (c, s) => `<div class="bl ${c}">${s.replace(/\[(.+?)\]/g, "<u>$1</u>")}</div>`;
+const wrap = (color, head, ...inner) => `<div class=wrap style="border-color:${color}">${head}${inner.join("")}</div>`;
+const blocks = (...x) => `<div class="art blocks">${x.join("")}</div>`;
+const pyBlocks = (...x) => `<div class="art blocks mono">${x.join("")}</div>`;
+const start = b("ev", "when ▶ clicked");
+const svg = (s, bg = "#0d1330") => `<div class=art style="background:${bg}"><svg viewBox="0 0 406 202" width=406 height=202 font-family=Poppins font-weight=700>${s}</svg></div>`;
+
+const chart = () => svg(
+  [[40, 60], [95, 92], [150, 78], [205, 120], [260, 108], [315, 146]].map(([x, h], i) =>
+    `<rect x=${x} y=${172 - h} width=38 height=${h} rx=6 fill="${["#4aa8ff", "#ffc928"][i % 2]}"/>`).join("") +
+  `<path d="M28 172H378" stroke=#9fb0dd stroke-width=3 /><polyline points="59,98 114,66 169,80 224,38 279,50 334,14" fill=none stroke=#ff6b4a stroke-width=5 stroke-linejoin=round />` +
+  [[59, 98], [114, 66], [169, 80], [224, 38], [279, 50], [334, 14]].map(([x, y]) => `<circle cx=${x} cy=${y} r=7 fill=#fff />`).join(""));
+const network = () => {
+  const L = [[60, [50, 101, 152]], [156, [28, 77, 125, 174]], [252, [50, 101, 152]], [346, [101]]];
+  let s = "";
+  for (let i = 0; i < 3; i++) for (const y of L[i][1]) for (const z of L[i + 1][1])
+    s += `<line x1=${L[i][0]} y1=${y} x2=${L[i + 1][0]} y2=${z} stroke=#5f7fd0 stroke-width=2 />`;
+  L.forEach(([x, ys], i) => ys.forEach((y) => (s += `<circle cx=${x} cy=${y} r=${i === 3 ? 22 : 15} fill="${["#4aa8ff", "#ffc928", "#4fd08a", "#ff6b4a"][i]}"/>`)));
+  return svg(s);
+};
+const spiro = (x, y, r, w = 3) => ["#ff5da2", "#ffc928", "#4aa8ff", "#4fd08a", "#b07cff", "#ff7b3d"].map((c, i) =>
+  `<ellipse cx=${x} cy=${y} rx=${r} ry=${r * 0.36} fill=none stroke=${c} stroke-width=${w} transform="rotate(${i * 30} ${x} ${y})"/>`).join("");
+const bars = (x, n) => [60, 110, 80, 140, 95, 150, 70, 120, 88, 132, 64].slice(0, n).map((h, i) =>
+  `<rect x=${x + i * 25} y=${101 - h / 2} width=14 height=${h} rx=7 fill="${["#ffc928", "#ff5da2", "#4aa8ff"][i % 3]}"/>`).join("");
+const note = (x, y, c) => `<g fill=${c}><ellipse cx=${x} cy=${y} rx=15 ry=11 transform="rotate(-20 ${x} ${y})"/><ellipse cx=${x + 48} cy=${y - 10} rx=15 ry=11 transform="rotate(-20 ${x + 48} ${y - 10})"/><path d="M${x + 8} ${y - 4}V${y - 74}L${x + 62} ${y - 86}V${y - 14}H${x + 55}V${y - 64}L${x + 15} ${y - 55}V${y - 4}Z"/></g>`;
+const chain = () => svg([0, 1, 2].map((i) => {
+  const x = 16 + i * 131, h = ["A7F3", "C91E", "58BD"], p = ["0000", ...h];
+  return `<rect x=${x} y=34 width=112 height=134 rx=14 fill=#fff /><rect x=${x} y=34 width=112 height=38 rx=14 fill=#7c4dff /><rect x=${x} y=56 width=112 height=16 fill=#7c4dff /><text x=${x + 56} y=60 fill=#fff font-size=18 text-anchor=middle>Block ${i + 1}</text><g fill=#10142e font-size=17 font-family="JetBrains Mono" text-anchor=middle><text x=${x + 56} y=96 fill=#6a7394 font-size=14>prev</text><text x=${x + 56} y=114>${p[i]}</text><text x=${x + 56} y=137 fill=#6a7394 font-size=14>hash</text><text x=${x + 56} y=155>${h[i]}</text></g>` +
+    (i < 2 ? `<path d="M${x + 110} 101h23" stroke=#ffc928 stroke-width=8 />` : "");
+}).join(""));
+const cipher = () => {
+  const row = (w, y, bg, fg) => [...w].map((c, i) => `<rect x=${38 + i * 67} y=${y} width=56 height=56 rx=11 fill=${bg} /><text x=${66 + i * 67} y=${y + 40} font-size=34 text-anchor=middle fill=${fg}>${c}</text>`).join("");
+  return svg(row("HELLO", 22, "#fff", "#10142e") + `<text x=203 y=110 font-size=20 fill=#9fe8ff text-anchor=middle>each letter moves 3 places ↓</text>` + row("KHOOR", 126, "#ffc928", "#10142e"));
+};
+const game = () => svg(
+  `<rect width=406 height=202 fill=#8fd3ff /><circle cx=350 cy=44 r=22 fill=#ffd84a /><rect y=164 width=406 height=38 fill=#3aa655 /><rect y=164 width=406 height=8 fill=#2d8544 />` +
+  `<rect x=138 y=116 width=92 height=18 rx=5 fill=#a4632a /><rect x=268 y=84 width=92 height=18 rx=5 fill=#a4632a />` +
+  [160, 185, 210].map((x) => `<circle cx=${x} cy=98 r=9 fill=#ffc928 stroke=#d99400 stroke-width=3 />`).join("") +
+  `<path d="M314 84V38l30 13-30 13" fill=#e8401c stroke=#7a2412 stroke-width=4 /><g><rect x=52 y=118 width=38 height=46 rx=10 fill=#e8401c /><circle cx=64 cy=134 r=5 fill=#fff /><circle cx=79 cy=134 r=5 fill=#fff /></g><text x=16 y=34 font-size=22 fill=#10142e>Score 30</text>`);
+const web = (v) => {
+  const page = [
+    `<rect x=222 y=52 width=164 height=26 rx=6 fill=#e8401c /><text x=304 y=71 font-size=16 fill=#fff text-anchor=middle>My Page</text><rect x=222 y=88 width=164 height=54 rx=6 fill=#8fd3ff /><circle cx=250 cy=108 r=9 fill=#ffd84a /><path d="M222 142l50-34 34 22 30-26 50 38z" fill=#3aa655 /><rect x=222 y=152 width=164 height=8 rx=4 fill=#c4ccdf /><rect x=222 y=168 width=110 height=8 rx=4 fill=#c4ccdf />`,
+    `<rect x=222 y=52 width=164 height=24 rx=6 fill=#3b7dea /><rect x=222 y=86 width=78 height=60 rx=6 fill=#ffc928 /><rect x=308 y=86 width=78 height=60 rx=6 fill=#4fd08a /><rect x=222 y=156 width=164 height=24 rx=6 fill=#dfe5f3 />`,
+    `<rect x=222 y=52 width=164 height=62 rx=6 fill=#7c4dff /><rect x=262 y=72 width=84 height=22 rx=11 fill=#ffc928 /><text x=304 y=88 font-size=13 fill=#10142e text-anchor=middle>Click me</text>` + [222, 279, 336].map((x) => `<rect x=${x} y=124 width=50 height=56 rx=6 fill=#dfe5f3 />`).join(""),
+  ][v];
+  const src = [
+    [["#ff8fb1", "&lt;h1&gt;"], ["#fff", "My Page"], ["#ff8fb1", "&lt;/h1&gt;"], ["#7cc4ff", "&lt;img&gt;"], ["#a5e887", "&lt;p&gt;Hi!&lt;/p&gt;"]],
+    [["#ff8fb1", "nav {"], ["#fff", " color: white;"], ["#ff8fb1", "}"], ["#7cc4ff", ".cards {"], ["#fff", " display:grid"]],
+    [["#7cc4ff", "&lt;header&gt;"], ["#ff8fb1", " &lt;button&gt;"], ["#fff", "  Click me"], ["#ff8fb1", " &lt;/button&gt;"], ["#7cc4ff", "&lt;/header&gt;"]],
+  ][v];
+  return svg(src.map(([c, s], i) => `<text x=18 y=${58 + i * 30} font-size=19 font-family="JetBrains Mono" fill="${c}">${s}</text>`).join("") +
+    `<rect x=208 y=14 width=192 height=176 rx=10 fill=#fff /><rect x=208 y=14 width=192 height=28 rx=10 fill=#dfe5f3 /><circle cx=224 cy=28 r=5 fill=#ff5f57 /><circle cx=240 cy=28 r=5 fill=#febc2e /><circle cx=256 cy=28 r=5 fill=#28c840 />` + page);
+};
+
+const ART = {
+  // General coding courses: blocks up to Grade 6, plain-language code from Grade 7.
+  codingBlocks1: () => blocks(start, wrap("#e0591f", b("ct", "repeat [4]"), b("mo", "move [10] steps"), b("mo", "turn [90] degrees"))),
+  codingBlocks2: () => blocks(start, b("va", "set score to [0]"), wrap("#e0591f", b("ct", "when star is touched"), b("va", "change score by [1]"))),
+  codingBlocks3: () => blocks(b("va", "set total to [0]"), wrap("#e0591f", b("ct", "for each number in list"), b("va", "change total by number")), b("lk", "say total")),
+  codingText1: () => code(`${K("repeat")} ${N(3)} ${K("times")}\n    ${F("draw_line")}(${N(100)})\n    ${F("turn")}(${N(120)})\n${K("end")}\n${F("say")}(${S("Triangle!")})`),
+  codingText2: () => code(`${K("function")} ${F("greet")}(name)\n    ${F("say")}(${S("Hello ")} + name)\n${K("end")}\n\n${F("greet")}(${S("Asha")})`),
+  codingText3: () => code(`best = ${N(0)}\n${K("for each")} score ${K("in")} scores\n    ${K("if")} score > best\n        best = score\n${F("say")}(best)`),
+  block1: () => blocks(start, b("mo", "move [10] steps"), b("lk", "say [Hello!]"), b("mo", "jump [2] times")),
+  block2: () => blocks(start, wrap("#e0591f", b("ct", "repeat [5]"), b("mo", "move [10] steps"), b("lk", "say [Go!]"))),
+  block3: () => blocks(b("va", "change score by [1]"), wrap("#e0591f", b("ct", "if score = [10] then"), b("va", "change level by [1]"), b("lk", "say [Next level!]"))),
+  block4: () => blocks(b("lk", "ask [What is 5 + 7?]"), wrap("#e0591f", b("ct", "if answer = [12] then"), b("lk", "say [Correct!]"), b("va", "change score by [1]"))),
+  pyblock1: () => pyBlocks(b("lk", 'print("Hello!")'), wrap("#e0591f", b("ct", "for i in range(3):"), b("lk", 'print("Hop!")')), b("lk", 'print("Done!")')),
+  pyblock2: () => pyBlocks(b("va", "age = 10"), wrap("#e0591f", b("ct", "if age >= 10:"), b("lk", 'print("Welcome!")')), b("va", "age = age + 1")),
+  pyblock3: () => pyBlocks(wrap("#3b7dea", b("mo", "def add(a, b):"), b("ct", "return a + b")), b("va", "total = add(4, 6)"), b("lk", "print(total)")),
+  pyblock4: () => pyBlocks(b("va", "total = 0"), wrap("#e0591f", b("ct", "for cost in (5, 8):"), b("va", "total = total + cost")), b("lk", "print(total)")),
+  python: () => code(`score = ${N(0)}\nanswer = ${F("input")}(${S("5 x 4 = ")})\n${K("if")} answer == ${S("20")}:\n    score += ${N(1)}\n    ${F("print")}(${S("Correct!")})`),
+  pythonCamp: () => code(`name = ${F("input")}(${S("Your name? ")})\n${F("print")}(${S("Hello")}, name)\n\n${K("for")} i ${K("in")} ${F("range")}(${N(3)}):\n    ${F("print")}(${S("Python!")})`),
+  pythonCapstone: () => code(`tasks = [${S("Plan")}, ${S("Build")}]\ntasks.${F("append")}(${S("Test")})\n\n${K("for")} task ${K("in")} tasks:\n    ${F("print")}(${S("Done:")}, task)`),
+  transition: () => `<div class="art blocks mono" style="display:flex;flex-direction:column;justify-content:center;gap:12px">${b("ct", "repeat [3]")}<div style="margin:-9px 0 0 20px">${b("lk", "say [Hi!]")}</div><div style="background:#0d1330;margin:0 -18px -14px;padding:14px 20px 18px;font:600 21px/1.45 'JetBrains Mono';color:#e8ecff;white-space:pre;flex:1">${K("for")} i ${K("in")} ${F("range")}(${N(3)}):\n    ${F("print")}(${S("Hi!")})</div></div>`,
+  codely: () => blocks(b("va", "set steps to [0]"), wrap("#e0591f", b("ct", "while steps < [5]"), b("mo", "move forward"), b("va", "change steps by [1]"))),
+  web1: () => web(0), web2: () => web(1), web3: () => web(2),
+  javascript: () => code(`button.${F("onclick")} = () => {\n    count = count + ${N(1)};\n    text.innerText = count;\n    ${F("alert")}(${S("Clicked!")});\n};`),
+  game, chart, network, chain, cipher,
+  p5: () => svg(spiro(203, 101, 90, 4) + spiro(56, 101, 44) + spiro(350, 101, 44), "#fff"),
+  artwork: () => svg(spiro(110, 101, 84) + [[255, 60, 30, "#ff5da2"], [330, 60, 30, "#4aa8ff"], [255, 142, 30, "#4fd08a"], [330, 142, 30, "#ffc928"]].map(([x, y, r, c], i) => i % 3 ? `<rect x=${x - r} y=${y - r} width=60 height=60 rx=12 fill=${c} />` : `<circle cx=${x} cy=${y} r=${r} fill=${c} />`).join(""), "#fff"),
+  music: () => svg(bars(24, 9) + note(290, 138, "#fff")),
+  artMusic: () => svg(`<rect width=203 height=202 fill=#fff />` + spiro(101, 101, 84) + note(270, 142, "#ffc928")),
+  cloud: () => svg(`<g transform="translate(20 20) scale(.9)"><path d="M150 96a40 40 0 0 1 8-79 56 56 0 0 1 104-2 41 41 0 0 1 2 81z" fill=#fff /><g stroke=#ffc928 stroke-width=5 stroke-dasharray="9 7"><path d="M165 102L86 140M203 102v38M241 102l79 38"/></g><g fill=#4aa8ff><rect x=40 y=142 width=76 height=46 rx=7 /><rect x=189 y=142 width=28 height=50 rx=7 /><rect x=286 y=142 width=70 height=50 rx=7 /></g><g fill=#fff><rect x=48 y=149 width=60 height=32 /><rect x=193 y=148 width=20 height=36 /><rect x=293 y=149 width=56 height=36 /></g><rect x=30 y=188 width=96 height=7 rx=3 fill=#4aa8ff /><path d="M190 74V44h-14l27-28 27 28h-14v30z" fill=#1e6fd0 /></g>`),
+  app: () => svg([[52, "#ff5da2"], [158, "#4aa8ff"], [264, "#4fd08a"]].map(([x, c], i) => `<rect x=${x} y=12 width=90 height=178 rx=15 fill=#fff /><rect x=${x + 7} y=24 width=76 height=30 rx=6 fill=${c} />` + [
+    `<circle cx=${x + 45} cy=88 r=20 fill=#dfe5f3 /><rect x=${x + 15} y=120 width=60 height=9 rx=4 fill=#c4ccdf /><rect x=${x + 15} y=146 width=60 height=24 rx=12 fill=${c} />`,
+    [0, 1, 2].map((j) => `<rect x=${x + 13} y=${66 + j * 36} width=26 height=26 rx=6 fill=${["#ffc928", "#ff7b3d", "#b07cff"][j]} /><rect x=${x + 46} y=${74 + j * 36} width=32 height=9 rx=4 fill=#c4ccdf />`).join(""),
+    `<circle cx=${x + 45} cy=100 r=29 fill=${c} /><path d="M${x + 31} 101l10 10 19-21" stroke=#fff stroke-width=7 fill=none /><rect x=${x + 15} y=146 width=60 height=24 rx=12 fill=#dfe5f3 />`][i]).join("")),
+  // The real Vernatics robot photo.
+  robot: () => `<div class=art style="background:url('/*ROOT*/public/videos/vernatics-poster.jpg') center/cover"></div>`,
+};
+
+const DOTS = [[732, 285, 40], [702, 384, 36], [1172, 97, 48], [1118, 164, 16], [1232, 322, 42], [786, 315, 14]];
+for (const d of DATA) {
+  const [a, bg2, c, dark] = d.colors;
+  document.body.insertAdjacentHTML("beforeend", `<div class=t style="--a:${a};--b:${bg2};--c:${c};--d:${dark};--s:1">
+${DOTS.map(([x, y, r]) => `<span class=dot style="left:${x - r / 2}px;top:${y - r / 2}px;width:${r}px;height:${r}px"></span>`).join("")}
+<img class=stu src="students/${d.student}.webp">
+<div class=lid style="transform:${onto(LIDS[d.student], 340, 200)}">${["w", "r", "b"].map((x) => `<img class=${x} src="/*ROOT*/public/images/brand/aptcoder_logo.png">`).join("")}</div>
+<div class=logos><img src="/*ROOT*/public/images/brand/aptcoder_logo.png" height=66><i></i><img src="logos/stem.png" height=88><i></i><img src="logos/codely.png" height=98></div>
+<div class=txt>${d.kicker ? `<div class=kick>${d.kicker}</div>` : ""}${d.big.map((x) => `<div class=big>${x}</div>`).join("")}${d.band ? `<div class=band>${d.band}</div>` : ""}${d.tail ? `<div class=tail>${d.tail}</div>` : ""}
+<div class=pills>${d.pills.map((p) => `<b class="${p === "Live" ? "live" : ""}">${p}</b>`).join("")}</div></div>
+${ART[d.art]()}</div>`);
+}
+
+/** Largest font size (up to max) at which the element fits in 630px. */
+function fit(el, max) {
+  el.style.fontSize = "100px";
+  el.style.fontSize = `${Math.min(max, (100 * 630) / el.getBoundingClientRect().width)}px`;
+}
+document.fonts.load("900 20px Poppins").then(() => document.fonts.ready).then(() => {
+  for (const t of document.querySelectorAll(".t")) {
+    const txt = t.querySelector(".txt"), bigs = [...t.querySelectorAll(".big")], band = t.querySelector(".band");
+    for (let s = 1; s > 0.5; s -= 0.03) {
+      t.style.setProperty("--s", s);
+      bigs.forEach((x) => fit(x, (bigs.length > 1 ? 112 : 150) * s));
+      if (band) fit(band, 46 * s);
+      if ([...txt.children].reduce((h, x) => h + x.offsetHeight + parseFloat(getComputedStyle(x).marginTop), 0) <= 340) break;
+    }
+  }
+  document.title = "ready";
+});
+</script>

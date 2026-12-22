@@ -1,457 +1,813 @@
 {
-  "about": "Course thumbnails for docs/Course_Catalogue_Website.xlsx (Course Master (2) record IDs). Every course has an image chosen from the existing artwork by subject first, then grade, level, language and course type; each reason says why. A source without a leading slash is a file in public/Thumbnail Samples; one with a leading slash is a path under public/. Originals are never changed. Build: python3 scripts/build-course-thumbnails.py",
+  "about": "Written by scripts/build-course-thumbnails.py: the words printed on each public/course-thumbnails/<id>.jpg. Do not edit by hand; run the script after the catalogue changes.",
   "thumbnails": {
     "CRS-001": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 5",
+        "Assisted Learning"
+      ]
     },
     "CRS-002": {
-      "source": "Grade 6 Assisted Learning-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 6",
+        "Assisted Learning"
+      ]
     },
     "CRS-003": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 7",
+        "Assisted Learning"
+      ]
     },
     "CRS-004": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 8",
+        "Assisted Learning"
+      ]
     },
     "CRS-005": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 9",
+        "Assisted Learning"
+      ]
     },
     "CRS-006": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 10",
+        "Assisted Learning"
+      ]
     },
     "CRS-007": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 11",
+        "Assisted Learning"
+      ]
     },
     "CRS-008": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 12",
+        "Assisted Learning"
+      ]
     },
     "CRS-009": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 5",
+        "Assisted Learning"
+      ]
     },
     "CRS-010": {
-      "source": "Demo-Grade-6 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 6",
+        "Assisted Learning"
+      ]
     },
     "CRS-011": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 7",
+        "Assisted Learning"
+      ]
     },
     "CRS-012": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 8",
+        "Assisted Learning"
+      ]
     },
     "CRS-013": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 9",
+        "Assisted Learning"
+      ]
     },
     "CRS-014": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 10",
+        "Assisted Learning"
+      ]
     },
     "CRS-015": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 11",
+        "Assisted Learning"
+      ]
     },
     "CRS-016": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 12",
+        "Assisted Learning"
+      ]
     },
     "CRS-017": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 5",
+        "Assisted Learning"
+      ]
     },
     "CRS-018": {
-      "source": "Grade-6 Computer Workbook-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 6",
+        "Assisted Learning"
+      ]
     },
     "CRS-019": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 7",
+        "Assisted Learning"
+      ]
     },
     "CRS-020": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 8",
+        "Assisted Learning"
+      ]
     },
     "CRS-021": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 9",
+        "Assisted Learning"
+      ]
     },
     "CRS-022": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 10",
+        "Assisted Learning"
+      ]
     },
     "CRS-023": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 11",
+        "Assisted Learning"
+      ]
     },
     "CRS-024": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 12",
+        "Assisted Learning"
+      ]
     },
     "CRS-025": {
-      "source": "Block Coding(VE) - AL-page-00001.jpg",
-      "reason": "Block coding, very easy, all levels, for the Grades 1-3 fundamentals course."
+      "title": "Block-Based Coding Fundamentals",
+      "labels": [
+        "Grades 1–3",
+        "Assisted Learning"
+      ]
     },
     "CRS-026": {
-      "source": "Block Coding(M) -AL (Level 2)-page-00001.jpg",
-      "reason": "Block coding, moderate (Level 2), for the Grades 4-6 intermediate course."
+      "title": "Intermediate Block-Based Coding",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-027": {
-      "source": "Block Coding(M) - AL-page-00001.jpg",
-      "reason": "Block coding (medium) for the Grades 7-9 advanced course."
+      "title": "Advanced Block-Based Coding",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-028": {
-      "source": "Block Coding(Hard) - AL-page-00001.jpg",
-      "reason": "Block coding (hard) for the Grades 10-12 applications course."
+      "title": "Block-Based Coding Applications",
+      "labels": [
+        "Grades 10–12",
+        "Assisted Learning"
+      ]
     },
     "CRS-029": {
-      "source": "C-NAT Web Development Block Coding (VE) - Practice Set-page-00001.jpg",
-      "reason": "Web development with block coding, very easy, for Grades 1-3."
+      "title": "Web Development Fundamentals",
+      "labels": [
+        "Grades 1–3",
+        "Assisted Learning"
+      ]
     },
     "CRS-030": {
-      "source": "C-NAT Web Development Syntax Coding (EASY) - Practice Set-page-00001.jpg",
-      "reason": "Web development syntax coding (easy) for Grades 4-6."
+      "title": "Intermediate Web Development",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-031": {
-      "source": "Web Development(H) - ALTS-page-00001.jpg",
-      "reason": "Image reads 'Web Development Hard'; advanced, Grades 7-9."
+      "title": "Advanced Web Development",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-032": {
-      "source": "Web Development (Completed)-page-00001.jpg",
-      "reason": "Web development image (HTML, CSS, JS) for the Grades 10-12 applications course."
+      "title": "Web Development Applications",
+      "labels": [
+        "Grades 10–12",
+        "Assisted Learning"
+      ]
     },
     "CRS-033": {
-      "source": "C-NAT Python Block Coding (VE) - Practice Set-page-00001.jpg",
-      "reason": "Python with block coding, very easy level, for Grades 1-3."
+      "title": "Python Fundamentals with Block Coding",
+      "labels": [
+        "Grades 1–3",
+        "Assisted Learning"
+      ]
     },
     "CRS-034": {
-      "source": "C-NAT Python Block Coding (E) - Practice Set-page-00001.jpg",
-      "reason": "Python with block coding, easy level, for Grades 4-6."
+      "title": "Intermediate Python with Block Coding",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-035": {
-      "source": "Python(Hard) - ALTS-page-00001.jpg",
-      "reason": "Image reads 'Python Hard'; advanced Python, Grades 7-9."
+      "title": "Advanced Python with Block Coding",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-036": {
-      "source": "C-NAT - Python Practice Set-page-00001.jpg",
-      "reason": "Python programming image for the Grades 10-12 applications course."
+      "title": "Python Programming Applications with Block Coding",
+      "labels": [
+        "Grades 10–12",
+        "Assisted Learning"
+      ]
     },
     "CRS-037": {
-      "source": "Codely Course - AL(TM)  -page-00001.jpg",
-      "reason": "Image reads 'Codely Course'; English Codely course."
+      "title": "Programming Fundamentals with Codely",
+      "labels": [
+        "Grades 1–12",
+        "Assisted Learning"
+      ]
     },
     "CRS-038": {
-      "source": "Block Coding Hindi (M)-page-00001.jpg",
-      "reason": "Image reads 'Block Coding Hindi'; this is the Hindi course."
+      "title": "Block-Based Coding Fundamentals",
+      "labels": [
+        "Grades 1–12",
+        "Assisted Learning",
+        "Hindi"
+      ]
     },
     "CRS-039": {
-      "source": "हिंदी कोडिंग पाठ्यक्रम-page-00001.jpg",
-      "reason": "Image reads 'हिंदी कोडिंग पाठ्यक्रम' (Hindi coding course); Hindi Codely course."
+      "title": "Programming Fundamentals with Codely",
+      "labels": [
+        "Grades 1–12",
+        "Assisted Learning",
+        "Hindi"
+      ]
     },
     "CRS-040": {
-      "source": "C-NAT Web Development Syntax Coding (Very Easy) - Practice Set-page-00001.jpg",
-      "reason": "Web development (very easy) for the Grades 1-3 fundamentals course."
+      "title": "Web Development Fundamentals",
+      "labels": [
+        "Grades 1–3",
+        "Assisted Learning",
+        "Hindi"
+      ]
     },
     "CRS-041": {
-      "source": "Demo - Art Factory-page-00001.jpg",
-      "reason": "Creative digital-making image ('Art Factory'); no game development image exists."
+      "title": "Game Development using p5.js",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-042": {
-      "source": "Demo - Art Factory-page-00001.jpg",
-      "reason": "Creative digital art image ('Art Factory') for creative coding with p5.js."
+      "title": "Creative Coding with p5.js",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-043": {
-      "source": "C-NAT Cryptography (E) - Practice Set-page-00001.jpg",
-      "reason": "Cryptography image (padlock, encryption); prints 'C-NAT Cryptography (Easy)'."
+      "title": "Introduction to Cryptography",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-044": {
-      "source": "Art With Coding - AL-page-00001.jpg",
-      "reason": "Image reads 'Art with Coding' (creative coding, digital art, animation)."
+      "title": "Creative Art with Coding",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-045": {
-      "source": "Demo - Music-page-00001.jpg",
-      "reason": "Music image ('Demo Music': headphones, mixing desk) for music creation with code."
+      "title": "Music Creation with Coding",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-046": {
-      "source": "Block Chain and Cryptography CAMP-page-00001.jpg",
-      "reason": "Only blockchain image ('Block Chain and Cryptography Camp')."
+      "title": "Introduction to Blockchain",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-047": {
-      "source": "C-NAT Data Science (Easy) - Practice Set-page-00001.jpg",
-      "reason": "Data science image (charts, analytics); prints 'C-NAT Data Science (Easy)'."
+      "title": "Foundations of Data Science",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-048": {
-      "source": "C-NAT Python Syntax Coding (E) - Practice Set-page-00001.jpg",
-      "reason": "Python syntax coding image for Python Programming Concepts."
+      "title": "Python Programming Concepts",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-049": {
-      "source": "Codely Course - AL(TM)  -page-00001.jpg",
-      "reason": "Image reads 'Codely Course'; English Codely course."
+      "title": "Programming Fundamentals with Codely",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-050": {
-      "source": "Javascript( E) - AL-page-00001.jpg",
-      "reason": "Image reads 'JavaScript'."
+      "title": "JavaScript Fundamentals",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-051": {
-      "source": "AIML Level-1 - AL-page-00001.jpg",
-      "reason": "AI & ML course image ('AIML Level-1')."
+      "title": "Foundations of Artificial Intelligence & Machine Learning",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-052": {
-      "source": "Codely Course - AL(TM)  -page-00001.jpg",
-      "reason": "Codely platform image; this game course is built with Codely."
+      "title": "Game Development Fundamentals with Codely",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-053": {
-      "source": "/videos/vernatics-poster.jpg",
-      "reason": "Vernatics robot photo; the only Vernatics course image, shared with the Robo courses."
+      "title": "Vernatics Fundamentals",
+      "labels": [
+        "Grades 4–6",
+        "Assisted Learning"
+      ]
     },
     "CRS-054": {
-      "source": "/videos/vernatics-poster.jpg",
-      "reason": "Vernatics robot photo; the only Vernatics course image, shared with the Robo courses."
+      "title": "Advanced Vernatics Concepts",
+      "labels": [
+        "Grades 7–9",
+        "Assisted Learning"
+      ]
     },
     "CRS-055": {
-      "source": "Demo-Grade-1 (ALTS)-page-00001.jpg",
-      "reason": "Grade 1 all-levels (ALTS) coding image, matching this Live, All Levels Grade 1 fundamentals course (the Grade 1 Assisted Learning images are for the AL courses)."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 1",
+        "Live"
+      ]
     },
     "CRS-056": {
-      "source": "Demo-Grade-2 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 2; this course is for Grade 2."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 2",
+        "Live"
+      ]
     },
     "CRS-057": {
-      "source": "Demo-Grade-3 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 3; this course is for Grade 3."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 3",
+        "Live"
+      ]
     },
     "CRS-058": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 4 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 4",
+        "Live"
+      ]
     },
     "CRS-059": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 5",
+        "Live"
+      ]
     },
     "CRS-060": {
-      "source": "Grade 6 Assisted Learning-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 6",
+        "Live"
+      ]
     },
     "CRS-061": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 7",
+        "Live"
+      ]
     },
     "CRS-062": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 8",
+        "Live"
+      ]
     },
     "CRS-063": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 9",
+        "Live"
+      ]
     },
     "CRS-064": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 10",
+        "Live"
+      ]
     },
     "CRS-065": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 11",
+        "Live"
+      ]
     },
     "CRS-066": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Coding Fundamentals",
+      "labels": [
+        "Grade 12",
+        "Live"
+      ]
     },
     "CRS-067": {
-      "source": "Demo-Grade-1 (ALTS)-page-00001.jpg",
-      "reason": "Grade 1 all-levels (ALTS) coding image, matching this Live, All Levels Grade 1 intermediate course (the Grade 1 Assisted Learning images are for the AL courses)."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 1",
+        "Live"
+      ]
     },
     "CRS-068": {
-      "source": "Demo-Grade-2 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 2; this course is for Grade 2."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 2",
+        "Live"
+      ]
     },
     "CRS-069": {
-      "source": "Demo-Grade-3 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 3; this course is for Grade 3."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 3",
+        "Live"
+      ]
     },
     "CRS-070": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 4 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 4",
+        "Live"
+      ]
     },
     "CRS-071": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 5",
+        "Live"
+      ]
     },
     "CRS-072": {
-      "source": "Demo-Grade-6 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 6",
+        "Live"
+      ]
     },
     "CRS-073": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 7",
+        "Live"
+      ]
     },
     "CRS-074": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 8",
+        "Live"
+      ]
     },
     "CRS-075": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 9",
+        "Live"
+      ]
     },
     "CRS-076": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 10",
+        "Live"
+      ]
     },
     "CRS-077": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 11",
+        "Live"
+      ]
     },
     "CRS-078": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Intermediate Coding Concepts",
+      "labels": [
+        "Grade 12",
+        "Live"
+      ]
     },
     "CRS-079": {
-      "source": "Demo-Grade-1 (ALTS)-page-00001.jpg",
-      "reason": "Grade 1 all-levels (ALTS) coding image, matching this Live, All Levels Grade 1 advanced course (the Grade 1 Assisted Learning images are for the AL courses)."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 1",
+        "Live"
+      ]
     },
     "CRS-080": {
-      "source": "Demo-Grade-2 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 2; this course is for Grade 2."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 2",
+        "Live"
+      ]
     },
     "CRS-081": {
-      "source": "Demo-Grade-3 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 3; this course is for Grade 3."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 3",
+        "Live"
+      ]
     },
     "CRS-082": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 4 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 4",
+        "Live"
+      ]
     },
     "CRS-083": {
-      "source": "Demo-Grade-5 (ALTS) - All Level-page-00001.jpg",
-      "reason": "Coding image printed for Grade 5; this course is for Grade 5."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 5",
+        "Live"
+      ]
     },
     "CRS-084": {
-      "source": "Grade-6 Computer Workbook-page-00001.jpg",
-      "reason": "Coding image printed for Grade 6; this course is for Grade 6."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 6",
+        "Live"
+      ]
     },
     "CRS-085": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 7 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 7",
+        "Live"
+      ]
     },
     "CRS-086": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 8 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 8",
+        "Live"
+      ]
     },
     "CRS-087": {
-      "source": "Demo-Grade-9 (ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 9; this course is for Grade 9."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 9",
+        "Live"
+      ]
     },
     "CRS-088": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 10 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 10",
+        "Live"
+      ]
     },
     "CRS-089": {
-      "source": "Demo-Grade-11(ALTS) - All Levels-page-00001.jpg",
-      "reason": "Coding image printed for Grade 11; this course is for Grade 11."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 11",
+        "Live"
+      ]
     },
     "CRS-090": {
-      "source": "Coding Book-page-00001.jpg",
-      "reason": "General coding image ('Coding Book'); no Grade 12 image exists."
+      "title": "Advanced Coding Concepts",
+      "labels": [
+        "Grade 12",
+        "Live"
+      ]
     },
     "CRS-091": {
-      "source": "ब्लॉक कोडिंग(VE) - SL-page-00001.jpg",
-      "reason": "Image reads 'ब्लॉक कोडिंग (Very Easy) - SL'; Hindi Self Learning block coding."
+      "title": "Block-Based Coding Fundamentals",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning",
+        "Hindi"
+      ]
     },
     "CRS-092": {
-      "source": "Block Coding(VE) - SL-page-00001.jpg",
-      "reason": "Image reads 'Block Coding Very Easy SL'; English Self Learning block coding."
+      "title": "Block-Based Coding Fundamentals",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning"
+      ]
     },
     "CRS-093": {
-      "source": "हिंदी कोडिंग पाठ्यक्रम-page-00001.jpg",
-      "reason": "Image reads 'हिंदी कोडिंग पाठ्यक्रम' (Hindi coding course); Hindi Codely course."
+      "title": "Programming Fundamentals with Codely",
+      "labels": [
+        "Grades 1–12",
+        "Self Learning",
+        "Hindi"
+      ]
     },
     "CRS-094": {
-      "source": "Programming Fundamentals with Codely (EnglishSelf Learning).jpg",
-      "reason": "Image reads 'Programming Fundamentals with Codely, Self Learning, English' (exact)."
+      "title": "Programming Fundamentals with Codely",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning"
+      ]
     },
     "CRS-095": {
-      "source": "C-NAT Python Syntax Coding (VE) - Practice Set-page-00001.jpg",
-      "reason": "Python syntax coding (very easy) for the block-to-Python transition program."
+      "title": "Python Transition Program",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning"
+      ]
     },
     "CRS-096": {
-      "source": "Python Transition Program - Hindi Adaptive Learning.jpg",
-      "reason": "Image reads 'Python Transition Program' in Hindi; this is the Hindi transition program."
+      "title": "Python Transition Program",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning",
+        "Hindi"
+      ]
     },
     "CRS-097": {
-      "source": "Web Development(M) - SL-page-00001.jpg",
-      "reason": "Image reads 'Web Development SL'; Self Learning web development."
+      "title": "Web Development Fundamentals",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning"
+      ]
     },
     "CRS-098": {
-      "source": "Web Development(M) - SL-page-00001.jpg",
-      "reason": "Image reads 'Web Development SL'; Self Learning web development (Hindi)."
+      "title": "Web Development Fundamentals",
+      "labels": [
+        "Grades 4–7",
+        "Self Learning",
+        "Hindi"
+      ]
     },
     "CRS-099": {
-      "source": "C-NAT Data Science (VE) - Practice Set-page-00001.jpg",
-      "reason": "Data science image (charts, analytics); prints 'C-NAT Data Science (Very Easy)'."
+      "title": "Foundations of Data Science",
+      "labels": [
+        "Grades 7–9",
+        "Self Learning"
+      ]
     },
     "CRS-100": {
-      "source": "AIML Level-1 - AL-page-00001.jpg",
-      "reason": "AI & ML course image ('AIML Level-1'); no Self Learning AI image exists."
+      "title": "Foundations of Artificial Intelligence & Machine Learning",
+      "labels": [
+        "Grades 7–9",
+        "Self Learning"
+      ]
     },
     "CRS-101": {
-      "source": "Block Coding Capstone - Live  -page-00001.jpg",
-      "reason": "Image reads 'Block Coding Capstone Live' (exact)."
+      "title": "Block-Based Coding Capstone",
+      "labels": [
+        "Grades 2–6",
+        "Live"
+      ]
     },
     "CRS-102": {
-      "source": "Web Development Capstone - Live-page-00001.jpg",
-      "reason": "Image reads 'Web Development Capstone Live' (exact)."
+      "title": "Web Development Capstone",
+      "labels": [
+        "Grades 2–6",
+        "Live"
+      ]
     },
     "CRS-103": {
-      "source": "Python Capstone - Live-page-00001.jpg",
-      "reason": "Image reads 'Python Capstone Live' (exact)."
+      "title": "Python Programming Capstone",
+      "labels": [
+        "Grades 2–6",
+        "Live"
+      ]
     },
     "CRS-104": {
-      "source": "Cloud Computing Capstone - Live-page-00001.jpg",
-      "reason": "Image reads 'Cloud Computing Capstone Live' (exact)."
+      "title": "Cloud Computing Capstone",
+      "labels": [
+        "Grades 2–6",
+        "Live"
+      ]
     },
     "CRS-105": {
-      "source": "App Development Capstone - Live-page-00001.jpg",
-      "reason": "Image reads 'App Development Capstone Live' (exact)."
+      "title": "Application Development Capstone",
+      "labels": [
+        "Grades 2–6",
+        "Live"
+      ]
     },
     "CRS-106": {
-      "source": "Demo - Web Development-page-00001.jpg",
-      "reason": "Web development image ('Demo Web Development'); no web camp image exists."
+      "title": "Web Development Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-107": {
-      "source": "Block Coding Demo-page-00001.jpg",
-      "reason": "Block coding image ('Block Coding Demo'); no block coding camp image exists."
+      "title": "Block-Based Coding Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-108": {
-      "source": "Demo - Python-page-00001.jpg",
-      "reason": "Python image ('Demo Python'); no Python camp image exists."
+      "title": "Python Programming Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-109": {
-      "source": "C-NAT Data Science (Easy) - Practice Set-page-00001.jpg",
-      "reason": "Data science image (charts, analytics); no Data Science camp image exists."
+      "title": "Data Science Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-110": {
-      "source": "Art and Music with Coding Camp.jpg",
-      "reason": "Image reads 'Art and Music with Coding Camp' (exact)."
+      "title": "Art and Music with Coding Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-111": {
-      "source": "Artificial Intelligence & Machine Learning Camp .jpg",
-      "reason": "Image reads 'Artificial Intelligence & Machine Learning Camp' (exact)."
+      "title": "Artificial Intelligence & Machine Learning Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-112": {
-      "source": "Block Chain and Cryptography CAMP-page-00001.jpg",
-      "reason": "Image reads 'Block Chain and Cryptography Camp'; this is the Blockchain camp."
+      "title": "Blockchain Concepts Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
     },
     "CRS-113": {
-      "source": "Block Chain and Cryptography CAMP-page-00001.jpg",
-      "reason": "Image reads 'Block Chain and Cryptography Camp'; this is the Cryptography camp."
+      "title": "Cryptography Concepts Camp",
+      "labels": [
+        "Grades 5–9"
+      ]
+    },
+    "VERN-001": {
+      "title": "Robo Star",
+      "labels": [
+        "Simple Level"
+      ]
+    },
+    "VERN-002": {
+      "title": "Robo Orbit",
+      "labels": [
+        "Moderate Level"
+      ]
+    },
+    "VERN-003": {
+      "title": "Robo Galaxy",
+      "labels": [
+        "Tough Level"
+      ]
     }
   }
 }

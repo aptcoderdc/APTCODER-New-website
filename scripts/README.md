@@ -70,8 +70,8 @@ python3 -m pytest -q scripts/test_sync_course_catalogue.py
 
 - The Vernatics courses (Robo Star, Orbit, Galaxy) are added by hand in
   `src/site/data/vernaticsCourses.ts`.
-- Thumbnails come from `src/site/data/courseThumbnails.json` and
-  `scripts/build-course-thumbnails.py` (see `docs/course-thumbnails.md`).
+- Thumbnails are drawn by `scripts/build-course-thumbnails.py`. Run it after every catalogue
+  sync (see `docs/course-thumbnails.md`).
 
 # Mobile layout check
 

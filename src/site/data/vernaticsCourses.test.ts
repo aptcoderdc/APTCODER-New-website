@@ -18,14 +18,14 @@ describe("Vernatics courses (added outside the workbook)", () => {
     expect(catalogueCourses).toHaveLength(workbook.courses.length + 3);
   });
 
-  it("lists Robo Star, Robo Orbit and Robo Galaxy with their levels and the Vernatics image", () => {
+  it("lists Robo Star, Robo Orbit and Robo Galaxy with their levels and thumbnails", () => {
     expect(vernaticsCourses.map((course) => [course.title, getCourseLevelLabel(course)])).toEqual([
       ["Robo Star", "Simple Level"],
       ["Robo Orbit", "Moderate Level"],
       ["Robo Galaxy", "Tough Level"],
     ]);
     for (const course of vernaticsCourses) {
-      expect(course.thumbnailUrl).toBe("/videos/vernatics-poster.jpg");
+      expect(course.thumbnailUrl).toBe(`/course-thumbnails/${course.id.toLowerCase()}.jpg`);
       // Same subject as the workbook's Vernatics courses, so one Subject option covers all.
       expect(course.subject).toBe("Vernatics (Robotics)");
     }

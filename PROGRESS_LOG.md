@@ -172,3 +172,12 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
   - `npm test`: 39 files / 283 tests passed. `npx tsc --noEmit`: clean. `npm run lint`: 27 Prettier errors in `src/site/i18n/hi.ts` (26) and `src/site/pages/HomePage.tsx` (1), all present before this change.
   - `build:pages`: succeeded; no "newweb" left in `dist/client`; canonical, og:url and og:image checked on all 126 pages; sitemap has 10 aptcoder.com URLs. Served build: pages 200, `/school` → `/school/`, unknown page 404.
 - Open (outside the repo): redirect newweb.aptcoder.com to aptcoder.com in DNS/hosting; `https://www.aptcoder.com` has no valid certificate (GitHub Settings → Pages).
+
+## Phase 11: New course thumbnails (2026-12-22)
+- [x] Replaced all course thumbnails. The old ones were LMS artwork with other names on them ("Demo", "C-NAT … Practice Set", "Coding Book") and one image was shared by 27 courses. Each of the 116 courses (113 workbook + 3 Robo courses) now has its own: the three logos, course name, grades, learning model, "Hindi" where it applies, a student with an APTCODER laptop, and one visual for the subject. Design approved by the owner on a CRS-048 sample.
+  - `scripts/build-course-thumbnails.py` rewritten: draws them from the catalogue with headless Chrome. Artwork and layout in new `scripts/course-thumbnails/` (students are AI-generated in Canva). Run it after every catalogue change; see `docs/course-thumbnails.md`.
+  - `src/site/data/courseThumbnails.json` now records the words on each image; `courseThumbnails.test.ts` rewritten to compare them with the catalogue.
+  - `src/site/data/vernaticsCourses.ts` (+ test): Robo courses use their own thumbnails instead of the plain robot photo.
+  - `src/site/components/CourseCard.tsx`: the grade and learning model labels moved from over the image to above the title from 640px too, because they covered the logos.
+  - Docs: `AGENTS.md`, `scripts/README.md`, `docs/course-thumbnails.md`.
+- [x] Verification: `npm test` 39 files / 281 tests passed; `tsc --noEmit` clean; catalogue sync tests 20 passed; `npm run lint` 27 Prettier errors and 10 warnings, all present before; `build:pages` succeeded; all 116 images load from the served build; `/courses` at 1440px and 375px and a course page at 1280px checked, no sideways scrolling, no console errors. All 116 images looked at.

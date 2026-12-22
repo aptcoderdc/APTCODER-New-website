@@ -1,61 +1,46 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import mapping from "./courseThumbnails.json";
-import { workbookCourses, getCourseThumbnailPath } from "./courseCatalogue";
+import record from "./courseThumbnails.json";
+import { catalogueCourses, type CourseRecord } from "./courseCatalogue";
 
-const entries = Object.entries(mapping.thumbnails);
+const printed = record.thumbnails as Record<string, { title: string; labels: string[] }>;
 const publicDir = path.resolve(__dirname, "../../../public");
+const known = (value: string | undefined) => Boolean(value && value !== "Not specified");
 
-describe("course thumbnail mapping", () => {
-  it("only maps courses that exist in the catalogue", () => {
-    const ids = new Set(workbookCourses.map((course) => course.id));
-    expect(entries.filter(([id]) => !ids.has(id))).toEqual([]);
-  });
+/** What the thumbnail of this course should say, worked out here from the catalogue. */
+function expectedText(course: CourseRecord) {
+  const { gradeFrom, gradeTo, learningModel, language, levelLabel, title } = course;
+  const labels: string[] = [];
+  if (gradeFrom && gradeTo) {
+    labels.push(gradeFrom === gradeTo ? `Grade ${gradeFrom}` : `Grades ${gradeFrom}–${gradeTo}`);
+  }
+  if (known(learningModel)) labels.push(learningModel.replace(/\s*\([^)]*\)/g, ""));
+  if (levelLabel) labels.push(levelLabel);
+  if (known(language) && language !== "English") labels.push(language);
+  // "… Live" is shown as the "Live" label instead of in the name.
+  return { title: learningModel === "Live" ? title.replace(/ Live$/, "") : title, labels };
+}
 
-  it("gives every catalogue course its own web image", () => {
-    for (const course of workbookCourses) {
-      expect(course.id in mapping.thumbnails, course.id).toBe(true);
-      expect(course.thumbnailUrl).toBe(getCourseThumbnailPath(course.id));
-    }
-  });
-
-  it("has the original and the resized file on disk for every mapping", () => {
-    for (const [id, entry] of entries) {
-      const original = entry.source.startsWith("/")
-        ? path.join(publicDir, entry.source)
-        : path.join(publicDir, "Thumbnail Samples", entry.source);
-      expect(existsSync(original), entry.source).toBe(true);
-      expect(existsSync(path.join(publicDir, getCourseThumbnailPath(id)!.slice(1))), id).toBe(true);
-    }
-  });
-
-  it("explains every choice", () => {
-    for (const [id, entry] of entries) expect(entry.reason.length, id).toBeGreaterThan(20);
-  });
-
-  it("uses robotics images for Vernatics and subject images for the other key subjects", () => {
-    const sourceOf = (id: string) =>
-      (mapping.thumbnails as Record<string, { source: string }>)[id]!.source;
-    const bySubject = (subject: string) =>
-      workbookCourses.filter((course) => course.subject === subject).map((c) => sourceOf(c.id));
-    expect(new Set(bySubject("Vernatics (Robotics)"))).toEqual(
-      new Set(["/videos/vernatics-poster.jpg"]),
+// If one of these fails after a catalogue change, run scripts/build-course-thumbnails.py.
+describe("course thumbnails", () => {
+  it("has one thumbnail for every course and no leftovers", () => {
+    const ids = catalogueCourses.map((course) => course.id).sort();
+    expect(Object.keys(printed).sort()).toEqual(ids);
+    expect(readdirSync(path.join(publicDir, "course-thumbnails")).sort()).toEqual(
+      ids.map((id) => `${id.toLowerCase()}.jpg`),
     );
-    for (const [subject, word] of [
-      ["AI & ML", /AI|Artificial/],
-      ["Blockchain", /Block Chain/],
-      ["Cryptography", /Crypt/],
-      ["Data Science", /Data Science/],
-      ["Python", /Python|पायथन/],
-      ["Web Development", /Web Development/],
-      ["App Development", /App Development/],
-      ["Art & Music with Coding", /Art|Music/],
-      ["JavaScript", /Javascript/],
-      ["Cloud Computing", /Cloud/],
-      ["Block Coding", /Block Coding|ब्लॉक/],
-    ] as const) {
-      for (const source of bySubject(subject)) expect(source, subject).toMatch(word);
+  });
+
+  it("prints the name, grades, learning model and language of its own course", () => {
+    for (const course of catalogueCourses) {
+      expect(printed[course.id], course.id).toEqual(expectedText(course));
     }
+  });
+
+  it("points every course at its own image file", () => {
+    const urls = catalogueCourses.map((course) => course.thumbnailUrl!);
+    expect(new Set(urls).size).toBe(catalogueCourses.length);
+    for (const url of urls) expect(existsSync(path.join(publicDir, url)), url).toBe(true);
   });
 });

@@ -10,13 +10,11 @@ import type { CourseRecord } from "./courseCatalogue";
  *
  * Only the title, subject and level were provided; the short descriptions and overviews below
  * were written for the site. Everything else is left unset or
- * "Not specified" (hidden on cards and never offered as a filter option). All three use the
- * Vernatics robot photo, the only Vernatics course imagery in the repository.
+ * "Not specified" (hidden on cards and never offered as a filter option). Their thumbnails are
+ * drawn by scripts/build-course-thumbnails.py, which lists these three courses as well.
  */
 /** The workbook's Vernatics subject (Course Master › Subject). */
 export const VERNATICS_SUBJECT = "Vernatics (Robotics)";
-
-const vernaticsImage = assetUrl("/videos/vernatics-poster.jpg");
 
 /** Shared closing for the Vernatics overviews (each overview stays within 80–120 words). */
 const VERNATICS_CLOSING =
@@ -75,7 +73,7 @@ export const vernaticsCourses: CourseRecord[] = levels.map(
     overview,
     learningOutcomes: [],
     thumbnailReady: true,
-    thumbnailUrl: vernaticsImage,
+    thumbnailUrl: assetUrl(`/course-thumbnails/${id.toLowerCase()}.jpg`),
     // Listed after the workbook courses, from the simplest level to the toughest.
     displayOrder: 1000 + i,
   }),

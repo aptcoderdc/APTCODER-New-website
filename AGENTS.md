@@ -64,13 +64,12 @@ something here conflicts with a new request.
   duration and language in the first detail row, level and lessons below (no age group).
 - The Vernatics courses (Robo Star/Orbit/Galaxy) are hand-added in
   `src/site/data/vernaticsCourses.ts`, not in the workbook.
-- Thumbnails:
-  - `src/site/data/courseThumbnails.json` maps each course ID to a source image (mostly
-    `public/Thumbnail Samples`), chosen by subject.
-  - `scripts/build-course-thumbnails.py` writes `public/course-thumbnails/<id>.jpg` at 1280x720.
-  - The original images were kept unchanged.
-  - The owner may later supply clean subject images; swapping them means editing the JSON and
-    rebuilding.
+- Thumbnails (see `docs/course-thumbnails.md`):
+  - `scripts/build-course-thumbnails.py` draws `public/course-thumbnails/<id>.jpg` (1280x720) from
+    the catalogue and `scripts/course-thumbnails/`. Run it after any catalogue change.
+  - `src/site/data/courseThumbnails.json` is written by that script (the words on each image); a
+    test fails when a thumbnail no longer matches its course.
+  - Thumbnails carry logos along the top, so nothing may be laid over them on cards.
 - After catalogue changes, earlier work checked every course and filter count against the Excel,
   and the subject bar on desktop, tablet and mobile (no horizontal page overflow).
 

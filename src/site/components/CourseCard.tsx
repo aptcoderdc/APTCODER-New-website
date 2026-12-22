@@ -76,15 +76,15 @@ export default function CourseCard({ course }: { course: CourseRecord }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col py-3 pr-3 sm:p-5">
-        {/* Grade and learning model: in the text on phones, over the image from 640px. */}
-        <div className="mb-1.5 flex flex-wrap items-start gap-1.5 sm:absolute sm:inset-x-3 sm:top-3 sm:mb-0 sm:flex-nowrap sm:justify-between sm:gap-2">
+        {/* Grade and learning model, in the text so they never cover the logos on the image. */}
+        <div className="mb-1.5 flex flex-wrap items-start gap-1.5 sm:mb-2.5 sm:gap-2">
           {gradeLabel && (
-            <span className="rounded-full bg-[#FFF5F2] px-2.5 py-0.5 text-xs font-bold text-gray-800 sm:bg-white sm:px-3 sm:py-1 sm:shadow-sm">
+            <span className="rounded-full bg-[#FFF5F2] px-2.5 py-0.5 text-xs font-bold text-gray-800">
               {gradeLabel}
             </span>
           )}
           {displayLearningModel(course.learningModel) && (
-            <span className="rounded-full bg-[#FFF5F2] px-2.5 py-0.5 text-xs font-bold text-gray-800 sm:bg-white sm:px-3 sm:py-1 sm:shadow-sm">
+            <span className="rounded-full bg-[#FFF5F2] px-2.5 py-0.5 text-xs font-bold text-gray-800">
               {displayLearningModel(course.learningModel)}
             </span>
           )}
