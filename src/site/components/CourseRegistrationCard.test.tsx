@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import CourseRegistrationCard from "./CourseRegistrationCard";
-import { courseRegistrationPayload, normaliseIndianMobile } from "@/site/api/courseRegistration";
+import { contactFallbackPayload, normaliseIndianMobile } from "@/site/api/courseRegistration";
 import { SELF_REGISTRATION_OPEN, SIGN_IN_URL, SIGN_UP_URL } from "@/site/data/contact";
 
 const sendToSheet = vi.fn();
@@ -33,9 +33,9 @@ describe("course registration settings", () => {
   });
 });
 
-describe("courseRegistrationPayload", () => {
+describe("contactFallbackPayload", () => {
   it("tags the existing contact form with the course ID and title", () => {
-    const payload = courseRegistrationPayload(course, {
+    const payload = contactFallbackPayload(course, {
       studentName: " Asha ",
       grade: "Grade 11",
       parentEmail: " parent@example.com ",
@@ -82,11 +82,33 @@ describe("CourseRegistrationCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Register for this Course" }));
 
     await screen.findByText("Thank you! Your registration was received.");
+    expect(sendToSheet).toHaveBeenCalledTimes(1);
     expect(sendToSheet).toHaveBeenCalledWith(
+      "course_registration",
+      {
+        courseTitle: "Block-Based Coding Applications",
+        courseId: "CRS-028",
+        studentName: "Asha",
+        grade: "Grade 11",
+        email: "parent@example.com",
+        mobile: "+919876543210",
+      },
+      "",
+    );
+  });
+
+  it("falls back to the Contact tab while the deployed script does not know the form", async () => {
+    sendToSheet.mockResolvedValueOnce({ ok: false, reason: "invalid" });
+    sendToSheet.mockResolvedValueOnce({ ok: true });
+    render(<CourseRegistrationCard course={course} />);
+    fill();
+    fireEvent.change(screen.getByLabelText("Phone (+91)"), { target: { value: "9876543210" } });
+    fireEvent.click(screen.getByRole("button", { name: "Register for this Course" }));
+    await screen.findByText("Thank you! Your registration was received.");
+    expect(sendToSheet).toHaveBeenCalledTimes(2);
+    expect(sendToSheet).toHaveBeenLastCalledWith(
       "contact",
       expect.objectContaining({
-        fullName: "Asha",
-        phone: "+91 9876543210",
         topic: "Course registration: Block-Based Coding Applications (CRS-028)",
       }),
       "",
@@ -109,6 +131,8 @@ describe("CourseRegistrationCard", () => {
     fireEvent.change(screen.getByLabelText("Phone (+91)"), { target: { value: "9876543210" } });
     fireEvent.click(screen.getByRole("button", { name: "Register for this Course" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/could not be sent/));
+    // It may have been saved, so it is not sent a second time by itself.
+    expect(sendToSheet).toHaveBeenCalledTimes(1);
   });
 
   it("shows the course price next to the free trial and registration buttons", () => {

@@ -50,9 +50,31 @@ const FORMS = {
       ["Message", "message"],
     ],
     thanks:
-      "Thank you for requesting a free APTCODER class for {studentName}. Our team will contact you on {mobile} to schedule it.",
+      "Thank you for requesting a free APTCODER class for {studentName}{courseNote}. Our team will contact you on {mobile} to schedule it.",
     thanksHi:
-      "{studentName} के लिए APTCODER की मुफ़्त क्लास का अनुरोध करने के लिए धन्यवाद। हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
+      "{studentName} के लिए APTCODER की मुफ़्त क्लास{courseNote} का अनुरोध करने के लिए धन्यवाद। हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
+  },
+  course_registration: {
+    tab: "Course Registration",
+    title: "Course registration",
+    titleHi: "कोर्स पंजीकरण",
+    // The team email names the student. The form does not ask for the parent's name, so the
+    // confirmation (sent to the parent) opens with a plain "Hello,".
+    nameField: "studentName",
+    greetByName: false,
+    required: ["studentName", "grade", "courseTitle", "email", "mobile"],
+    columns: [
+      ["Course", "courseTitle"],
+      ["Course ID", "courseId"],
+      ["Student's Name", "studentName"],
+      ["Class/Grade", "grade"],
+      ["Parent Email", "email"],
+      ["Mobile", "mobile"],
+    ],
+    thanks:
+      "Thank you for registering {studentName} for {courseTitle} ({grade}) at APTCODER. Our team will contact you on {mobile} to help you get started.",
+    thanksHi:
+      "APTCODER के {courseTitle} कोर्स के लिए {studentName} का पंजीकरण करने के लिए धन्यवाद। शुरुआत करने में मदद के लिए हमारी टीम आपसे {mobile} पर संपर्क करेगी।",
   },
   kcc: {
     tab: "KCC",
@@ -137,6 +159,7 @@ const SETTINGS = [
     "Hidden copy of every customer confirmation (sales). Comma-separated. Empty = no BCC.",
   ],
   ["Team emails: Free Class", "hello@aptcoder.com", "Comma-separated addresses. Empty = no team email."],
+  ["Team emails: Course Registration", "hello@aptcoder.com", "Registrations from course pages."],
   ["Team emails: KCC", "hello@aptcoder.com", ""],
   ["Team emails: Contact", "hello@aptcoder.com", ""],
   ["Team emails: School Kit", "hello@aptcoder.com", ""],
@@ -145,9 +168,12 @@ const SETTINGS = [
 
 // ── Website endpoint ──────────────────────────────────────────────────────────────────────────
 
-/** Opening the web app URL in a browser shows this, which confirms the deployment works. */
+/**
+ * Opening the web app URL in a browser shows this, which confirms the deployment works. The list
+ * of forms shows which version is live: "course_registration" is in it since 22 Dec 2026.
+ */
 function doGet() {
-  return json({ ok: true, service: "APTCODER website forms" });
+  return json({ ok: true, service: "APTCODER website forms", forms: Object.keys(FORMS) });
 }
 
 /** The website posts { form, data, lang, page } as JSON (sent as text/plain). */
@@ -244,9 +270,9 @@ function sendConfirmation(form, fields, lang, settings) {
   if (!isEmail(fields.email)) return "No email given";
   try {
     const hi = lang === "hi";
-    const name = fields[form.nameField] || "";
+    const name = form.greetByName === false ? "" : fields[form.nameField] || "";
     const greeting = hi ? (name ? `नमस्ते ${name},` : "नमस्ते,") : name ? `Hi ${name},` : "Hello,";
-    const message = fill(hi ? form.thanksHi : form.thanks, fields);
+    const message = fill(hi ? form.thanksHi : form.thanks, { ...fields, courseNote: courseNote(fields.interest) });
     const signOff = hi ? "धन्यवाद,<br>टीम APTCODER" : "Warm regards,<br>Team APTCODER";
     const replyTo = settings["Reply-to address"];
     // Sales gets a hidden copy: the customer sees only their own address.
@@ -400,6 +426,16 @@ function emailList(value) {
 
 function esc(value) {
   return String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+/**
+ * A free class booked from a course has "Course title (CRS-001)" as its interest: the parent's
+ * email then names the course (without the ID). Empty for a general request.
+ */
+function courseNote(interest) {
+  const course = String(interest || "").match(/^(.+) \([A-Z]+-\d+\)$/);
+  if (!course) return "";
+  return ` (${course[1]})`;
 }
 
 function fill(template, fields) {

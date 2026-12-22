@@ -1,13 +1,12 @@
-import type { SheetForms } from "./sheetForms";
+import { sendToSheet, type SheetForms, type SheetSubmitResult } from "./sheetForms";
 
 /**
- * Course registration requests from a course page.
+ * Course registration requests from a course page: saved in the Sheet's "Course Registration"
+ * tab (form "course_registration" in docs/google-sheets-forms/Code.gs).
  *
- * The Google Sheet's Apps Script (docs/google-sheets-forms/Code.gs) only saves the columns of the
- * forms it already knows, and it is deployed separately, so registrations are sent as a
- * "contact" submission: they land in the Sheet's Contact tab with "Regarding" set to
- * "Course registration: <course title> (<course ID>)", and the message repeats every detail.
- * A dedicated tab would need a new form in Code.gs and a new deployment (owner's decision).
+ * The script is deployed separately from the website. A version without that form answers
+ * "invalid" and saves nothing, so the registration is then sent as a "contact" submission, which
+ * every version knows: no registration is lost, whichever of the two goes live first.
  */
 export type CourseRegistration = {
   studentName: string;
@@ -25,7 +24,29 @@ export function normaliseIndianMobile(value: string): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
-export function courseRegistrationPayload(
+export async function submitCourseRegistration(
+  course: { id: string; title: string },
+  registration: CourseRegistration,
+  honeypot?: string,
+): Promise<SheetSubmitResult> {
+  const result = await sendToSheet(
+    "course_registration",
+    {
+      courseTitle: course.title,
+      courseId: course.id,
+      studentName: registration.studentName.trim(),
+      grade: registration.grade,
+      email: registration.parentEmail.trim(),
+      mobile: `+91${normaliseIndianMobile(registration.phone) ?? registration.phone.trim()}`,
+    },
+    honeypot,
+  );
+  if (result.ok || result.reason !== "invalid") return result;
+  return sendToSheet("contact", contactFallbackPayload(course, registration), honeypot);
+}
+
+/** The same registration as a "contact" submission, with every detail in the message. */
+export function contactFallbackPayload(
   course: { id: string; title: string },
   registration: CourseRegistration,
 ): SheetForms["contact"] {

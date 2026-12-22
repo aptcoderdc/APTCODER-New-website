@@ -32,6 +32,14 @@ export type SheetForms = {
     preferredTime: string;
     message?: string;
   };
+  course_registration: {
+    courseTitle: string;
+    courseId: string;
+    studentName: string;
+    grade: string;
+    email: string;
+    mobile: string;
+  };
   kcc: {
     studentName: string;
     parentName: string;

@@ -74,8 +74,11 @@ something here conflicts with a new request.
   and the subject bar on desktop, tablet and mobile (no horizontal page overflow).
 
 ## Website forms → Google Sheet
-- All five forms post to one Google Apps Script web app: Free Class, KCC, Contact, School Sales Kit
-  and Recorded Class. The URL is `SHEET_FORMS_URL` in `src/site/api/sheetForms.ts`, overridable
+- All six forms post to one Google Apps Script web app: Free Class, Course Registration, KCC,
+  Contact, School Sales Kit and Recorded Class. `src/site/api/sheetScript.test.ts` runs the script
+  file against a pretend Sheet and fails if a form and its columns differ. While the live script
+  has no `course_registration` (its URL lists the forms it knows), registrations are saved in the
+  Contact tab instead. The URL is `SHEET_FORMS_URL` in `src/site/api/sheetForms.ts`, overridable
   with `VITE_SHEET_FORMS_URL`.
 - The script source is `docs/google-sheets-forms/Code.gs`. A copy of it runs in Google under
   hello@aptcoder.com, which owns the Sheet (no separate data account). Changing the script means

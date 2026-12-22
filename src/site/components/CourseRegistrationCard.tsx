@@ -1,7 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { sendToSheet } from "@/site/api/sheetForms";
-import { courseRegistrationPayload, normaliseIndianMobile } from "@/site/api/courseRegistration";
+import { normaliseIndianMobile, submitCourseRegistration } from "@/site/api/courseRegistration";
 import { SELF_REGISTRATION_OPEN, SIGN_IN_URL, SIGN_UP_URL } from "@/site/data/contact";
 import { getCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
 import { toFreeClassCourse } from "@/site/data/freeClassCourse";
@@ -49,9 +48,9 @@ export default function CourseRegistrationCard({
     }
     setPhoneError(false);
     setStatus("sending");
-    const result = await sendToSheet(
-      "contact",
-      courseRegistrationPayload(course, { studentName, grade, parentEmail, phone }),
+    const result = await submitCourseRegistration(
+      course,
+      { studentName, grade, parentEmail, phone },
       website,
     );
     if (result.ok) {
