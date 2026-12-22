@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Code2, Languages, ListChecks } from "lucide-react";
 import { formatCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
+import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { useFreeClass } from "@/site/components/freeClass/FreeClassContext";
 
 function isDisplayable(value: string | null | undefined): value is string {
@@ -137,7 +138,7 @@ export default function CourseCard({ course }: { course: CourseRecord }) {
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={openFreeClass}
+            onClick={() => openFreeClass(toFreeClassCourse(course))}
             aria-haspopup="dialog"
             aria-label={`Book a free trial class for ${course.title}`}
             className="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#E8401C] px-2 text-xs font-bold text-white transition-colors hover:bg-[#C73516] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8401C] focus-visible:ring-offset-2 @[15rem]:text-sm"

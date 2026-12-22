@@ -65,6 +65,11 @@ export const freeClassRequestSchema = z.object({
   interest: z.enum(FREE_CLASS_INTERESTS, {
     errorMap: () => ({ message: "Please choose what your child would like to learn." }),
   }),
+  /**
+   * "Course title (course ID)" when the popup was opened from a course; saved in the Sheet's
+   * "Interested In" column in place of `interest`.
+   */
+  course: optionalText(200),
   language: z.enum(FREE_CLASS_LANGUAGES, {
     errorMap: () => ({ message: "Please choose a class language." }),
   }),
@@ -82,6 +87,28 @@ export const freeClassRequestSchema = z.object({
 });
 
 export type FreeClassRequest = z.infer<typeof freeClassRequestSchema>;
+
+/** The course a free class popup was opened from. */
+export type FreeClassCourse = {
+  id: string;
+  title: string;
+  /** Grade numbers the course covers; empty when not known. */
+  grades: readonly number[];
+  /** "Grade 7–9", when known. */
+  gradeLabel?: string | undefined;
+  /** The course's own language, when it is one the free class is offered in. */
+  language?: (typeof FREE_CLASS_LANGUAGES)[number] | undefined;
+};
+
+/** The classes to offer: the course's own, or all of them when it does not say. */
+export function freeClassGradesFor(course: FreeClassCourse | null): FreeClassRequest["grade"][] {
+  const own = FREE_CLASS_GRADES.filter((_, index) => course?.grades.includes(index + 1));
+  return own.length ? own : [...FREE_CLASS_GRADES];
+}
+
+/** How the team sees the course in the Sheet and in the email: "Robo Star (VERN-001)". */
+export const freeClassCourseLabel = (course: Pick<FreeClassCourse, "id" | "title">) =>
+  `${course.title} (${course.id})`;
 
 export type FreeClassSubmitResult =
   | { ok: true }

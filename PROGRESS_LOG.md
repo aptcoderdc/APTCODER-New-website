@@ -181,3 +181,10 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
   - `src/site/components/CourseCard.tsx`: the grade and learning model labels moved from over the image to above the title from 640px too, because they covered the logos.
   - Docs: `AGENTS.md`, `scripts/README.md`, `docs/course-thumbnails.md`.
 - [x] Verification: `npm test` 39 files / 281 tests passed; `tsc --noEmit` clean; catalogue sync tests 20 passed; `npm run lint` 27 Prettier errors and 10 warnings, all present before; `build:pages` succeeded; all 116 images load from the served build; `/courses` at 1440px and 375px and a course page at 1280px checked, no sideways scrolling, no console errors. All 116 images looked at.
+
+## Phase 12: Free trial popup knows the course (2026-12-22)
+- [x] One popup for every "Book a Free Class / Free Trial" button. Opened from a course card or course page it names the course, offers only that course's classes (filled in when there is one), pre-selects its language and replaces "Interested In"; "Choose something else" brings back the general form.
+  - The request is saved in the Sheet's existing "Interested In" column as "Course title (CRS-000)", so Code.gs and its deployment did not change.
+  - `src/site/data/freeClass.ts`, new `src/site/data/freeClassCourse.ts`, `src/site/api/freeClass.ts`, `src/site/components/freeClass/FreeClassContext.tsx`, `FreeClassModal.tsx`, `src/site/i18n/hi.ts`.
+- [x] Buttons that went to the Contact page (course pages x3, Courses page x2) or the Courses page (About) now open the popup: `CourseDetailPage.tsx`, `CoursesPage.tsx`, `AboutPage.tsx`, `src/routes/courses/index.tsx`; course buttons in `CourseCard.tsx` and `CourseRegistrationCard.tsx` pass their course; `Footer.tsx` and `VernaticsPage.tsx` stay general.
+- [x] Verification: `npm test` 39 files / 288 tests passed (7 new in `FreeClass.test.tsx`); `tsc --noEmit` clean; `npm run lint` 27 errors and 10 warnings, same as before; `build:pages` succeeded; popup checked on the served build at 1280px and 375px and in Hindi, with the send intercepted in the browser (no test row was sent to the live Sheet).

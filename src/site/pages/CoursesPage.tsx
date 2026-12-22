@@ -12,6 +12,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import CourseCard from "@/site/components/CourseCard";
+import { useFreeClass } from "@/site/components/freeClass/FreeClassContext";
 import {
   emptyCatalogueFilters,
   gradeOptions,
@@ -34,12 +35,10 @@ import {
   filterOptionLabel,
   type SheetFilterKey,
 } from "@/site/data/catalogueFilterHints";
-import type { Page } from "../page";
 
 interface Props {
   filters: CatalogueFilters;
   onFiltersChange: (filters: CatalogueFilters, replace?: boolean) => void;
-  navigate: (page: Page) => void;
 }
 
 type FilterKey = SheetFilterKey;
@@ -230,7 +229,8 @@ export function FilterPanel({
   );
 }
 
-export default function CoursesPage({ filters, onFiltersChange, navigate }: Props) {
+export default function CoursesPage({ filters, onFiltersChange }: Props) {
+  const openFreeClass = useFreeClass();
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const activeSheetFilters = countActiveSheetFilters(filters);
   const [visibleCount, setVisibleCount] = useState(12);
@@ -517,7 +517,8 @@ export default function CoursesPage({ filters, onFiltersChange, navigate }: Prop
                 <div className="mt-5">
                   <button
                     type="button"
-                    onClick={() => navigate("contact")}
+                    onClick={() => openFreeClass()}
+                    aria-haspopup="dialog"
                     className="min-h-11 rounded-full bg-[#E8401C] px-7 font-bold text-white transition-colors hover:bg-[#C73516]"
                   >
                     Book a Free Class
@@ -539,7 +540,8 @@ export default function CoursesPage({ filters, onFiltersChange, navigate }: Prop
           </div>
           <button
             type="button"
-            onClick={() => navigate("contact")}
+            onClick={() => openFreeClass()}
+            aria-haspopup="dialog"
             className="min-h-11 rounded-full bg-[#E8401C] px-7 font-bold text-white hover:bg-[#C73516]"
           >
             Book a Free Class

@@ -8,6 +8,8 @@ import {
 } from "@/site/data/courseCatalogue";
 import CourseCard from "@/site/components/CourseCard";
 import CourseRegistrationCard from "@/site/components/CourseRegistrationCard";
+import { useFreeClass } from "@/site/components/freeClass/FreeClassContext";
+import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { formatCourseDuration } from "@/site/data/coursePricing";
 import { siteWideFaqs } from "@/site/data/siteFaqs";
 
@@ -38,6 +40,8 @@ function displayLearningModel(value: string): string | undefined {
 
 export default function CourseDetailPage({ course }: { course: CourseRecord }) {
   const navigate = useSiteNavigate();
+  const openFreeClass = useFreeClass();
+  const openForCourse = () => openFreeClass(toFreeClassCourse(course));
   // Hide the hero image (rather than show a broken one) if its file is missing.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const instructor = approvedInstructor(course);
@@ -187,7 +191,8 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
               )}
               <button
                 type="button"
-                onClick={() => navigate("contact")}
+                onClick={openForCourse}
+                aria-haspopup="dialog"
                 className="min-h-12 rounded-full border border-gray-300 bg-white px-7 font-bold text-gray-800 hover:border-[#E8401C]"
               >
                 Book a Free Class
@@ -431,7 +436,8 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
             )}
             <button
               type="button"
-              onClick={() => navigate("contact")}
+              onClick={openForCourse}
+              aria-haspopup="dialog"
               className="mt-3 min-h-12 w-full rounded-full border border-gray-300 px-5 font-bold text-gray-800 hover:border-[#E8401C]"
             >
               Book a Free Class
@@ -461,7 +467,8 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
           </a>
           <button
             type="button"
-            onClick={() => navigate("contact")}
+            onClick={openForCourse}
+            aria-haspopup="dialog"
             className="min-h-11 shrink-0 rounded-full bg-[#E8401C] px-4 text-sm font-bold text-white sm:px-5"
           >
             Book a Free Class

@@ -4,6 +4,7 @@ import { sendToSheet } from "@/site/api/sheetForms";
 import { courseRegistrationPayload, normaliseIndianMobile } from "@/site/api/courseRegistration";
 import { SELF_REGISTRATION_OPEN, SIGN_IN_URL, SIGN_UP_URL } from "@/site/data/contact";
 import { getCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
+import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { FIELD_TEXT } from "./formFieldStyles";
 import { CoursePriceSummary } from "./CoursePricing";
 import { useFreeClass } from "./freeClass/FreeClassContext";
@@ -78,7 +79,7 @@ export default function CourseRegistrationCard({
       <CoursePriceSummary course={course as CourseRecord} />
       <button
         type="button"
-        onClick={openFreeClass}
+        onClick={() => openFreeClass(toFreeClassCourse(course as CourseRecord))}
         aria-haspopup="dialog"
         className="mt-3 min-h-11 w-full rounded-full border border-gray-300 px-5 text-sm font-bold text-gray-800 hover:border-[#E8401C] hover:text-[#E8401C]"
       >

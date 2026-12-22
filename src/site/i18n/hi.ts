@@ -556,6 +556,8 @@ export const hi: Record<string, string> = {
   // ── Book a Free Class popup ───────────────────────────────────────────────────────────────
   "BOOK A FREE CLASS": "मुफ़्त क्लास बुक करें",
   "Let’s Find the Right Start for Your Child.": "आइए आपके बच्चे के लिए सही शुरुआत ढूँढें।",
+  "FREE TRIAL CLASS FOR": "इस कोर्स की मुफ़्त ट्रायल क्लास",
+  "Choose something else": "कुछ और चुनें",
   "Share a few details and our team will get in touch to schedule the free class.":
     "कुछ जानकारी दें, हमारी टीम मुफ़्त क्लास तय करने के लिए आपसे संपर्क करेगी।",
   "About the student": "विद्यार्थी के बारे में",

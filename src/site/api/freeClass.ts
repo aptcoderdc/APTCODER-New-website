@@ -23,7 +23,8 @@ export async function deliverFreeClassRequest(
       mobile: `+91${normaliseIndianMobile(request.mobile)}`,
       email: request.email,
       city: request.city || "",
-      interest: request.interest,
+      // A request from a course names that course; the Sheet needs no extra column for it.
+      interest: request.course || request.interest,
       language: request.language,
       preferredTime: request.preferredTime,
       message: request.message || "",

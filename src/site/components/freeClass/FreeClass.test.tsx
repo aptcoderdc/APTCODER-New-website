@@ -1,3 +1,7 @@
+import { catalogueCourses, type CourseRecord } from "@/site/data/courseCatalogue";
+import { freeClassCourseLabel, freeClassGradesFor } from "@/site/data/freeClass";
+import { toFreeClassCourse } from "@/site/data/freeClassCourse";
+import { FreeClassProvider, useFreeClass } from "./FreeClassContext";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -200,6 +204,149 @@ describe("Book a Free Class popup", () => {
     const dialog = fill();
     await send(dialog);
     await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent(/couldn’t send/));
+  });
+});
+
+describe("free trial for one course", () => {
+  afterEach(() => submit.mockReset());
+
+  const course = (overrides: Partial<CourseRecord>) =>
+    toFreeClassCourse({ ...catalogueCourses[0]!, ...overrides });
+  const python = course({
+    id: "CRS-900",
+    title: "Python Programming Concepts",
+    grades: [7, 8, 9],
+    language: "Hindi",
+  });
+  const single = course({ id: "CRS-901", title: "Coding", grades: [5], language: "English" });
+  const popup = () => within(screen.getByRole("dialog"));
+  const gradeSelect = () => popup().getByLabelText(/Class\/Grade/) as HTMLSelectElement;
+  const classes = () =>
+    [...gradeSelect().options].map((option) => option.textContent).filter((t) => /^Class/.test(t!));
+
+  function Buttons() {
+    const open = useFreeClass();
+    return (
+      <>
+        <button onClick={() => open(python)}>python</button>
+        <button onClick={() => open(single)}>single</button>
+        <button onClick={() => open()}>general</button>
+      </>
+    );
+  }
+  const openFrom = (name: string) =>
+    fireEvent.click(screen.getByRole("button", { name, hidden: true }));
+  const close = () => fireEvent.click(popup().getByRole("button", { name: "Close" }));
+  const renderButtons = () =>
+    render(
+      <FreeClassProvider>
+        <Buttons />
+      </FreeClassProvider>,
+    );
+
+  it("names the course, offers its classes only and pre-selects its language", () => {
+    renderButtons();
+    openFrom("python");
+    expect(
+      screen.getByRole("dialog", { name: /free trial class for\s+Python Programming Concepts/i }),
+    ).toBeInTheDocument();
+    expect(popup().getByText("Grade 7–9")).toBeInTheDocument();
+    expect(popup().queryByLabelText(/Interested In/)).toBeNull();
+    expect(classes()).toEqual(["Class 7", "Class 8", "Class 9"]);
+    expect(gradeSelect().value).toBe("");
+    expect(popup().getByLabelText("Hindi")).toBeChecked();
+  });
+
+  it("fills in the class of a one-grade course, and starts afresh for the next course", () => {
+    renderButtons();
+    openFrom("single");
+    expect(gradeSelect().value).toBe("Class 5");
+    expect(popup().getByLabelText("English")).toBeChecked();
+    fireEvent.change(popup().getByLabelText(/^Email/), { target: { value: valid.email } });
+    close();
+    openFrom("python");
+    expect(gradeSelect().value).toBe("");
+    expect(popup().getByLabelText("Hindi")).toBeChecked();
+    // Contact details already typed are kept.
+    expect(popup().getByLabelText(/^Email/)).toHaveValue(valid.email);
+    close();
+    openFrom("general");
+    expect(classes()).toHaveLength(12);
+    expect(popup().getByLabelText("Hindi")).not.toBeChecked();
+    expect(popup().getByLabelText(/Interested In/)).toBeInTheDocument();
+  });
+
+  it("“Choose something else” brings back the general form", () => {
+    renderButtons();
+    openFrom("single");
+    fireEvent.click(popup().getByRole("button", { name: "Choose something else" }));
+    expect(popup().getByLabelText(/Interested In/)).toHaveFocus();
+    expect(classes()).toHaveLength(12);
+    expect(gradeSelect().value).toBe("");
+    close();
+    // Opening the course again names it again.
+    openFrom("single");
+    expect(popup().queryByLabelText(/Interested In/)).toBeNull();
+    expect(gradeSelect().value).toBe("Class 5");
+  });
+
+  it("sends the course name and ID, also in the WhatsApp fallback", async () => {
+    submit.mockResolvedValue({ ok: false, reason: "failed" });
+    renderButtons();
+    openFrom("python");
+    const set = (label: RegExp, value: string) =>
+      fireEvent.change(popup().getByLabelText(label), { target: { value } });
+    set(/Student’s Name/, valid.studentName);
+    set(/Class\/Grade/, "Class 8");
+    set(/Parent’s\/Guardian’s Name/, valid.parentName);
+    set(/Mobile Number/, valid.mobile);
+    set(/^Email/, valid.email);
+    fireEvent.click(popup().getByRole("checkbox"));
+    await act(async () =>
+      fireEvent.click(popup().getByRole("button", { name: /Request My Free Class/ })),
+    );
+    expect(submit.mock.calls[0]![0].data).toMatchObject({
+      course: "Python Programming Concepts (CRS-900)",
+      grade: "Class 8",
+      language: "Hindi",
+    });
+    const whatsapp = await popup().findByRole("link", { name: /WhatsApp/ });
+    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain(
+      "Interested in: Python Programming Concepts (CRS-900)",
+    );
+  });
+
+  it("saves the course in the Sheet's existing Interested In column", async () => {
+    const send = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    await deliverFreeClassRequest({ ...valid, course: "Robo Star (VERN-001)" }, send);
+    const { data } = JSON.parse(send.mock.calls[0]![1].body);
+    expect(data.interest).toBe("Robo Star (VERN-001)");
+    expect(data).not.toHaveProperty("course");
+  });
+
+  it("works for every course, including those without grades or a language", () => {
+    for (const record of catalogueCourses) {
+      const item = toFreeClassCourse(record);
+      expect(freeClassGradesFor(item).length).toBeGreaterThan(0);
+      expect(freeClassCourseLabel(item).length).toBeLessThanOrEqual(200);
+    }
+    const robo = toFreeClassCourse(catalogueCourses.find((c) => c.id === "VERN-001")!);
+    expect(freeClassGradesFor(robo)).toHaveLength(12);
+    expect(robo.language).toBeUndefined();
+  });
+});
+
+describe("Book a Free Class buttons outside the homepage", () => {
+  const read = (file: string) => readFileSync(resolve(__dirname, "../../", file), "utf8");
+  it("open the popup, not the Contact or Courses page; course buttons pass their course", () => {
+    const detail = read("pages/CourseDetailPage.tsx");
+    expect(detail.match(/onClick=\{openForCourse\}/g)).toHaveLength(3);
+    for (const file of ["components/CourseCard.tsx", "components/CourseRegistrationCard.tsx"])
+      expect(read(file)).toContain("openFreeClass(toFreeClassCourse(course");
+    expect(read("pages/CoursesPage.tsx").match(/openFreeClass\(\)/g)).toHaveLength(2);
+    expect(read("pages/AboutPage.tsx").match(/openFreeClass\(\)/g)).toHaveLength(1);
   });
 });
 

@@ -1,14 +1,16 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import {
-  FREE_CLASS_GRADES,
   FREE_CLASS_INTERESTS,
   FREE_CLASS_LANGUAGES,
   FREE_CLASS_TIMES,
+  freeClassCourseLabel,
+  freeClassGradesFor,
   freeClassRequestSchema,
+  type FreeClassCourse,
   type FreeClassRequest,
 } from "@/site/data/freeClass";
 import { CONTACT_PHONE } from "@/site/data/contact";
@@ -34,6 +36,7 @@ const emptyForm: FormValues = {
   email: "",
   city: "",
   interest: FREE_CLASS_INTERESTS[0],
+  course: "",
   language: "" as FormValues["language"],
   preferredTime: FREE_CLASS_TIMES[0],
   message: "",
@@ -99,7 +102,7 @@ function whatsappHref(values: FormValues) {
     `Mobile: ${values.mobile}`,
     values.email ? `Email: ${values.email}` : "",
     values.city ? `City: ${values.city}` : "",
-    `Interested in: ${values.interest}`,
+    `Interested in: ${values.course || values.interest}`,
     `Class language: ${values.language}`,
     `Preferred time: ${values.preferredTime}`,
     values.message ? `Note: ${values.message}` : "",
@@ -111,14 +114,25 @@ function whatsappHref(values: FormValues) {
  * "Book a Free Class" popup. The request goes to the APTCODER Google Sheet (src/site/api/freeClass.ts), which
  * forwards it to the configured destination; the success screen appears only when that
  * delivery succeeds.
+ *
+ * With a `course` (opened from a course card or course page) it names that course instead of
+ * asking what the child is interested in, offers only the course's classes and pre-selects its
+ * language. "Choose something else" turns it back into the general form.
  */
 export default function FreeClassModal({
   open,
   onOpenChange,
+  course: openedFrom = null,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  course?: FreeClassCourse | null;
 }) {
+  const [choseGeneral, setChoseGeneral] = useState(false);
+  const course = choseGeneral ? null : openedFrom;
+  const gradeChoices = freeClassGradesFor(course);
+  // Which course (or "general") the class and language were last filled in for.
+  const filledFor = useRef<string>("general");
   const [submitted, setSubmitted] = useState<{ mobile: string } | null>(null);
   const [failure, setFailure] = useState<{
     reason: keyof typeof failureMessage;
@@ -128,6 +142,7 @@ export default function FreeClassModal({
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     // The schema turns the ticked consent box into `true`; the form starts it as `false`.
@@ -136,14 +151,40 @@ export default function FreeClassModal({
     mode: "onTouched",
   });
 
-  const onSubmit = handleSubmit(async (values) => {
+  // Each time the popup opens for a different course, start from that course's class and language.
+  // Everything else already typed (names, mobile, email) is kept.
+  useEffect(() => {
+    if (!open) return;
+    const key = openedFrom?.id ?? "general";
+    if (filledFor.current === key) return;
+    filledFor.current = key;
+    const grades = freeClassGradesFor(openedFrom);
+    setValue("grade", grades.length === 1 ? grades[0]! : emptyForm.grade);
+    setValue("language", openedFrom?.language ?? emptyForm.language);
+  }, [open, openedFrom, setValue]);
+
+  // The link that was clicked is gone, so move to the list that replaces it.
+  useEffect(() => {
+    if (choseGeneral) document.getElementById("fc-interest")?.focus();
+  }, [choseGeneral]);
+
+  const chooseSomethingElse = () => {
+    // A class filled in by the course may not be the child's.
+    if (gradeChoices.length === 1) setValue("grade", emptyForm.grade);
+    filledFor.current = "general";
+    setChoseGeneral(true);
+  };
+
+  const onSubmit = handleSubmit(async (entered) => {
     if (isSubmitting) return;
+    const values = { ...entered, course: course ? freeClassCourseLabel(course) : "" };
     setFailure(null);
     try {
       const result = await submitFreeClassRequest({ data: values });
       if (result.ok) {
         setSubmitted({ mobile: values.mobile });
         reset(emptyForm);
+        filledFor.current = "general";
       } else {
         setFailure({ reason: result.reason, values });
       }
@@ -158,6 +199,7 @@ export default function FreeClassModal({
     if (!next) {
       setFailure(null);
       setSubmitted(null);
+      setChoseGeneral(false);
     }
     onOpenChange(next);
   };
@@ -207,12 +249,38 @@ export default function FreeClassModal({
           ) : (
             <>
               <header className="bg-peach px-6 pb-5 pt-7 sm:px-8">
-                <p className="mb-2 text-xs font-black tracking-widest text-primary">
-                  BOOK A FREE CLASS
-                </p>
-                <DialogPrimitive.Title className="mb-1.5 pr-10 text-2xl font-black leading-tight text-dark text-balance">
-                  Let’s Find the Right Start for Your Child.
-                </DialogPrimitive.Title>
+                {course ? (
+                  <>
+                    <DialogPrimitive.Title className="mb-1.5 pr-10 text-2xl font-black leading-tight text-dark text-balance">
+                      <span className="mb-2 block text-xs tracking-widest text-primary">
+                        FREE TRIAL CLASS FOR
+                      </span>{" "}
+                      <span data-translate="no">{course.title}</span>
+                    </DialogPrimitive.Title>
+                    <div className="mb-1.5 flex flex-wrap items-center gap-x-3 text-sm">
+                      {course.gradeLabel && (
+                        <span className="font-bold text-dark">{course.gradeLabel}</span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={chooseSomethingElse}
+                        disabled={isSubmitting}
+                        className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:text-primary-dark sm:min-h-0"
+                      >
+                        Choose something else
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="mb-2 text-xs font-black tracking-widest text-primary">
+                      BOOK A FREE CLASS
+                    </p>
+                    <DialogPrimitive.Title className="mb-1.5 pr-10 text-2xl font-black leading-tight text-dark text-balance">
+                      Let’s Find the Right Start for Your Child.
+                    </DialogPrimitive.Title>
+                  </>
+                )}
                 <p id="fc-description" className="text-sm leading-relaxed text-gray-600">
                   Share a few details and our team will get in touch to schedule the free class.
                 </p>
@@ -251,7 +319,7 @@ export default function FreeClassModal({
                         {...register("grade")}
                       >
                         <option value="">Select class</option>
-                        {FREE_CLASS_GRADES.map((grade) => (
+                        {gradeChoices.map((grade) => (
                           <option key={grade}>{grade}</option>
                         ))}
                       </select>
@@ -319,24 +387,26 @@ export default function FreeClassModal({
                   <legend className="sr-only">Class preferences</legend>
                   <GroupHeading>CLASS PREFERENCES</GroupHeading>
                   <div className="grid gap-3.5 sm:grid-cols-2">
-                    <Field
-                      id="fc-interest"
-                      label="Interested In"
-                      error={errors.interest?.message}
-                      className="sm:col-span-2"
-                    >
-                      <select
+                    {!course && (
+                      <Field
                         id="fc-interest"
-                        className={inputClass}
-                        aria-invalid={!!errors.interest}
-                        aria-describedby={describedBy("interest")}
-                        {...register("interest")}
+                        label="Interested In"
+                        error={errors.interest?.message}
+                        className="sm:col-span-2"
                       >
-                        {FREE_CLASS_INTERESTS.map((interest) => (
-                          <option key={interest}>{interest}</option>
-                        ))}
-                      </select>
-                    </Field>
+                        <select
+                          id="fc-interest"
+                          className={inputClass}
+                          aria-invalid={!!errors.interest}
+                          aria-describedby={describedBy("interest")}
+                          {...register("interest")}
+                        >
+                          {FREE_CLASS_INTERESTS.map((interest) => (
+                            <option key={interest}>{interest}</option>
+                          ))}
+                        </select>
+                      </Field>
+                    )}
                     <div>
                       <p
                         id="fc-language-label"

@@ -2,6 +2,7 @@ import type { Page } from "../page";
 import { useLanguage } from "../components/LanguageContext";
 import { partners } from "../data/partners";
 import { team } from "../data/team";
+import { useFreeClass } from "../components/freeClass/FreeClassContext";
 import SocialLinks from "../components/SocialLinks";
 import StatGrid, { type Stat } from "../components/StatGrid";
 
@@ -51,6 +52,7 @@ const impactStats: Stat[] = [
 ];
 
 export default function AboutPage({ navigate }: Props) {
+  const openFreeClass = useFreeClass();
   const { t } = useLanguage();
 
   return (
@@ -348,7 +350,9 @@ export default function AboutPage({ navigate }: Props) {
             </div>
             <div className="flex flex-col gap-3">
               <button
-                onClick={() => navigate("courses")}
+                type="button"
+                onClick={() => openFreeClass()}
+                aria-haspopup="dialog"
                 className="bg-[#E8401C] text-white font-bold rounded-full px-8 py-4 hover:bg-[#C73516] transition-colors text-center"
               >
                 Book a Free Class →

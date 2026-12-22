@@ -190,7 +190,7 @@ export default function VernaticsPage({ navigate }: Props) {
               <span className="font-semibold text-gray-800">Free trial class available</span>{" "}
               <button
                 type="button"
-                onClick={openFreeClass}
+                onClick={() => openFreeClass()}
                 aria-haspopup="dialog"
                 className="inline-flex min-h-11 items-center font-bold text-primary underline-offset-2 hover:underline"
               >
@@ -446,7 +446,7 @@ export default function VernaticsPage({ navigate }: Props) {
           <div className="flex flex-wrap justify-center gap-3 max-sm:flex-col">
             <button
               type="button"
-              onClick={openFreeClass}
+              onClick={() => openFreeClass()}
               aria-haspopup="dialog"
               className="rounded-full bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-primary-dark"
             >

@@ -9,7 +9,6 @@ import {
   serializeCatalogueSearch,
   validateCatalogueSearch,
 } from "@/site/data/catalogueSearch";
-import { useSiteNavigate } from "@/site/useSiteNavigate";
 
 /*
  * The static build prerenders /courses once, without a query string. Anything that depends on
@@ -31,7 +30,6 @@ export const Route = createFileRoute("/courses/")({
 function CoursesCatalogueRoute() {
   const search = Route.useSearch();
   const routerNavigate = Route.useNavigate();
-  const navigate = useSiteNavigate();
   // First render (server and hydration): no filters, matching the prerendered HTML. The URL's
   // filters apply right after; on client-side navigation they apply immediately.
   const hydrated = useHydrated();
@@ -40,7 +38,6 @@ function CoursesCatalogueRoute() {
   return (
     <CoursesPage
       filters={filters}
-      navigate={navigate}
       onFiltersChange={(next, replace = false) => {
         void routerNavigate({ search: () => serializeCatalogueSearch(next), replace });
       }}
