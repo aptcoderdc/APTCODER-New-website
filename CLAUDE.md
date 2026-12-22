@@ -2,7 +2,7 @@
 
 ## Project Overview
 - **Brand:** APTCODER (an initiative of SNN Eduworld Pvt. Ltd.)
-- **Live Target Domain:** `https://newweb.aptcoder.com/` (deployed to GitHub Pages via `.github/workflows/deploy-pages.yml`)
+- **Live Target Domain:** `https://aptcoder.com/` (deployed to GitHub Pages via `.github/workflows/deploy-pages.yml`)
 - **Tech Stack:** TanStack Start + TanStack Router + React 19 + TypeScript + Tailwind CSS v4 + Vite 8 + Vitest
 - **Reference Docs:** Always read `AGENTS.md`, `CONTENT_BRIEF.md`, and `PROGRESS_LOG.md` before making changes.
 

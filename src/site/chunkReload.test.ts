@@ -3,8 +3,8 @@ import { isChunkLoadError, listenForStaleChunks, reloadForNewVersion } from "./c
 
 describe("isChunkLoadError", () => {
   it.each([
-    "Failed to fetch dynamically imported module: https://newweb.aptcoder.com/assets/_slug-abc.js",
-    "error loading dynamically imported module: https://newweb.aptcoder.com/assets/_slug-abc.js",
+    "Failed to fetch dynamically imported module: https://aptcoder.com/assets/_slug-abc.js",
+    "error loading dynamically imported module: https://aptcoder.com/assets/_slug-abc.js",
     "Importing a module script failed.",
     "Unable to preload CSS for /assets/styles-abc.css",
   ])("recognises %s", (message) => {

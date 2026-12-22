@@ -1,6 +1,6 @@
 # APTCODER Website
 
-The APTCODER website, live at https://newweb.aptcoder.com/. It is a static site: every page is
+The APTCODER website, live at https://aptcoder.com/. It is a static site: every page is
 pre-rendered at build time and published to GitHub Pages on each push to `main`
 (`.github/workflows/deploy-pages.yml`).
 

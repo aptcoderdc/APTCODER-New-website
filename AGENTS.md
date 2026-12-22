@@ -7,7 +7,7 @@ current state; they are not fixed rules, and the owner may change direction at a
 something here conflicts with a new request.
 
 ## Where things live
-- Live site: https://newweb.aptcoder.com/, served by GitHub Pages from this repo
+- Live site: https://aptcoder.com/, served by GitHub Pages from this repo
   (aptcoderdc/APTCODER-New-website). Every push to `main` runs `.github/workflows/deploy-pages.yml`.
 - The custom domain needs `public/CNAME` and the root-base handling in `vite.config.ts`
   (`PAGES_BASE_PATH` empty means base "/", so every asset and link is an absolute `/...` path;
@@ -22,7 +22,7 @@ something here conflicts with a new request.
 - So far the owner has pushed from GitHub Desktop, and agents have committed locally.
 
 ## SEO (technical)
-- The site address is in `src/site/data/site.json` (now https://newweb.aptcoder.com). If the site
+- The site address is in `src/site/data/site.json` (now https://aptcoder.com). If the site
   moves domain, change it there: canonical tags, structured data, sitemap.xml and robots.txt follow.
 - Every route builds its head with `pageHead()` in `src/site/seo.ts`: title, description,
   canonical (with the trailing slash GitHub Pages serves), Open Graph/Twitter tags with

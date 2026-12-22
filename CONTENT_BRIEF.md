@@ -12,7 +12,7 @@
   - Update corresponding test assertions in `src/site/components/Navigation.test.tsx` and `src/site/pages/HomeRefresh.test.tsx`.
 - **Dead External Domain (`aptcoder.com`):**
   - `src/site/data/groupBrands.ts` and `src/site/components/legal/LegalPage.tsx` link to `aptcoder.com`, which currently returns HTTP 521.
-  - Point self-referencing links to `https://newweb.aptcoder.com/` until `aptcoder.com` is restored or redirected.
+  - Self-referencing links point to `https://aptcoder.com/` (the live domain since December 2026; `newweb.aptcoder.com` is switched off).
 - **Portal Clarity:** Clearly label **Student Login / Sign Up** (`aptcoder.edubate.in`) vs. **Codely Platform** (`codely.staging.platform.aptcoder.com/home.html`) in the navigation and footer.
 
 ## 3. SEO & Indexing Targets

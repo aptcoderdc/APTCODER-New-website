@@ -68,7 +68,7 @@ describe("footer links", () => {
     withProviders(<Footer navigate={vi.fn()} />);
     expect(screen.getByText(/SNN Eduworld Pvt Ltd brands:/)).toBeInTheDocument();
     for (const [name, href] of [
-      [/^APTCODER \(newweb\.aptcoder\.com/, "https://newweb.aptcoder.com/"],
+      [/^APTCODER \(aptcoder\.com/, "https://aptcoder.com/"],
       [/^Kaushal Hub \(kaushalhub\.in/, "https://kaushalhub.in/"],
       [/^Edubate \(edubate\.in/, "https://www.edubate.in/"],
     ] as const) {

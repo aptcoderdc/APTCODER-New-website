@@ -4,7 +4,7 @@
  * - Project-site builds serve the site from a sub-path (e.g. "/archive-unpack-and-play/"), set
  *   through Vite's `base` (see vite.config.ts), so "/images/logo.png" becomes
  *   "/archive-unpack-and-play/images/logo.png" there.
- * - The custom domain (newweb.aptcoder.com) serves the site from the root. Its build uses an
+ * - The custom domain (aptcoder.com) serves the site from the root. Its build uses an
  *   empty base (a base of "/" stops the home page being pre-rendered), and Vite reports that as
  *   the relative base "./". A relative "./images/logo.png" only works on the home page: on
  *   /school/ it asks for /school/images/logo.png, which does not exist, so the header logo (and

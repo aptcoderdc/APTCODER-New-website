@@ -165,3 +165,10 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
   - `scripts/test_sync_course_catalogue.py`: 20 OK.
   - `GITHUB_PAGES=true PAGES_BASE_PATH="" npm run build:pages`: succeeded; "Wrote sitemap.xml (10 pages) and robots.txt". Served build checked as above.
   - Workbooks unchanged (`Course_Catalogue_Website.xlsx` e43ee3fa…, `Courses.xlsx` 742a684c…).
+
+## Phase 10: Site address switched to aptcoder.com (2026-12-22)
+- [x] The new site is live at https://aptcoder.com/ and `newweb.aptcoder.com` is switched off (404), but the pages still named newweb as their address. Replaced it everywhere.
+  - Modified: `src/site/data/site.json` (canonical, Open Graph, JSON-LD, sitemap.xml, robots.txt follow it), `public/CNAME`, `src/site/data/groupBrands.ts` (footer link), `src/site/components/legal/LegalPage.tsx`, comments/tests (`assetUrl.ts`, `chunkReload.test.ts`, `Navigation.test.tsx`, `seo.test.ts`), `AGENTS.md`, `CLAUDE.md`, `README.md`, `CONTENT_BRIEF.md`.
+  - `npm test`: 39 files / 283 tests passed. `npx tsc --noEmit`: clean. `npm run lint`: 27 Prettier errors in `src/site/i18n/hi.ts` (26) and `src/site/pages/HomePage.tsx` (1), all present before this change.
+  - `build:pages`: succeeded; no "newweb" left in `dist/client`; canonical, og:url and og:image checked on all 126 pages; sitemap has 10 aptcoder.com URLs. Served build: pages 200, `/school` → `/school/`, unknown page 404.
+- Open (outside the repo): redirect newweb.aptcoder.com to aptcoder.com in DNS/hosting; `https://www.aptcoder.com` has no valid certificate (GitHub Settings → Pages).
