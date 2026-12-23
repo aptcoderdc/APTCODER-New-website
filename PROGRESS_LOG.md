@@ -225,9 +225,10 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] `docs/google-sheets-forms/Code.gs`: the parent's free class email repeats the date and time asked for; settings missing from the Settings tab use their standard value, so a new form's team email works without running "Set up tabs"; "Set up tabs" renames old "Class/Grade" headings to "Grade"; update steps rewritten (any editor saves the code, hello@aptcoder.com publishes the new version).
 - [x] `src/site/api/sheetScript.test.ts`: 2 new tests (also: requests from the website version that is live now are still accepted).
 - [x] Verification: `npm test` 40 files / 308 tests passed; `tsc --noEmit` clean; lint totals as before. Not run in Google; the live Sheet could not be opened from here.
-- [ ] OWNER: save Code.gs in the Sheet's script; hello@aptcoder.com publishes it (Manage deployments → Edit → New version). Replaces the open step in Phase 13.
+- [x] OWNER: save Code.gs in the Sheet's script; hello@aptcoder.com publishes it (Manage deployments → Edit → New version). Replaces the open step in Phase 13.
 
 ## Phase 20: Every form detail in both emails (2026-12-23)
 - [x] `docs/google-sheets-forms/Code.gs`: the visitor's confirmation (all six forms, English and Hindi) lists everything they filled in; replaces the date sentence of Phase 19. Left out for the visitor: our course ID, and any text containing a web link (stops misuse of the form for spam). The team's email lists every field, "Not given" when empty, and keeps line breaks in messages.
 - [x] `src/site/api/sheetScript.test.ts`: both emails checked field by field for each form.
 - [x] Verification: `npm test` (run in two halves) 40 files / 315 tests passed; `tsc --noEmit` clean; lint totals as before; sample emails viewed. No website code changed, so no new build. Not run in Google; the live script is still the old version, so the OWNER step in Phase 19 is still open (use this newer file).
+- [x] Published by the owner on 2026-12-23 at the same URL: the live script now lists all six forms, including `course_registration`. Still to confirm with a real test: that the emails show the details list (the URL cannot show this) and come from hello@aptcoder.com.
