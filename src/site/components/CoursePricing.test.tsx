@@ -1,12 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CoursePriceSummary } from "./CoursePricing";
-import {
-  coursePriceLabel,
-  formatCourseDuration,
-  formatRupees,
-  perSessionLabel,
-} from "@/site/data/coursePricing";
+import { coursePriceLabel, formatCourseDuration, formatRupees } from "@/site/data/coursePricing";
 import { catalogueCourses } from "@/site/data/courseCatalogue";
 
 const byId = (id: string) => catalogueCourses.find((course) => course.id === id)!;
@@ -17,8 +12,6 @@ describe("pricing helpers", () => {
     expect(formatRupees(1140)).toBe("₹1,140");
     expect(formatRupees(19000)).toBe("₹19,000");
     expect(formatRupees(150000)).toBe("₹1,50,000");
-    expect(perSessionLabel({ ratePerSession: 950 })).toBe("₹950 / session");
-    expect(perSessionLabel({ ratePerSession: null })).toBeUndefined();
     expect(coursePriceLabel({ priceDisplay: null, priceAmount: 4750 })).toBe("₹4,750");
   });
 });
@@ -45,11 +38,12 @@ describe("formatCourseDuration", () => {
 });
 
 describe("CoursePriceSummary", () => {
-  it("shows the total price with sessions and rate", () => {
+  it("shows the total price and sessions, without a price per session", () => {
     render(<CoursePriceSummary course={byId("CRS-001")} />);
     const block = screen.getByTestId("registration-price");
     expect(block).toHaveTextContent("₹19,000");
-    expect(block).toHaveTextContent("20 sessions · ₹950 / session");
+    expect(block).toHaveTextContent("20 sessions");
+    expect(block).not.toHaveTextContent("₹950");
     expect(block).toHaveTextContent("Extra sessions to finish: ₹0");
   });
 

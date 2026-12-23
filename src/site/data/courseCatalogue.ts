@@ -290,6 +290,13 @@ export function formatCourseGrades(course: CourseRecord): string | undefined {
     : `Grades ${grades.join(", ")}`;
 }
 
+/** "Assisted Learning (AL)" -> "Assisted Learning"; undefined when the model is not known. */
+export function displayLearningModel(value: string | null | undefined): string | undefined {
+  const known = ["live", "assisted learning (al)", "self learning (sl)"];
+  if (!value || !known.includes(value.toLocaleLowerCase())) return undefined;
+  return value.replace(/\s*\([^)]*\)/g, "");
+}
+
 export function getGradeOptions(courses: readonly CourseRecord[]): number[] {
   const grades = new Set<number>();
   for (const course of courses) for (const grade of getCourseGrades(course)) grades.add(grade);

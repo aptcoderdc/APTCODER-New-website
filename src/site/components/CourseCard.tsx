@@ -1,21 +1,16 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Code2, Languages, ListChecks } from "lucide-react";
-import { formatCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
+import {
+  displayLearningModel,
+  formatCourseGrades,
+  type CourseRecord,
+} from "@/site/data/courseCatalogue";
 import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { useFreeClass } from "@/site/components/freeClass/FreeClassContext";
 
 function isDisplayable(value: string | null | undefined): value is string {
   return Boolean(value?.trim() && value.trim().toLocaleLowerCase() !== "not specified");
-}
-
-function displayLearningModel(value: string): string | undefined {
-  if (
-    ["live", "assisted learning (al)", "self learning (sl)"].includes(value.toLocaleLowerCase())
-  ) {
-    return value.replace(/\s*\([^)]*\)/g, "");
-  }
-  return undefined;
 }
 
 /** One card detail (icon + value); nothing when the value is unknown. */

@@ -1,8 +1,15 @@
 import { useId, useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { normaliseIndianMobile, submitCourseRegistration } from "@/site/api/courseRegistration";
 import { SELF_REGISTRATION_OPEN, SIGN_IN_URL, SIGN_UP_URL } from "@/site/data/contact";
-import { getCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
+import {
+  displayLearningModel,
+  formatCourseGrades,
+  getCourseGrades,
+  type CourseRecord,
+} from "@/site/data/courseCatalogue";
+import { isDisplayable } from "@/site/data/coursePricing";
 import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { FIELD_TEXT } from "./formFieldStyles";
 import { CoursePriceSummary } from "./CoursePricing";
@@ -13,7 +20,7 @@ const LABEL = "mb-1.5 block text-sm font-bold text-gray-900";
 
 /**
  * Registration for one course: saved in the Google Sheet, tagged with the course ID and title.
- * The course price (when the workbook has one) sits at the top, next to the free trial and
+ * The selected course and its price (when the workbook has one) sit at the top, next to the free trial and
  * registration buttons.
  */
 export default function CourseRegistrationCard({
@@ -30,6 +37,13 @@ export default function CourseRegistrationCard({
   const gradeChoices = (
     courseGrades.length ? courseGrades : Array.from({ length: 12 }, (_, i) => i + 1)
   ).map((grade) => `Grade ${grade}`);
+
+  // Several courses share a title, so these tell the selected one apart.
+  const details = [
+    formatCourseGrades(course as CourseRecord),
+    displayLearningModel(course.learningModel),
+    isDisplayable(course.language) ? course.language : undefined,
+  ].filter((detail): detail is string => Boolean(detail));
 
   const [studentName, setStudentName] = useState("");
   const [grade, setGrade] = useState(gradeChoices.length === 1 ? gradeChoices[0]! : "");
@@ -72,9 +86,34 @@ export default function CourseRegistrationCard({
         Course Registration
       </h2>
       <p className="mt-1 text-sm text-gray-600">
-        Register for <span data-translate="no">{course.title}</span> and our team will contact you
-        to get started.
+        Fill in your details and our team will contact you to get started.
       </p>
+      <div
+        role="group"
+        aria-label="Selected course"
+        data-testid="selected-course"
+        className="mt-4 flex items-start gap-3 rounded-xl border-2 border-[#E8401C] bg-white p-4"
+      >
+        <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#E8401C]" />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+            Selected course
+          </p>
+          <p className="mt-0.5 font-black leading-snug text-gray-900" data-translate="no">
+            {course.title}
+          </p>
+          {details.length > 0 && (
+            <p className="mt-1 flex flex-wrap gap-x-1.5 text-sm font-semibold text-gray-700">
+              {details.map((detail, index) => (
+                <span key={detail} className="inline-flex gap-x-1.5">
+                  {index > 0 && <span aria-hidden="true">·</span>}
+                  <span>{detail}</span>
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+      </div>
       <CoursePriceSummary course={course as CourseRecord} />
       <button
         type="button"

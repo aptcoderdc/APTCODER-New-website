@@ -17,7 +17,6 @@ export type PricedCourse = Pick<
   | "plannedSessions"
   | "priceDisplay"
   | "priceAmount"
-  | "ratePerSession"
   | "extraSessionsPolicy"
 >;
 
@@ -28,13 +27,6 @@ export function isDisplayable(value: string | null | undefined): value is string
 /** 950 -> "₹950", 19000 -> "₹19,000" (Indian digit grouping). */
 export function formatRupees(amount: number): string {
   return `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
-}
-
-/** "₹950 / session", or undefined when the workbook has no rate. */
-export function perSessionLabel(course: Pick<CourseRecord, "ratePerSession">): string | undefined {
-  return typeof course.ratePerSession === "number" && course.ratePerSession > 0
-    ? `${formatRupees(course.ratePerSession)} / session`
-    : undefined;
 }
 
 /** Total price as shown: the workbook's formatted price, else the amount formatted here. */

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useSiteNavigate } from "@/site/useSiteNavigate";
 import {
+  displayLearningModel,
   formatCourseGrades,
   catalogueCourses,
   type CourseRecord,
@@ -27,15 +28,6 @@ function approvedReviews(course: CourseRecord) {
 
 function isDisplayable(value: string | null | undefined): value is string {
   return Boolean(value?.trim() && value.trim().toLocaleLowerCase() !== "not specified");
-}
-
-function displayLearningModel(value: string): string | undefined {
-  if (
-    ["live", "assisted learning (al)", "self learning (sl)"].includes(value.toLocaleLowerCase())
-  ) {
-    return value.replace(/\s*\([^)]*\)/g, "");
-  }
-  return undefined;
 }
 
 export default function CourseDetailPage({ course }: { course: CourseRecord }) {

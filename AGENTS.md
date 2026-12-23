@@ -46,7 +46,7 @@ something here conflicts with a new request.
 - Pricing comes from the same sheet: lessons, plannedSessions (must equal lessons),
   ratePerSession, priceAmount/priceDisplay (sessions × rate must equal the price) and
   extraSessionsPolicy. Pricing is shown on course cards and in the registration card's price
-  block (`CoursePriceSummary` in `src/site/components/CoursePricing.tsx`) only; there is no
+  block (total and sessions, never the rate per session; `CoursePriceSummary` in `src/site/components/CoursePricing.tsx`) only; there is no
   "Pricing & Sessions" block. Cards show Language | Lessons, the price and two buttons on one
   line (no subject, Course/Camp/Capstone label, duration or level). Course pages show
   durations as "Up to …".

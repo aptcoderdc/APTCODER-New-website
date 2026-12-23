@@ -27,9 +27,11 @@ describe("course thumbnails", () => {
   it("has one thumbnail for every course and no leftovers", () => {
     const ids = catalogueCourses.map((course) => course.id).sort();
     expect(Object.keys(printed).sort()).toEqual(ids);
-    expect(readdirSync(path.join(publicDir, "course-thumbnails")).sort()).toEqual(
-      ids.map((id) => `${id.toLowerCase()}.jpg`),
-    );
+    expect(
+      readdirSync(path.join(publicDir, "course-thumbnails"))
+        .filter((name) => !name.startsWith("."))
+        .sort(),
+    ).toEqual(ids.map((id) => `${id.toLowerCase()}.jpg`));
   });
 
   it("prints the name, grades, learning model and language of its own course", () => {

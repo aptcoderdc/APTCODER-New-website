@@ -195,3 +195,8 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] New `src/site/api/sheetScript.test.ts` runs the real Code.gs against a pretend Sheet: every form, field and email.
 - [x] Verification: `npm test` 40 files / 300 tests passed; `tsc --noEmit` clean; `npm run lint` 27 errors and 10 warnings, same as before; `build:pages` succeeded; form tried in the browser with the send intercepted (no row sent to the live Sheet).
 - [ ] OWNER: paste Code.gs into the Sheet's script as hello@aptcoder.com, run "Set up tabs", then Deploy → Manage deployments → Edit → New version.
+
+## Phase 14: Registration card shows the selected course (2026-12-23)
+- [x] Course pages: the Course Registration card has a "Selected course" box (title, grades, learning model, language), and the price block no longer shows the price per session. `ratePerSession` stays in the data. Hindi text added.
+  - `CourseRegistrationCard.tsx`, `CoursePricing.tsx` (+ tests), `src/site/data/coursePricing.ts`, `src/site/data/courseCatalogue.ts` (shared `displayLearningModel`), `CourseCard.tsx`, `CourseDetailPage.tsx`, `src/site/i18n/hi.ts`, `AGENTS.md`, `CLAUDE.md`; `courseThumbnails.test.ts` ignores hidden Mac files.
+- [x] Verification: 40 test files / 301 tests (one failed on a Finder `.DS_Store` file; fixed and that file re-run); `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded and all 116 built course pages checked; card viewed at 1280px and 375px.

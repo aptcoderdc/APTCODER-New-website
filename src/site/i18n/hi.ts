@@ -1078,6 +1078,9 @@ export const hi: Record<string, string> = {
   "Explore APTCODER Classes →": "APTCODER क्लास देखें →",
   // Course page registration card (Phase 6).
   "Course Registration": "कोर्स पंजीकरण",
+  "Fill in your details and our team will contact you to get started.":
+    "अपनी जानकारी भरें, हमारी टीम शुरुआत के लिए आपसे संपर्क करेगी।",
+  "Selected course": "चुना गया कोर्स",
   "Student Name": "विद्यार्थी का नाम",
   "Parent Email": "अभिभावक का ईमेल",
   Phone: "फ़ोन",
@@ -1134,8 +1137,6 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
   ],
   [/^(\d+) lessons$/, (n) => `${n} पाठ`],
   [/^(\d+) sessions$/, (n) => `${n} सत्र`],
-  [/^(\d+) sessions · (₹[\d,]+) \/ session$/, (n, r) => `${n} सत्र · ${r} / सत्र`],
-  [/^(₹[\d,]+) \/ session$/, (r) => `${r} / सत्र`],
   [/^Grade (\d+)$/, (n) => `कक्षा ${n}`],
   [/^Grades? (\d+)[-–](\d+)$/, (a, b) => `कक्षा ${a}–${b}`],
   [/^Grades$/, () => "कक्षाएँ"],
@@ -1189,10 +1190,6 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
   [/^Portrait of (.+)$/, (n) => `${n} का चित्र`],
   [/^(.+) logo$/, (n) => `${n} लोगो`],
   [/^View course: (.+)$/, (t) => `कोर्स देखें: ${t}`],
-  [
-    /^Register for (.+) and our team will contact you to get started\.$/,
-    (t) => `${t} के लिए पंजीकरण करें, हमारी टीम शुरुआत के लिए आपसे संपर्क करेगी।`,
-  ],
   [/^We will contact you at (.+) or on (.+)\.$/, (e, p) => `हम आपसे ${e} या ${p} पर संपर्क करेंगे।`],
   [
     /^No courses available in Grade (\d+) for the selected filters\.$/,
