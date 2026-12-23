@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import CourseRegistrationCard from "./CourseRegistrationCard";
 import { contactFallbackPayload, normaliseIndianMobile } from "@/site/api/courseRegistration";
@@ -75,20 +75,13 @@ describe("CourseRegistrationCard", () => {
     expect(screen.getByLabelText("Phone (+91)")).toHaveAttribute("type", "tel");
   });
 
-  it("names the selected course with its grades, learning model and language", () => {
-    const { unmount } = render(
-      <CourseRegistrationCard
-        course={{ ...course, learningModel: "Assisted Learning (AL)", language: "Hindi" }}
-      />,
-    );
-    const selected = screen.getByRole("group", { name: "Selected course" });
-    for (const text of [course.title, "Grade 10–12", "Assisted Learning", "Hindi"])
-      expect(within(selected).getByText(text)).toBeInTheDocument();
-    unmount();
+  it("names the selected course, without repeating its grade, model or language", () => {
     // Every course page has the box, and none shows a price per session.
     for (const record of catalogueCourses) {
       const view = render(<CourseRegistrationCard course={record} />);
-      expect(screen.getByTestId("selected-course")).toHaveTextContent(record.title);
+      expect(screen.getByTestId("selected-course").textContent).toBe(
+        `Selected course${record.title}`,
+      );
       expect(view.container.textContent).not.toMatch(/\/ session|Not specified/i);
       view.unmount();
     }

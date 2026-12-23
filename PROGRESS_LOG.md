@@ -205,3 +205,7 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] `CourseRegistrationCard.tsx`: removed the "Book a Free Trial Class" button under the price; the hero, side box and phone bottom bar keep theirs.
 - [x] The workbook's "Coding" subject is shown as "Programming" (`SUBJECT_WEBSITE_NAMES` in `src/site/data/courseCatalogue.ts`; `catalogueSearch.ts`, `i18n/hi.ts`). Workbook, generated file and course titles unchanged; `?subject=Coding` links and "coding" searches still work.
 - [x] Verification: `npm test` 40 files / 302 tests passed; `tsc --noEmit` clean; catalogue sync tests 20 passed; lint totals as before; `build:pages` succeeded and all 116 built course pages checked; viewed at 1280px and 375px.
+
+## Phase 16: Selected course box shows the name only (2026-12-23)
+- [x] `CourseRegistrationCard.tsx` (+ test): removed the grade, learning model and language line from the "Selected course" box; the page already shows them.
+- [x] Verification: `npm test` 40 files / 302 tests passed (all 116 courses checked); `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; viewed at 1280px and 375px.

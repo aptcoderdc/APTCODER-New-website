@@ -3,13 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { normaliseIndianMobile, submitCourseRegistration } from "@/site/api/courseRegistration";
 import { SELF_REGISTRATION_OPEN, SIGN_IN_URL, SIGN_UP_URL } from "@/site/data/contact";
-import {
-  displayLearningModel,
-  formatCourseGrades,
-  getCourseGrades,
-  type CourseRecord,
-} from "@/site/data/courseCatalogue";
-import { isDisplayable } from "@/site/data/coursePricing";
+import { getCourseGrades, type CourseRecord } from "@/site/data/courseCatalogue";
 import { FIELD_TEXT } from "./formFieldStyles";
 import { CoursePriceSummary } from "./CoursePricing";
 
@@ -34,13 +28,6 @@ export default function CourseRegistrationCard({
   const gradeChoices = (
     courseGrades.length ? courseGrades : Array.from({ length: 12 }, (_, i) => i + 1)
   ).map((grade) => `Grade ${grade}`);
-
-  // Several courses share a title, so these tell the selected one apart.
-  const details = [
-    formatCourseGrades(course as CourseRecord),
-    displayLearningModel(course.learningModel),
-    isDisplayable(course.language) ? course.language : undefined,
-  ].filter((detail): detail is string => Boolean(detail));
 
   const [studentName, setStudentName] = useState("");
   const [grade, setGrade] = useState(gradeChoices.length === 1 ? gradeChoices[0]! : "");
@@ -99,16 +86,6 @@ export default function CourseRegistrationCard({
           <p className="mt-0.5 font-black leading-snug text-gray-900" data-translate="no">
             {course.title}
           </p>
-          {details.length > 0 && (
-            <p className="mt-1 flex flex-wrap gap-x-1.5 text-sm font-semibold text-gray-700">
-              {details.map((detail, index) => (
-                <span key={detail} className="inline-flex gap-x-1.5">
-                  {index > 0 && <span aria-hidden="true">·</span>}
-                  <span>{detail}</span>
-                </span>
-              ))}
-            </p>
-          )}
         </div>
       </div>
       <CoursePriceSummary course={course as CourseRecord} />
