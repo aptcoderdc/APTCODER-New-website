@@ -58,7 +58,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "Before joining APTCODER, I didn’t know much about coding. Now I have learned how to create programs and understand how coding works. The classes are fun, and I really enjoy learning new things and trying them myself. I want to learn more and make my own projects!",
     name: "Vaibhav Maurya",
-    role: "Class 8",
+    role: "Grade 8",
     anonymousAttribution: "APTCODER student",
     // Attribution approved for publishing (12 Nov 2026).
     attributionApproved: true,

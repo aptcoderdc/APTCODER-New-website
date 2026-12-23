@@ -209,3 +209,10 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 ## Phase 16: Selected course box shows the name only (2026-12-23)
 - [x] `CourseRegistrationCard.tsx` (+ test): removed the grade, learning model and language line from the "Selected course" box; the page already shows them.
 - [x] Verification: `npm test` 40 files / 302 tests passed (all 116 courses checked); `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; viewed at 1280px and 375px.
+
+## Phase 17: Date and time in the free class popup; "Grade" everywhere (2026-12-23)
+- [x] "Preferred Time" list replaced by a calendar and start times. On offer: from tomorrow (India time) up to 30 days ahead, no Sundays, 9:00 AM – 5:00 PM starts (Contact page hours: Mon – Sat, 9 AM – 6 PM). Both are required and checked again on sending. Rules, hours and extra closed days (holidays): `src/site/data/freeClassSchedule.ts`.
+  - The Sheet's "Preferred Time" column gets e.g. "Sat, 26 December 2026, 10:00 AM (IST)"; no script change needed.
+  - New `FreeClassDateField.tsx`, `FreeClassCalendar.tsx` (loaded only when opened); `FreeClassModal.tsx`, `src/site/data/freeClass.ts`, `src/site/api/freeClass.ts`, `i18n/hi.ts`.
+- [x] School years are called "Grade" everywhere: `kcc.ts` (both popups' lists), `KccJoinModal.tsx`, `testimonials.ts`; Code.gs column labels too (existing Sheet tabs keep their "Class/Grade" heading).
+- [x] Verification: `npm test` 40 files / 305 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; popup tried at 1280px, at 375px in Hindi, and on the served build, with the send intercepted (no row sent to the live Sheet).

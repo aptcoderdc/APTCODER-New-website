@@ -29,8 +29,8 @@ function Page() {
         </p>
         <input placeholder="Search courses..." />
         <select defaultValue="">
-          <option value="">Select class</option>
-          <option>Class 6</option>
+          <option value="">Select grade</option>
+          <option>Grade 6</option>
         </select>
         <h2 data-translate="no">App Development</h2>
         <p>Something not in the dictionary</p>
@@ -52,6 +52,14 @@ describe("Hindi translation", () => {
     expect(toHindi("Python Courses")).toBe("Python कोर्स");
     expect(toHindi("15 January 2026")).toBe("15 जनवरी 2026");
     expect(toHindi("Grade 10–12")).toBe("कक्षा 10–12");
+    expect(toHindi("December 2026")).toBe("दिसंबर 2026");
+    expect(toHindi("Sat, 26 December 2026")).toBe("शनि, 26 दिसंबर 2026");
+    expect(["9:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"].map(toHindi)).toEqual([
+      "सुबह 9:00",
+      "दोपहर 12:00",
+      "दोपहर 3:00",
+      "शाम 5:00",
+    ]);
     expect(toHindi("6 Months")).toBe("6 महीने");
     expect(toHindi("1 Week")).toBe("1 सप्ताह");
     expect(toHindi("12-15 years")).toBe("12-15 वर्ष");
@@ -72,14 +80,14 @@ describe("Hindi translation", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("App Development");
     // Options show Hindi but still submit their English value.
     const option = screen.getByRole("option", { name: "कक्षा 6" }) as HTMLOptionElement;
-    expect(option.value).toBe("Class 6");
+    expect(option.value).toBe("Grade 6");
 
     await act(async () => fireEvent.click(screen.getByText("to-en")));
     await flush();
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe("en");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Explore Our Courses");
     expect(screen.getByRole("textbox")).toHaveAttribute("placeholder", "Search courses...");
-    expect(container.querySelector("main")!.innerHTML.replace(/ value="Class 6"/, "")).toBe(
+    expect(container.querySelector("main")!.innerHTML.replace(/ value="Grade 6"/, "")).toBe(
       english,
     );
   });

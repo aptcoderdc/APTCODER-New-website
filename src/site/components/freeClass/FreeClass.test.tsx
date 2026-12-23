@@ -7,6 +7,12 @@ import { resolve } from "node:path";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freeClassRequestSchema } from "@/site/data/freeClass";
+import {
+  formatFreeClassDay,
+  freeClassDayRange,
+  isFreeClassDay,
+  toDayText,
+} from "@/site/data/freeClassSchedule";
 import { deliverFreeClassRequest } from "@/site/api/freeClass";
 import { SHEET_FORMS_URL } from "@/site/api/sheetForms";
 
@@ -17,17 +23,40 @@ vi.mock("@/site/api/freeClass", async (original) => ({
 }));
 
 const { default: FreeClassModal } = await import("./FreeClassModal");
+// Loaded on demand on the site; loaded up front here so no test waits for it.
+await import("./FreeClassCalendar");
+
+/** The first day on offer, whatever day the tests run. */
+const openDay = (() => {
+  const { first } = freeClassDayRange();
+  const days = [0, 1, 2].map((n) =>
+    toDayText(new Date(first.getFullYear(), first.getMonth(), first.getDate() + n)),
+  );
+  return days.find((day) => isFreeClassDay(day))!;
+})();
+
+/** Chooses the first open day in the calendar, as a visitor would. */
+async function pickFirstDay() {
+  fireEvent.click(screen.getByRole("button", { name: /^Preferred Date/ }));
+  const grid = await screen.findByRole("grid");
+  const day = within(grid)
+    .getAllByRole("button")
+    .find((button) => !(button as HTMLButtonElement).disabled)!;
+  fireEvent.click(day);
+  await waitFor(() => expect(screen.queryByRole("grid")).toBeNull());
+}
 
 const valid = {
   studentName: "Asha Verma",
-  grade: "Class 6",
+  grade: "Grade 6",
   parentName: "Ravi Verma",
   mobile: "+91 98765 12345",
   email: "ravi@example.com",
   city: "",
   interest: "Python",
   language: "Hindi",
-  preferredTime: "Weekends",
+  preferredDate: openDay,
+  preferredTime: "10:00 AM",
   message: "",
   consent: true,
   website: "",
@@ -68,6 +97,26 @@ describe("free class validation rules", () => {
   });
 });
 
+describe("free class days", () => {
+  // Wednesday 23 December 2026, 11:30 AM in India.
+  const now = new Date("2026-12-23T06:00:00Z");
+  it("starts tomorrow, leaves out Sundays, and ends after 30 days", () => {
+    const closed = ["2026-12-22", "2026-12-23", "2026-12-27", "2027-01-23", "2026-12-32", "soon"];
+    for (const day of closed) expect(isFreeClassDay(day, now), day).toBe(false);
+    for (const day of ["2026-12-24", "2026-12-26", "2026-12-28", "2027-01-22"])
+      expect(isFreeClassDay(day, now), day).toBe(true);
+    expect(formatFreeClassDay("2026-12-26")).toBe("Sat, 26 December 2026");
+  });
+  it("uses the day in India: after midnight there, that day is no longer offered", () => {
+    expect(isFreeClassDay("2026-12-24", new Date("2026-12-23T18:29:00Z"))).toBe(true);
+    expect(isFreeClassDay("2026-12-24", new Date("2026-12-23T18:31:00Z"))).toBe(false);
+  });
+  it("is checked again when the form is sent", () => {
+    const today = { ...valid, preferredDate: toDayText(new Date()) };
+    expect(freeClassRequestSchema.safeParse(today).success).toBe(false);
+  });
+});
+
 describe("free class delivery to the Google Sheet", () => {
   it("sends the request to the sheet's free_class tab and succeeds only when the row is saved", async () => {
     const send = vi
@@ -83,14 +132,14 @@ describe("free class delivery to the Google Sheet", () => {
     expect(body).toMatchObject({ form: "free_class", lang: "en" });
     expect(body.data).toEqual({
       studentName: "Asha Verma",
-      grade: "Class 6",
+      grade: "Grade 6",
       parentName: "Ravi Verma",
       mobile: "+919876512345",
       email: "ravi@example.com",
       city: "",
       interest: "Python",
       language: "Hindi",
-      preferredTime: "Weekends",
+      preferredTime: `${formatFreeClassDay(openDay)}, 10:00 AM (IST)`,
       message: "",
     });
   });
@@ -122,12 +171,12 @@ describe("free class delivery to the Google Sheet", () => {
 describe("Book a Free Class popup", () => {
   afterEach(() => submit.mockReset());
 
-  const fill = () => {
+  const fill = async () => {
     const dialog = within(screen.getByRole("dialog"));
     fireEvent.change(dialog.getByLabelText(/Student’s Name/), {
       target: { value: valid.studentName },
     });
-    fireEvent.change(dialog.getByLabelText(/Class\/Grade/), { target: { value: valid.grade } });
+    fireEvent.change(dialog.getByLabelText(/Grade/), { target: { value: valid.grade } });
     fireEvent.change(dialog.getByLabelText(/Parent’s\/Guardian’s Name/), {
       target: { value: valid.parentName },
     });
@@ -138,6 +187,7 @@ describe("Book a Free Class popup", () => {
     fireEvent.change(dialog.getByLabelText(/Preferred Time/), {
       target: { value: valid.preferredTime },
     });
+    await pickFirstDay();
     fireEvent.click(dialog.getByRole("checkbox"));
     return dialog;
   };
@@ -152,8 +202,10 @@ describe("Book a Free Class popup", () => {
     expect(
       await dialog.findByText("Please enter a valid 10-digit Indian mobile number."),
     ).toBeInTheDocument();
-    expect(dialog.getByText("Please choose the student’s class.")).toBeInTheDocument();
+    expect(dialog.getByText("Please choose the student’s grade.")).toBeInTheDocument();
     expect(dialog.getByText("Please choose a class language.")).toBeInTheDocument();
+    expect(dialog.getByText("Please choose a date.")).toBeInTheDocument();
+    expect(dialog.getByText("Please choose a time.")).toBeInTheDocument();
     expect(dialog.getByText("Please enter an email address.")).toBeInTheDocument();
     expect(dialog.getByText(/Please agree to be contacted/)).toBeInTheDocument();
     expect(submit).not.toHaveBeenCalled();
@@ -163,7 +215,7 @@ describe("Book a Free Class popup", () => {
     let resolveSubmit!: (v: unknown) => void;
     submit.mockReturnValue(new Promise((r) => (resolveSubmit = r)));
     render(<FreeClassModal open onOpenChange={() => {}} />);
-    const dialog = fill();
+    const dialog = await fill();
     await send(dialog);
     const sending = await dialog.findByRole("button", { name: /Sending/ });
     expect(sending).toBeDisabled();
@@ -172,6 +224,8 @@ describe("Book a Free Class popup", () => {
     expect(submit.mock.calls[0]![0].data).toMatchObject({
       studentName: "Asha Verma",
       language: "Hindi",
+      preferredDate: openDay,
+      preferredTime: "10:00 AM",
       consent: true,
     });
     expect(screen.queryByText("Your Free Class Request Is In!")).toBeNull();
@@ -188,7 +242,7 @@ describe("Book a Free Class popup", () => {
     async (result, message) => {
       submit.mockResolvedValue(result);
       render(<FreeClassModal open onOpenChange={() => {}} />);
-      const dialog = fill();
+      const dialog = await fill();
       await send(dialog);
       const alert = await dialog.findByRole("alert");
       expect(alert).toHaveTextContent(message);
@@ -201,7 +255,7 @@ describe("Book a Free Class popup", () => {
   it("shows the connection error when the request itself fails", async () => {
     submit.mockRejectedValue(new Error("network"));
     render(<FreeClassModal open onOpenChange={() => {}} />);
-    const dialog = fill();
+    const dialog = await fill();
     await send(dialog);
     await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent(/couldn’t send/));
   });
@@ -220,9 +274,9 @@ describe("free trial for one course", () => {
   });
   const single = course({ id: "CRS-901", title: "Coding", grades: [5], language: "English" });
   const popup = () => within(screen.getByRole("dialog"));
-  const gradeSelect = () => popup().getByLabelText(/Class\/Grade/) as HTMLSelectElement;
-  const classes = () =>
-    [...gradeSelect().options].map((option) => option.textContent).filter((t) => /^Class/.test(t!));
+  const gradeSelect = () => popup().getByLabelText(/Grade/) as HTMLSelectElement;
+  const grades = () =>
+    [...gradeSelect().options].map((option) => option.textContent).filter((t) => /^Grade/.test(t!));
 
   function Buttons() {
     const open = useFreeClass();
@@ -252,7 +306,7 @@ describe("free trial for one course", () => {
     ).toBeInTheDocument();
     expect(popup().getByText("Grade 7–9")).toBeInTheDocument();
     expect(popup().queryByLabelText(/Interested In/)).toBeNull();
-    expect(classes()).toEqual(["Class 7", "Class 8", "Class 9"]);
+    expect(grades()).toEqual(["Grade 7", "Grade 8", "Grade 9"]);
     expect(gradeSelect().value).toBe("");
     expect(popup().getByLabelText("Hindi")).toBeChecked();
   });
@@ -260,7 +314,7 @@ describe("free trial for one course", () => {
   it("fills in the class of a one-grade course, and starts afresh for the next course", () => {
     renderButtons();
     openFrom("single");
-    expect(gradeSelect().value).toBe("Class 5");
+    expect(gradeSelect().value).toBe("Grade 5");
     expect(popup().getByLabelText("English")).toBeChecked();
     fireEvent.change(popup().getByLabelText(/^Email/), { target: { value: valid.email } });
     close();
@@ -271,7 +325,7 @@ describe("free trial for one course", () => {
     expect(popup().getByLabelText(/^Email/)).toHaveValue(valid.email);
     close();
     openFrom("general");
-    expect(classes()).toHaveLength(12);
+    expect(grades()).toHaveLength(12);
     expect(popup().getByLabelText("Hindi")).not.toBeChecked();
     expect(popup().getByLabelText(/Interested In/)).toBeInTheDocument();
   });
@@ -281,13 +335,13 @@ describe("free trial for one course", () => {
     openFrom("single");
     fireEvent.click(popup().getByRole("button", { name: "Choose something else" }));
     expect(popup().getByLabelText(/Interested In/)).toHaveFocus();
-    expect(classes()).toHaveLength(12);
+    expect(grades()).toHaveLength(12);
     expect(gradeSelect().value).toBe("");
     close();
     // Opening the course again names it again.
     openFrom("single");
     expect(popup().queryByLabelText(/Interested In/)).toBeNull();
-    expect(gradeSelect().value).toBe("Class 5");
+    expect(gradeSelect().value).toBe("Grade 5");
   });
 
   it("sends the course name and ID, also in the WhatsApp fallback", async () => {
@@ -297,17 +351,19 @@ describe("free trial for one course", () => {
     const set = (label: RegExp, value: string) =>
       fireEvent.change(popup().getByLabelText(label), { target: { value } });
     set(/Student’s Name/, valid.studentName);
-    set(/Class\/Grade/, "Class 8");
+    set(/Grade/, "Grade 8");
     set(/Parent’s\/Guardian’s Name/, valid.parentName);
     set(/Mobile Number/, valid.mobile);
     set(/^Email/, valid.email);
+    set(/Preferred Time/, "10:00 AM");
+    await pickFirstDay();
     fireEvent.click(popup().getByRole("checkbox"));
     await act(async () =>
       fireEvent.click(popup().getByRole("button", { name: /Request My Free Class/ })),
     );
     expect(submit.mock.calls[0]![0].data).toMatchObject({
       course: "Python Programming Concepts (CRS-900)",
-      grade: "Class 8",
+      grade: "Grade 8",
       language: "Hindi",
     });
     const whatsapp = await popup().findByRole("link", { name: /WhatsApp/ });

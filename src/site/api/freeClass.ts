@@ -1,5 +1,6 @@
 import { normaliseIndianMobile } from "@/site/data/kcc";
 import { freeClassRequestSchema, type FreeClassSubmitResult } from "@/site/data/freeClass";
+import { formatFreeClassSlot } from "@/site/data/freeClassSchedule";
 import { sendToSheet } from "./sheetForms";
 
 /**
@@ -26,7 +27,7 @@ export async function deliverFreeClassRequest(
       // A request from a course names that course; the Sheet needs no extra column for it.
       interest: request.course || request.interest,
       language: request.language,
-      preferredTime: request.preferredTime,
+      preferredTime: formatFreeClassSlot(request.preferredDate, request.preferredTime),
       message: request.message || "",
     },
     request.website,

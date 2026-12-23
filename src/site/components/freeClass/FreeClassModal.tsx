@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import {
   FREE_CLASS_INTERESTS,
   FREE_CLASS_LANGUAGES,
-  FREE_CLASS_TIMES,
   freeClassCourseLabel,
   freeClassGradesFor,
   freeClassRequestSchema,
   type FreeClassCourse,
   type FreeClassRequest,
 } from "@/site/data/freeClass";
+import { FREE_CLASS_TIMES, formatFreeClassSlot } from "@/site/data/freeClassSchedule";
 import { CONTACT_PHONE } from "@/site/data/contact";
 import { WHATSAPP_NUMBER } from "@/site/components/WhatsAppButton";
 import { submitFreeClassRequest } from "@/site/api/freeClass";
 import { FIELD_TEXT } from "../formFieldStyles";
+import FreeClassDateField from "./FreeClassDateField";
 import {
   POPUP_ACTIONS,
   POPUP_CLOSE,
@@ -38,7 +39,8 @@ const emptyForm: FormValues = {
   interest: FREE_CLASS_INTERESTS[0],
   course: "",
   language: "" as FormValues["language"],
-  preferredTime: FREE_CLASS_TIMES[0],
+  preferredDate: "",
+  preferredTime: "" as FormValues["preferredTime"],
   message: "",
   consent: false,
   website: "",
@@ -63,7 +65,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-xs font-semibold text-gray-700">
+      <label id={`${id}-label`} htmlFor={id} className="block text-xs font-semibold text-gray-700">
         {label}{" "}
         {optional ? (
           <span className="font-normal text-gray-400">(optional)</span>
@@ -104,7 +106,7 @@ function whatsappHref(values: FormValues) {
     values.city ? `City: ${values.city}` : "",
     `Interested in: ${values.course || values.interest}`,
     `Class language: ${values.language}`,
-    `Preferred time: ${values.preferredTime}`,
+    `Preferred time: ${formatFreeClassSlot(values.preferredDate, values.preferredTime)}`,
     values.message ? `Note: ${values.message}` : "",
   ].filter(Boolean);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -116,7 +118,7 @@ function whatsappHref(values: FormValues) {
  * delivery succeeds.
  *
  * With a `course` (opened from a course card or course page) it names that course instead of
- * asking what the child is interested in, offers only the course's classes and pre-selects its
+ * asking what the child is interested in, offers only the course's grades and pre-selects its
  * language. "Choose something else" turns it back into the general form.
  */
 export default function FreeClassModal({
@@ -131,7 +133,7 @@ export default function FreeClassModal({
   const [choseGeneral, setChoseGeneral] = useState(false);
   const course = choseGeneral ? null : openedFrom;
   const gradeChoices = freeClassGradesFor(course);
-  // Which course (or "general") the class and language were last filled in for.
+  // Which course (or "general") the grade and language were last filled in for.
   const filledFor = useRef<string>("general");
   const [submitted, setSubmitted] = useState<{ mobile: string } | null>(null);
   const [failure, setFailure] = useState<{
@@ -139,6 +141,7 @@ export default function FreeClassModal({
     values: FormValues;
   } | null>(null);
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -151,7 +154,7 @@ export default function FreeClassModal({
     mode: "onTouched",
   });
 
-  // Each time the popup opens for a different course, start from that course's class and language.
+  // Each time the popup opens for a different course, start from that course's grade and language.
   // Everything else already typed (names, mobile, email) is kept.
   useEffect(() => {
     if (!open) return;
@@ -169,7 +172,7 @@ export default function FreeClassModal({
   }, [choseGeneral]);
 
   const chooseSomethingElse = () => {
-    // A class filled in by the course may not be the child's.
+    // A grade filled in by the course may not be the child's.
     if (gradeChoices.length === 1) setValue("grade", emptyForm.grade);
     filledFor.current = "general";
     setChoseGeneral(true);
@@ -310,7 +313,7 @@ export default function FreeClassModal({
                         {...register("studentName")}
                       />
                     </Field>
-                    <Field id="fc-grade" label="Class/Grade" error={errors.grade?.message}>
+                    <Field id="fc-grade" label="Grade" error={errors.grade?.message}>
                       <select
                         id="fc-grade"
                         className={inputClass}
@@ -318,7 +321,7 @@ export default function FreeClassModal({
                         aria-describedby={describedBy("grade")}
                         {...register("grade")}
                       >
-                        <option value="">Select class</option>
+                        <option value="">Select grade</option>
                         {gradeChoices.map((grade) => (
                           <option key={grade}>{grade}</option>
                         ))}
@@ -407,7 +410,7 @@ export default function FreeClassModal({
                         </select>
                       </Field>
                     )}
-                    <div>
+                    <div className="sm:col-span-2">
                       <p
                         id="fc-language-label"
                         className="block text-xs font-semibold text-gray-700"
@@ -442,6 +445,28 @@ export default function FreeClassModal({
                       )}
                     </div>
                     <Field
+                      id="fc-preferredDate"
+                      label="Preferred Date"
+                      error={errors.preferredDate?.message}
+                    >
+                      <Controller
+                        control={control}
+                        name="preferredDate"
+                        render={({ field }) => (
+                          <FreeClassDateField
+                            id="fc-preferredDate"
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            buttonRef={field.ref}
+                            className={inputClass}
+                            invalid={!!errors.preferredDate}
+                            describedBy={describedBy("preferredDate")}
+                          />
+                        )}
+                      />
+                    </Field>
+                    <Field
                       id="fc-preferredTime"
                       label="Preferred Time"
                       error={errors.preferredTime?.message}
@@ -453,6 +478,7 @@ export default function FreeClassModal({
                         aria-describedby={describedBy("preferredTime")}
                         {...register("preferredTime")}
                       >
+                        <option value="">Select time</option>
                         {FREE_CLASS_TIMES.map((time) => (
                           <option key={time}>{time}</option>
                         ))}

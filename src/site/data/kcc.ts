@@ -6,18 +6,18 @@ import { z } from "zod";
  */
 
 export const KCC_GRADES = [
-  "Class 1",
-  "Class 2",
-  "Class 3",
-  "Class 4",
-  "Class 5",
-  "Class 6",
-  "Class 7",
-  "Class 8",
-  "Class 9",
-  "Class 10",
-  "Class 11",
-  "Class 12",
+  "Grade 1",
+  "Grade 2",
+  "Grade 3",
+  "Grade 4",
+  "Grade 5",
+  "Grade 6",
+  "Grade 7",
+  "Grade 8",
+  "Grade 9",
+  "Grade 10",
+  "Grade 11",
+  "Grade 12",
 ] as const;
 
 /** Indian mobile number: 10 digits starting 6–9, optionally written with +91 / 91 / 0. */
@@ -42,7 +42,7 @@ export const kccRegistrationSchema = z.object({
   }),
   parentName: required("the parent’s or guardian’s name"),
   grade: z.enum(KCC_GRADES, {
-    errorMap: () => ({ message: "Please choose the student’s class." }),
+    errorMap: () => ({ message: "Please choose the student’s grade." }),
   }),
   school: required("the school name"),
   mobile: z

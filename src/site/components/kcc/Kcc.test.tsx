@@ -15,7 +15,7 @@ const { default: KccJoinModal } = await import("./KccJoinModal");
 const valid = {
   studentName: "Asha Verma",
   parentName: "Ravi Verma",
-  grade: "Class 6",
+  grade: "Grade 6",
   school: "Test Public School",
   mobile: "+91 98765 12345",
   email: "parent@example.test",
@@ -60,7 +60,7 @@ describe("KCC delivery to the Google Sheet", () => {
     expect(body.data).toMatchObject({
       studentName: "Asha Verma",
       mobile: "+919876512345",
-      grade: "Class 6",
+      grade: "Grade 6",
     });
 
     send.mockResolvedValue(new Response(JSON.stringify({ ok: false }), { status: 200 }));
@@ -90,7 +90,7 @@ describe("Join KCC modal", () => {
     fireEvent.change(dialog.getByLabelText(/Parent’s\/Guardian’s Name/), {
       target: { value: valid.parentName },
     });
-    fireEvent.change(dialog.getByLabelText(/Class\/Grade/), { target: { value: valid.grade } });
+    fireEvent.change(dialog.getByLabelText(/Grade/), { target: { value: valid.grade } });
     fireEvent.change(dialog.getByLabelText(/School Name/), { target: { value: valid.school } });
     fireEvent.change(dialog.getByLabelText(/Mobile/), { target: { value: valid.mobile } });
     fireEvent.change(dialog.getByLabelText(/Email Address/), { target: { value: valid.email } });
@@ -119,7 +119,7 @@ describe("Join KCC modal", () => {
       await dialog.findByText("Please enter a valid 10-digit Indian mobile number."),
     ).toBeInTheDocument();
     expect(dialog.getByText("Please enter a valid email address.")).toBeInTheDocument();
-    expect(dialog.getByText("Please choose the student’s class.")).toBeInTheDocument();
+    expect(dialog.getByText("Please choose the student’s grade.")).toBeInTheDocument();
     expect(dialog.getByText(/Please agree to be contacted/)).toBeInTheDocument();
     expect(submit).not.toHaveBeenCalled();
   });

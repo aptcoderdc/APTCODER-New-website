@@ -82,14 +82,14 @@ function startScript(existingTabs: Record<string, unknown[][]> = {}) {
 const samples: SheetForms = {
   free_class: {
     studentName: "Asha",
-    grade: "Class 6",
+    grade: "Grade 6",
     parentName: "Ravi",
     mobile: "+919876512345",
     email: "p@example.com",
     city: "Delhi",
     interest: "Python",
     language: "Hindi",
-    preferredTime: "Weekends",
+    preferredTime: "Sat, 26 December 2026, 10:00 AM (IST)",
     message: "Hi",
   },
   course_registration: {
@@ -103,7 +103,7 @@ const samples: SheetForms = {
   kcc: {
     studentName: "Asha",
     parentName: "Ravi",
-    grade: "Class 6",
+    grade: "Grade 6",
     school: "DPS",
     mobile: "+919876512345",
     email: "p@example.com",
@@ -121,7 +121,7 @@ const samples: SheetForms = {
   recorded_class: {
     parentName: "Ravi",
     email: "p@example.com",
-    grade: "Class 6",
+    grade: "Grade 6",
     experience: "New",
     interest: "AI",
   },
@@ -217,7 +217,7 @@ describe("the Google Sheet script", () => {
       "Course",
       "Course ID",
       "Student's Name",
-      "Class/Grade",
+      "Grade",
       "Parent Email",
       "Mobile",
     ]);

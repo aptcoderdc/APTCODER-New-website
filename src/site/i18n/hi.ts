@@ -326,7 +326,6 @@ export const hi: Record<string, string> = {
   "TEACHER PERSPECTIVE": "शिक्षक का नज़रिया",
   "SCHOOL PERSPECTIVE": "स्कूल का नज़रिया",
   "APTCODER student": "APTCODER विद्यार्थी",
-  "Class 8": "कक्षा 8",
   "Computer Teacher": "कंप्यूटर शिक्षक",
   "A parent shares their child’s APTCODER journey": "एक अभिभावक अपने बच्चे का APTCODER सफ़र साझा करते हैं",
   "A parent speaking about APTCODER": "APTCODER के बारे में बात करते एक अभिभावक",
@@ -504,13 +503,12 @@ export const hi: Record<string, string> = {
   "Tell us a little about yourself to get started.": "शुरू करने के लिए हमें अपने बारे में थोड़ा बताएँ।",
   "Student’s Full Name": "विद्यार्थी का पूरा नाम",
   "Parent’s/Guardian’s Name": "अभिभावक/संरक्षक का नाम",
-  "Student’s Class/Grade": "विद्यार्थी की कक्षा",
+  "Student’s Grade": "विद्यार्थी की कक्षा",
   City: "शहर",
   "School Name": "स्कूल का नाम",
   "Parent’s/Guardian’s Mobile": "अभिभावक/संरक्षक का मोबाइल",
   "Email Address": "ईमेल पता",
   "10-digit mobile number": "10 अंकों का मोबाइल नंबर",
-  "Select class": "कक्षा चुनें",
   "I agree to be contacted by APTCODER regarding my KCC membership.":
     "मैं अपनी KCC सदस्यता के बारे में APTCODER द्वारा संपर्क किए जाने के लिए सहमत हूँ।",
   "Join the KCC Community →": "KCC कम्युनिटी से जुड़ें →",
@@ -525,7 +523,7 @@ export const hi: Record<string, string> = {
   "Please enter the parent’s or guardian’s name.": "कृपया अभिभावक या संरक्षक का नाम लिखें।",
   "Please enter the school name.": "कृपया स्कूल का नाम लिखें।",
   "Please enter your city.": "कृपया अपना शहर लिखें।",
-  "Please choose the student’s class.": "कृपया विद्यार्थी की कक्षा चुनें।",
+  "Please choose the student’s grade.": "कृपया विद्यार्थी की कक्षा चुनें।",
   "Please enter a mobile number.": "कृपया मोबाइल नंबर लिखें।",
   "Please enter a valid 10-digit Indian mobile number.":
     "कृपया 10 अंकों का सही भारतीय मोबाइल नंबर लिखें।",
@@ -541,17 +539,6 @@ export const hi: Record<string, string> = {
   "Please agree to be contacted so we can schedule the free class.":
     "मुफ़्त क्लास तय करने के लिए कृपया संपर्क किए जाने की सहमति दें।",
   "Please shorten this.": "कृपया इसे छोटा करें।",
-  "Class 1": "कक्षा 1",
-  "Class 2": "कक्षा 2",
-  "Class 3": "कक्षा 3",
-  "Class 4": "कक्षा 4",
-  "Class 5": "कक्षा 5",
-  "Class 6": "कक्षा 6",
-  "Class 7": "कक्षा 7",
-  "Class 9": "कक्षा 9",
-  "Class 10": "कक्षा 10",
-  "Class 11": "कक्षा 11",
-  "Class 12": "कक्षा 12",
 
   // ── Book a Free Class popup ───────────────────────────────────────────────────────────────
   "BOOK A FREE CLASS": "मुफ़्त क्लास बुक करें",
@@ -563,7 +550,6 @@ export const hi: Record<string, string> = {
   "About the student": "विद्यार्थी के बारे में",
   "ABOUT THE STUDENT": "विद्यार्थी के बारे में",
   "Student’s Name": "विद्यार्थी का नाम",
-  "Class/Grade": "कक्षा",
   "Parent or guardian contact": "अभिभावक या संरक्षक से संपर्क",
   "PARENT / GUARDIAN CONTACT": "अभिभावक / संरक्षक से संपर्क",
   "Mobile Number": "मोबाइल नंबर",
@@ -572,15 +558,25 @@ export const hi: Record<string, string> = {
   "CLASS PREFERENCES": "क्लास की पसंद",
   "Interested In": "किसमें रुचि है",
   "Class Language": "क्लास की भाषा",
+  "Preferred Date": "पसंदीदा तारीख",
   "Preferred Time": "पसंदीदा समय",
+  "Choose a date": "तारीख चुनें",
+  "Select time": "समय चुनें",
+  "Please choose a date.": "कृपया तारीख चुनें।",
+  "Please choose a time.": "कृपया समय चुनें।",
+  "Please choose a day from tomorrow, Monday to Saturday.":
+    "कृपया कल से आगे का, सोमवार से शनिवार के बीच का दिन चुनें।",
+  // Calendar column headings.
+  Su: "रवि",
+  Mo: "सोम",
+  Tu: "मंगल",
+  We: "बुध",
+  Th: "गुरु",
+  Fr: "शुक्र",
+  Sa: "शनि",
   "Anything We Should Know?": "कुछ और जो हमें जानना चाहिए?",
   "e.g. prior coding experience, questions": "जैसे पहले का कोडिंग अनुभव, सवाल",
   "Not sure yet – help us choose": "अभी तय नहीं – चुनने में मदद करें",
-  "Any time": "कभी भी",
-  "Weekday mornings": "कार्यदिवस, सुबह",
-  "Weekday afternoons": "कार्यदिवस, दोपहर",
-  "Weekday evenings": "कार्यदिवस, शाम",
-  Weekends: "सप्ताहांत",
   "I agree to be contacted by APTCODER by phone, WhatsApp or email to schedule the free class.":
     "मैं मुफ़्त क्लास तय करने के लिए APTCODER द्वारा फ़ोन, WhatsApp या ईमेल पर संपर्क किए जाने के लिए सहमत हूँ।",
   "Online booking isn’t switched on yet, so your request was not sent. You can send the same details to us on WhatsApp instead, or call":
@@ -1086,7 +1082,7 @@ export const hi: Record<string, string> = {
   "Parent Email": "अभिभावक का ईमेल",
   Phone: "फ़ोन",
   "Phone (+91)": "फ़ोन (+91)",
-  "Select grade": "ग्रेड चुनें",
+  "Select grade": "कक्षा चुनें",
   "Register for this Course": "इस कोर्स के लिए पंजीकरण करें",
   "Sign In on Student Portal →": "स्टूडेंट पोर्टल पर साइन इन करें →",
   "Register on Student Portal →": "स्टूडेंट पोर्टल पर पंजीकरण करें →",
@@ -1121,7 +1117,33 @@ const MONTHS: Record<string, string> = {
   December: "दिसंबर",
 };
 
+const WEEKDAYS: Record<string, string> = {
+  Mon: "सोम",
+  Tue: "मंगल",
+  Wed: "बुध",
+  Thu: "गुरु",
+  Fri: "शुक्र",
+  Sat: "शनि",
+  Sun: "रवि",
+};
+
+/** "3:00 PM" -> "दोपहर 3:00". */
+function hindiTime(hour: string, half: string) {
+  const part = half === "AM" ? "सुबह" : Number(hour) % 12 < 4 ? "दोपहर" : "शाम";
+  return `${part} ${hour}:00`;
+}
+
 export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
+  // Free class popup: calendar heading, chosen date and times.
+  [
+    /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
+    (m, y) => `${MONTHS[m]} ${y}`,
+  ],
+  [
+    /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
+    (w, d, m, y) => `${WEEKDAYS[w]}, ${d} ${MONTHS[m]} ${y}`,
+  ],
+  [/^(\d{1,2}):00 (AM|PM)$/, hindiTime],
   [
     /^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
     (d, m, y) => `${d} ${MONTHS[m]} ${y}`,

@@ -273,11 +273,7 @@ export default function KccJoinModal({
                     />
                   </Field>
                   <div className="grid gap-3.5 sm:grid-cols-2">
-                    <Field
-                      id="kcc-grade"
-                      label="Student’s Class/Grade"
-                      error={errors.grade?.message}
-                    >
+                    <Field id="kcc-grade" label="Student’s Grade" error={errors.grade?.message}>
                       <select
                         id="kcc-grade"
                         className={inputClass}
@@ -285,7 +281,7 @@ export default function KccJoinModal({
                         aria-describedby={describedBy("grade")}
                         {...register("grade")}
                       >
-                        <option value="">Select class</option>
+                        <option value="">Select grade</option>
                         {KCC_GRADES.map((grade) => (
                           <option key={grade}>{grade}</option>
                         ))}

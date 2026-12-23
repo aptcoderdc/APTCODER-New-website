@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FREE_CLASS_TIMES, isFreeClassDay } from "./freeClassSchedule";
 import { KCC_GRADES, normaliseIndianMobile } from "./kcc";
 
 /**
@@ -22,14 +23,6 @@ export const FREE_CLASS_INTERESTS = [
 
 export const FREE_CLASS_LANGUAGES = ["English", "Hindi"] as const;
 
-export const FREE_CLASS_TIMES = [
-  "Any time",
-  "Weekday mornings",
-  "Weekday afternoons",
-  "Weekday evenings",
-  "Weekends",
-] as const;
-
 const required = (label: string) =>
   z
     .string({ required_error: `Please enter ${label}.` })
@@ -44,7 +37,7 @@ export const freeClassRequestSchema = z.object({
     message: "Please enter the student’s name.",
   }),
   grade: z.enum(FREE_CLASS_GRADES, {
-    errorMap: () => ({ message: "Please choose the student’s class." }),
+    errorMap: () => ({ message: "Please choose the student’s grade." }),
   }),
   parentName: required("the parent’s or guardian’s name"),
   mobile: z
@@ -73,8 +66,15 @@ export const freeClassRequestSchema = z.object({
   language: z.enum(FREE_CLASS_LANGUAGES, {
     errorMap: () => ({ message: "Please choose a class language." }),
   }),
+  /** "2026-12-26"; see ./freeClassSchedule for the days on offer. */
+  preferredDate: z
+    .string()
+    .min(1, "Please choose a date.")
+    .refine((day) => isFreeClassDay(day), {
+      message: "Please choose a day from tomorrow, Monday to Saturday.",
+    }),
   preferredTime: z.enum(FREE_CLASS_TIMES, {
-    errorMap: () => ({ message: "Please choose a preferred time." }),
+    errorMap: () => ({ message: "Please choose a time." }),
   }),
   message: optionalText(500),
   consent: z.literal(true, {
@@ -100,7 +100,7 @@ export type FreeClassCourse = {
   language?: (typeof FREE_CLASS_LANGUAGES)[number] | undefined;
 };
 
-/** The classes to offer: the course's own, or all of them when it does not say. */
+/** The grades to offer: the course's own, or all of them when it does not say. */
 export function freeClassGradesFor(course: FreeClassCourse | null): FreeClassRequest["grade"][] {
   const own = FREE_CLASS_GRADES.filter((_, index) => course?.grades.includes(index + 1));
   return own.length ? own : [...FREE_CLASS_GRADES];
