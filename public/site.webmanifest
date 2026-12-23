@@ -1,7 +1,7 @@
 {
   "name": "APTCODER",
   "short_name": "APTCODER",
-  "description": "Live coding, AI, robotics and app development classes for school students, in English and Hindi.",
+  "description": "AI, robotics, programming and app development classes for Grades 1–12, in English and Hindi.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",

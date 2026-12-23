@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: "APTCODER | Home",
       description:
-        "Live coding, AI, robotics and app development classes for school students, taught in English and Hindi. Book a free trial class with APTCODER today.",
+        "AI, robotics, programming and app development classes for Grades 1–12, in English and Hindi. Learn by building real projects. Book a free APTCODER class.",
       jsonLd: [organizationJsonLd(), websiteJsonLd()],
     }),
   component: HomeRoute,

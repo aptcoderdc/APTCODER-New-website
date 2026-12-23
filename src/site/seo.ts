@@ -180,7 +180,12 @@ export function webPageJsonLd({
       name,
       description,
       inLanguage: ["en", "hi"],
-      isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/` },
+      isPartOf: {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+      },
       publisher: {
         "@type": "EducationalOrganization",
         "@id": `${SITE_URL}/#organization`,

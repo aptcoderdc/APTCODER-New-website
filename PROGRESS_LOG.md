@@ -234,3 +234,9 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] Published by the owner on 2026-12-23 at the same URL: the live script now lists all six forms, including `course_registration`. Still to confirm with a real test: that the emails show the details list (the URL cannot show this) and come from hello@aptcoder.com.
 - [x] Live test on https://aptcoder.com (2026-12-23, asked for by the owner): all six forms filled in and sent as TEST entries (chirag.k@aptcoder.in, 9999999999); the live script answered `ok` (row saved) and each form showed its success screen. Email arrival and content still to be confirmed from the inboxes; TEST rows to be deleted from the Sheet.
 - [x] Owner confirmed on 2026-12-23 that the test emails arrived with the full details.
+
+## Phase 21: Google result: description and site name (2026-12-23)
+- [x] Home description now leads with AI and robotics, then programming, without "Live" (owner's request), 153 characters: `src/routes/index.tsx`; same order in `src/site/data/site.json` (organisation data) and `public/site.webmanifest`.
+- [x] Google shows the site name as "aptcoder". The site already gives "APTCODER" in the WebSite data, og:site_name and title; the inner pages' WebSite data now names it too (`src/site/seo.ts`). The lowercase domain is deliberately not added as an `alternateName`: Google could show that instead.
+- [x] Verification: `npm test` (two halves) 40 files / 315 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded and the built pages checked.
+- [ ] OWNER: after pushing, request indexing of https://aptcoder.com/ in Search Console (URL Inspection). Google decides the site name; it can take days to weeks.
