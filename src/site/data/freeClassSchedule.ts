@@ -1,6 +1,6 @@
 /**
  * Days and times offered in the "Book a Free Class" popup: from tomorrow, Monday to Saturday,
- * within the working hours on the Contact page (Mon – Sat, 9:00 AM – 6:00 PM IST).
+ * 10:00 AM to 6:30 PM (IST).
  * Days are "2026-12-26" text, so they mean the same day in every time zone.
  */
 
@@ -10,17 +10,26 @@ const DAYS_AHEAD = 30;
 /** Extra closed days (holidays), e.g. "2027-01-26". Sundays are always closed. */
 export const FREE_CLASS_CLOSED_DAYS: readonly string[] = [];
 
-/** Start times; the last class starts an hour before closing. */
+/** Start times: every half hour from 10:00 AM to 6:30 PM (owner's choice, 23 Dec 2026). */
 export const FREE_CLASS_TIMES = [
-  "9:00 AM",
   "10:00 AM",
+  "10:30 AM",
   "11:00 AM",
+  "11:30 AM",
   "12:00 PM",
+  "12:30 PM",
   "1:00 PM",
+  "1:30 PM",
   "2:00 PM",
+  "2:30 PM",
   "3:00 PM",
+  "3:30 PM",
   "4:00 PM",
+  "4:30 PM",
   "5:00 PM",
+  "5:30 PM",
+  "6:00 PM",
+  "6:30 PM",
 ] as const;
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;

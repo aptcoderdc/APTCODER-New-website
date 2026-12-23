@@ -8,6 +8,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freeClassRequestSchema } from "@/site/data/freeClass";
 import {
+  FREE_CLASS_TIMES,
   formatFreeClassDay,
   freeClassDayRange,
   isFreeClassDay,
@@ -110,6 +111,17 @@ describe("free class days", () => {
   it("uses the day in India: after midnight there, that day is no longer offered", () => {
     expect(isFreeClassDay("2026-12-24", new Date("2026-12-23T18:29:00Z"))).toBe(true);
     expect(isFreeClassDay("2026-12-24", new Date("2026-12-23T18:31:00Z"))).toBe(false);
+  });
+  it("offers start times every half hour from 10:00 AM to 6:30 PM", () => {
+    expect(FREE_CLASS_TIMES).toHaveLength(18);
+    expect(FREE_CLASS_TIMES.slice(0, 5)).toEqual([
+      "10:00 AM",
+      "10:30 AM",
+      "11:00 AM",
+      "11:30 AM",
+      "12:00 PM",
+    ]);
+    expect(FREE_CLASS_TIMES.at(-1)).toBe("6:30 PM");
   });
   it("is checked again when the form is sent", () => {
     const today = { ...valid, preferredDate: toDayText(new Date()) };

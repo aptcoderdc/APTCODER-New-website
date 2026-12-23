@@ -54,11 +54,11 @@ describe("Hindi translation", () => {
     expect(toHindi("Grade 10–12")).toBe("कक्षा 10–12");
     expect(toHindi("December 2026")).toBe("दिसंबर 2026");
     expect(toHindi("Sat, 26 December 2026")).toBe("शनि, 26 दिसंबर 2026");
-    expect(["9:00 AM", "12:00 PM", "3:00 PM", "5:00 PM"].map(toHindi)).toEqual([
-      "सुबह 9:00",
-      "दोपहर 12:00",
+    expect(["10:00 AM", "12:30 PM", "3:00 PM", "6:30 PM"].map(toHindi)).toEqual([
+      "सुबह 10:00",
+      "दोपहर 12:30",
       "दोपहर 3:00",
-      "शाम 5:00",
+      "शाम 6:30",
     ]);
     expect(toHindi("6 Months")).toBe("6 महीने");
     expect(toHindi("1 Week")).toBe("1 सप्ताह");

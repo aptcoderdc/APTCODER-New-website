@@ -1128,9 +1128,9 @@ const WEEKDAYS: Record<string, string> = {
 };
 
 /** "3:00 PM" -> "दोपहर 3:00". */
-function hindiTime(hour: string, half: string) {
+function hindiTime(hour: string, minutes: string, half: string) {
   const part = half === "AM" ? "सुबह" : Number(hour) % 12 < 4 ? "दोपहर" : "शाम";
-  return `${part} ${hour}:00`;
+  return `${part} ${hour}:${minutes}`;
 }
 
 export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
@@ -1143,7 +1143,7 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
     /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
     (w, d, m, y) => `${WEEKDAYS[w]}, ${d} ${MONTHS[m]} ${y}`,
   ],
-  [/^(\d{1,2}):00 (AM|PM)$/, hindiTime],
+  [/^(\d{1,2}):(00|30) (AM|PM)$/, hindiTime],
   [
     /^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
     (d, m, y) => `${d} ${MONTHS[m]} ${y}`,

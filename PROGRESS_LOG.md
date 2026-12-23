@@ -216,3 +216,7 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
   - New `FreeClassDateField.tsx`, `FreeClassCalendar.tsx` (loaded only when opened); `FreeClassModal.tsx`, `src/site/data/freeClass.ts`, `src/site/api/freeClass.ts`, `i18n/hi.ts`.
 - [x] School years are called "Grade" everywhere: `kcc.ts` (both popups' lists), `KccJoinModal.tsx`, `testimonials.ts`; Code.gs column labels too (existing Sheet tabs keep their "Class/Grade" heading).
 - [x] Verification: `npm test` 40 files / 305 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; popup tried at 1280px, at 375px in Hindi, and on the served build, with the send intercepted (no row sent to the live Sheet).
+
+## Phase 18: Free class times 10:00 AM – 6:30 PM (2026-12-23)
+- [x] Start times are now every half hour from 10:00 AM to 6:30 PM (owner's choice; replaces the hourly 9 AM – 5 PM list of Phase 17): `src/site/data/freeClassSchedule.ts`, `i18n/hi.ts`, tests. The Contact page still says 9:00 AM – 6:00 PM.
+- [x] Verification: `npm test` 40 files / 306 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; time list checked in the browser.
