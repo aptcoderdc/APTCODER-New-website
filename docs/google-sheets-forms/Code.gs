@@ -23,7 +23,7 @@
  * Every submission:
  *   - is added as a new row in its form's tab (with date/time),
  *   - emails the team addresses listed in Settings for that form,
- *   - emails the visitor a short confirmation (in Hindi if they used the site in Hindi), when
+ *   - emails the visitor a confirmation with the details they sent (in Hindi if they used the site in Hindi), when
  *     confirmations are switched on in Settings, with a hidden copy (BCC) to the addresses in
  *     "Confirmation BCC" (the sales team), so the customer does not see them. Free Class requests always include an email
  *     address (the website requires it, and so does this script); the other forms ask for one too.
@@ -50,13 +50,13 @@ const FORMS = {
       ["City", "city"],
       ["Interested In", "interest"],
       ["Class Language", "language"],
-      ["Preferred Time", "preferredTime"], // e.g. "Sat, 26 December 2026, 10:00 AM (IST)",
+      ["Preferred Time", "preferredTime"], // e.g. "Sat, 26 December 2026, 10:00 AM (IST)"
       ["Message", "message"],
     ],
     thanks:
-      "Thank you for requesting a free APTCODER class for {studentName}{courseNote}.{slotNote} Our team will contact you on {mobile} to schedule it.",
+      "Thank you for requesting a free APTCODER class for {studentName}{courseNote}. Our team will contact you on {mobile} to schedule it.",
     thanksHi:
-      "{studentName} के लिए APTCODER की मुफ़्त क्लास{courseNote} का अनुरोध करने के लिए धन्यवाद।{slotNote} हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
+      "{studentName} के लिए APTCODER की मुफ़्त क्लास{courseNote} का अनुरोध करने के लिए धन्यवाद। हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
   },
   course_registration: {
     tab: "Course Registration",
@@ -146,6 +146,27 @@ const FORMS = {
     thanks: "Thank you for your interest in APTCODER. Our team will be in touch with a suitable class for your child.",
     thanksHi: "APTCODER में रुचि के लिए धन्यवाद। हमारी टीम आपके बच्चे के लिए उपयुक्त क्लास के साथ संपर्क करेगी।",
   },
+};
+
+/** The field names in the Hindi confirmation email. */
+const LABELS_HI = {
+  courseTitle: "कोर्स",
+  studentName: "छात्र का नाम",
+  grade: "ग्रेड",
+  parentName: "माता-पिता/अभिभावक का नाम",
+  fullName: "पूरा नाम",
+  mobile: "मोबाइल",
+  phone: "फ़ोन",
+  email: "ईमेल",
+  city: "शहर",
+  school: "स्कूल / संस्थान",
+  interest: "रुचि का विषय",
+  language: "क्लास की भाषा",
+  preferredTime: "पसंदीदा समय",
+  experience: "पिछला अनुभव",
+  role: "भूमिका",
+  topic: "विषय",
+  message: "संदेश",
 };
 
 /** Columns added to every tab, after the form's own columns. */
@@ -246,10 +267,7 @@ function sendTeamEmail(form, fields, lang, page, sheet, row, settings) {
   if (!to) return "Not set";
   try {
     const name = fields[form.nameField] || "Website visitor";
-    const rowsHtml = form.columns
-      .filter(([, key]) => fields[key])
-      .map(([label, key]) => `<tr><td style="padding:4px 12px 4px 0;color:#6b7280">${esc(label)}</td><td style="padding:4px 0"><b>${esc(fields[key])}</b></td></tr>`)
-      .join("");
+    const details = form.columns.map(([label, key]) => [label, fields[key] || "Not given"]);
     const link = `${SpreadsheetApp.getActiveSpreadsheet().getUrl()}#gid=${sheet.getSheetId()}&range=A${row}`;
     MailApp.sendEmail({
       to,
@@ -258,7 +276,7 @@ function sendTeamEmail(form, fields, lang, page, sheet, row, settings) {
       ...(isEmail(fields.email) ? { replyTo: fields.email } : {}),
       htmlBody:
         `<p>A new <b>${esc(form.title)}</b> came in from the website${lang === "hi" ? " (Hindi)" : ""}.</p>` +
-        `<table style="font-family:Arial,sans-serif;font-size:14px">${rowsHtml}</table>` +
+        detailsTable(details) +
         (page ? `<p style="color:#6b7280;font-size:12px">Page: ${esc(page)}</p>` : "") +
         `<p><a href="${link}">Open in the sheet</a></p>`,
     });
@@ -279,7 +297,6 @@ function sendConfirmation(form, fields, lang, settings) {
     const message = fill(hi ? form.thanksHi : form.thanks, {
       ...fields,
       courseNote: courseNote(fields.interest),
-      slotNote: slotNote(fields.preferredTime, hi),
     });
     const signOff = hi ? "धन्यवाद,<br>टीम APTCODER" : "Warm regards,<br>Team APTCODER";
     const replyTo = settings["Reply-to address"];
@@ -293,7 +310,11 @@ function sendConfirmation(form, fields, lang, settings) {
       ...(isEmail(replyTo) ? { replyTo } : {}),
       htmlBody:
         `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111827">` +
-        `<p>${esc(greeting)}</p><p>${esc(message)}</p><p>${signOff}</p></div>`,
+        `<p>${esc(greeting)}</p><p>${esc(message)}</p>` +
+        `<p style="margin-bottom:4px">${hi ? "आपने ये जानकारी भेजी है:" : "The details you sent us:"}</p>` +
+        detailsTable(visitorDetails(form, fields, hi)) +
+        `<p>${hi ? "कुछ गलत हो तो इसी ईमेल का जवाब दें।" : "If anything is wrong, just reply to this email."}</p>` +
+        `<p>${signOff}</p></div>`,
     });
     return bcc ? "Sent (BCC: " + bcc + ")" : "Sent";
   } catch (err) {
@@ -377,7 +398,17 @@ function sendTestConfirmation() {
   }
   const result = sendConfirmation(
     FORMS.free_class,
-    { parentName: "Test Parent", studentName: "Test Student", mobile: "+91 00000 00000", email: to },
+    {
+      studentName: "Test Student",
+      grade: "Grade 5",
+      parentName: "Test Parent",
+      mobile: "+91 00000 00000",
+      email: to,
+      city: "Delhi",
+      interest: "Coding Fundamentals (CRS-001)",
+      language: "English",
+      preferredTime: "Sat, 26 December 2026, 10:00 AM (IST)",
+    },
     "en",
     { ...settings, "Send customer confirmations": "Yes" },
   );
@@ -457,12 +488,30 @@ function courseNote(interest) {
 }
 
 /**
- * The date and time asked for, e.g. "Sat, 26 December 2026, 10:00 AM (IST)", repeated in the
- * parent's email. It is a request: the team still confirms it. Empty for anything else.
+ * The submitted details as a table for an email: [[label, value], …]. Line breaks in a message
+ * are kept.
  */
-function slotNote(preferredTime, hi) {
-  if (!/\d{4}, \d{1,2}:\d{2} [AP]M \(IST\)$/.test(preferredTime || "")) return "";
-  return hi ? ` आपका पसंदीदा समय: ${preferredTime}।` : ` Your preferred time is ${preferredTime}.`;
+function detailsTable(rows) {
+  const cells = rows.map(
+    ([label, value]) =>
+      `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;vertical-align:top">${esc(label)}</td>` +
+      `<td style="padding:4px 0;white-space:pre-line"><b>${esc(value)}</b></td></tr>`,
+  );
+  return `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${cells.join("")}</table>`;
+}
+
+/**
+ * What the visitor filled in, for their own email: in Hindi for the Hindi site, without our course
+ * IDs. Text with a web link in it is left out, so nobody can use the form to send links to
+ * strangers from our address (the team's email and the Sheet still have it).
+ */
+function visitorDetails(form, fields, hi) {
+  return form.columns
+    .filter(([, key]) => key !== "courseId" && fields[key] && !/https?:|www\./i.test(fields[key]))
+    .map(([label, key]) => [
+      (hi && LABELS_HI[key]) || label,
+      key === "interest" ? fields[key].replace(/ \([A-Z]+-\d+\)$/, "") : fields[key],
+    ]);
 }
 
 function fill(template, fields) {

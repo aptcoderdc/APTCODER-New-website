@@ -4,7 +4,6 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { catalogueCourses } from "@/site/data/courseCatalogue";
 import { freeClassCourseLabel } from "@/site/data/freeClass";
-import { formatFreeClassSlot } from "@/site/data/freeClassSchedule";
 import type { SheetForms } from "./sheetForms";
 
 /** Runs the real Apps Script file (docs/google-sheets-forms/Code.gs) against a pretend Sheet. */
@@ -186,35 +185,66 @@ describe("the Google Sheet script", () => {
       script.post("free_class", { ...samples.free_class, interest }, lang);
       return script.mails.at(-1)!.htmlBody;
     };
-    expect(confirmation("Python")).toContain("a free APTCODER class for Asha. Your preferred time");
+    expect(confirmation("Python")).toContain("a free APTCODER class for Asha. Our team");
     expect(confirmation("Coding Fundamentals (CRS-001)")).toContain(
-      "a free APTCODER class for Asha (Coding Fundamentals). Your preferred time",
+      "a free APTCODER class for Asha (Coding Fundamentals). Our team",
     );
     expect(confirmation("Coding Fundamentals (CRS-001)", "hi")).toContain(
       "मुफ़्त क्लास (Coding Fundamentals) का अनुरोध",
     );
     for (const course of catalogueCourses) {
       const html = confirmation(freeClassCourseLabel(course)).replaceAll("&amp;", "&");
-      expect(html).toContain(`for Asha (${course.title}). Your preferred time`);
+      expect(html).toContain(`for Asha (${course.title}). Our team`);
     }
   });
 
-  it("repeats the date and time in the confirmation, and copes with the older choices", () => {
+  /** The details table of an email, as [label, value] pairs. */
+  const details = (mail: Mail) =>
+    [...mail.htmlBody.matchAll(/<tr><td[^>]*>(.*?)<\/td><td[^>]*><b>(.*?)<\/b><\/td><\/tr>/gs)].map(
+      ([, label, value]) => [label, value],
+    );
+
+  it.each(Object.entries(samples))("puts every %s detail in both emails", (form, data) => {
     const script = startScript();
-    const confirmation = (preferredTime: string, lang?: string) => {
-      script.post("free_class", { ...samples.free_class, preferredTime }, lang);
-      return script.mails.at(-1)!.htmlBody;
-    };
-    const slot = formatFreeClassSlot("2026-12-26", "6:30 PM");
-    expect(confirmation(slot)).toContain(
-      "Your preferred time is Sat, 26 December 2026, 6:30 PM (IST). Our team will contact you",
-    );
-    expect(confirmation(slot, "hi")).toContain(
-      "आपका पसंदीदा समय: Sat, 26 December 2026, 6:30 PM (IST)।",
-    );
-    // The website that is live until the next push still sends these.
-    for (const old of ["Any time", "Weekday evenings", "Weekends"])
-      expect(confirmation(old)).toContain("for Asha. Our team will contact you");
+    script.post(form, data);
+    script.post(form, data, "hi");
+    const [team, english, , hindi] = script.mails;
+    const all = script.FORMS[form]!.columns.map(([label, key]) => [
+      label,
+      (data as Record<string, string>)[key],
+    ]);
+    // Our own course ID is only useful to the team.
+    const visitor = all.filter(([label]) => label !== "Course ID");
+    expect(details(team!)).toEqual(all);
+    expect(details(english!)).toEqual(visitor);
+    expect(details(hindi!).map(([, value]) => value)).toEqual(visitor.map(([, value]) => value));
+    for (const [label] of details(hindi!)) expect(label).toMatch(/^[\u0900-\u097F]/);
+  });
+
+  it("shows the team what was left empty, and the visitor only what they filled in", () => {
+    const script = startScript();
+    script.post("free_class", {
+      ...samples.free_class,
+      city: "",
+      interest: "Coding Fundamentals (CRS-001)",
+      message: "Line 1\nLine <2>",
+    });
+    const [team, visitor] = script.mails.map((mail) => Object.fromEntries(details(mail)));
+    expect(team).toMatchObject({
+      City: "Not given",
+      "Interested In": "Coding Fundamentals (CRS-001)",
+      Message: "Line 1\nLine &lt;2&gt;",
+    });
+    expect(visitor).not.toHaveProperty("City");
+    expect(visitor!["Interested In"]).toBe("Coding Fundamentals");
+  });
+
+  it("does not send web links to the visitor's address, only to the team", () => {
+    const script = startScript();
+    script.post("contact", { ...samples.contact, message: "Win at https://spam.example" });
+    const [team, visitor] = script.mails;
+    expect(team!.htmlBody).toContain("spam.example");
+    expect(visitor!.htmlBody).not.toContain("spam.example");
   });
 
   it("works right after publishing, without running “Set up tabs”", () => {
