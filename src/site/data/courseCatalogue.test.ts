@@ -68,7 +68,7 @@ describe("course catalogue publication and filtering", () => {
     expect(workbookCourses[0]).toMatchObject({
       id: "CRS-001",
       title: "Coding Fundamentals",
-      subject: "Coding",
+      subject: "Programming",
       programType: "Course",
       learningModel: "Assisted Learning (AL)",
       language: "English",
@@ -132,7 +132,7 @@ describe("course catalogue publication and filtering", () => {
     for (const course of workbookCourses)
       counts[course.subject ?? ""] = (counts[course.subject ?? ""] ?? 0) + 1;
     expect(counts).toEqual({
-      Coding: 60,
+      Programming: 60,
       "Block Coding": 9,
       "Web Development": 9,
       Python: 9,
@@ -166,6 +166,21 @@ describe("course catalogue publication and filtering", () => {
     );
     expect(learningModelOptions).toEqual(["Live", "Assisted Learning (AL)", "Self Learning (SL)"]);
     expect(languageOptions).toEqual(["English", "Hindi"]);
+  });
+
+  it("shows the workbook's Coding subject as Programming; old links and searches still work", () => {
+    expect(subjectOptions).not.toContain("Coding");
+    const renamed = { ...emptyCatalogueFilters, subjects: ["Programming"] };
+    expect(parseCatalogueSearch({ subject: "Coding" })).toEqual(renamed);
+    expect(parseCatalogueSearch({ subject: "Programming" })).toEqual(renamed);
+    expect(catalogueCourses.filter((c) => matchesCatalogueFilters(c, renamed))).toHaveLength(60);
+    for (const q of ["coding", "programming"]) {
+      const found = catalogueCourses.filter((c) =>
+        matchesCatalogueFilters(c, { ...emptyCatalogueFilters, q }),
+      );
+      const subject = catalogueCourses.filter((c) => c.subject === "Programming");
+      expect(found).toEqual(expect.arrayContaining(subject));
+    }
   });
 
   it("shows one grade or a grade range, and finds multi-grade courses under each grade", () => {
@@ -432,7 +447,7 @@ describe("course catalogue publication and filtering", () => {
 
   it("gives each option the same count as the cards shown when it is selected", () => {
     const filters = { ...emptyCatalogueFilters, programTypes: ["Course"] };
-    for (const subjects of [[], ["Python"], ["Coding", "Block Coding"]]) {
+    for (const subjects of [[], ["Python"], ["Programming", "Block Coding"]]) {
       for (const model of getFacetOptions(catalogueCourses, "models")) {
         const withSubjects = { ...filters, subjects };
         const shown = catalogueCourses.filter((course) =>

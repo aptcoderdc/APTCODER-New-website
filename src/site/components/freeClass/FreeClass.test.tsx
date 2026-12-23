@@ -343,8 +343,7 @@ describe("Book a Free Class buttons outside the homepage", () => {
   it("open the popup, not the Contact or Courses page; course buttons pass their course", () => {
     const detail = read("pages/CourseDetailPage.tsx");
     expect(detail.match(/onClick=\{openForCourse\}/g)).toHaveLength(3);
-    for (const file of ["components/CourseCard.tsx", "components/CourseRegistrationCard.tsx"])
-      expect(read(file)).toContain("openFreeClass(toFreeClassCourse(course");
+    expect(read("components/CourseCard.tsx")).toContain("openFreeClass(toFreeClassCourse(course");
     expect(read("pages/CoursesPage.tsx").match(/openFreeClass\(\)/g)).toHaveLength(2);
     expect(read("pages/AboutPage.tsx").match(/openFreeClass\(\)/g)).toHaveLength(1);
   });

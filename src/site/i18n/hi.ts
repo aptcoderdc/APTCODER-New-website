@@ -668,6 +668,7 @@ export const hi: Record<string, string> = {
   "Data Science": "डेटा साइंस",
   Blockchain: "ब्लॉकचेन",
   Cryptography: "क्रिप्टोग्राफ़ी",
+  Programming: "प्रोग्रामिंग",
   "Programming Fundamentals (Codely)": "प्रोग्रामिंग की बुनियाद (Codely)",
   "Art & Music with Coding": "कोडिंग के साथ कला और संगीत",
 

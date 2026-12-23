@@ -155,7 +155,7 @@ describe("CourseRegistrationCard", () => {
     expect(sendToSheet).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the course price next to the free trial and registration buttons", () => {
+  it("shows the course price, and no second free trial button (the page has its own)", () => {
     render(
       <CourseRegistrationCard
         course={{
@@ -173,7 +173,7 @@ describe("CourseRegistrationCard", () => {
     expect(price).toHaveTextContent("₹11,400");
     expect(price).toHaveTextContent("12 sessions");
     expect(price).not.toHaveTextContent("/ session");
-    expect(screen.getByRole("button", { name: "Book a Free Trial Class" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Free (Trial )?Class/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Register for this Course" })).toBeInTheDocument();
   });
 

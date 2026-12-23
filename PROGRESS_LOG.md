@@ -200,3 +200,8 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] Course pages: the Course Registration card has a "Selected course" box (title, grades, learning model, language), and the price block no longer shows the price per session. `ratePerSession` stays in the data. Hindi text added.
   - `CourseRegistrationCard.tsx`, `CoursePricing.tsx` (+ tests), `src/site/data/coursePricing.ts`, `src/site/data/courseCatalogue.ts` (shared `displayLearningModel`), `CourseCard.tsx`, `CourseDetailPage.tsx`, `src/site/i18n/hi.ts`, `AGENTS.md`, `CLAUDE.md`; `courseThumbnails.test.ts` ignores hidden Mac files.
 - [x] Verification: 40 test files / 301 tests (one failed on a Finder `.DS_Store` file; fixed and that file re-run); `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded and all 116 built course pages checked; card viewed at 1280px and 375px.
+
+## Phase 15: One free trial button in the side column; Coding shown as Programming (2026-12-23)
+- [x] `CourseRegistrationCard.tsx`: removed the "Book a Free Trial Class" button under the price; the hero, side box and phone bottom bar keep theirs.
+- [x] The workbook's "Coding" subject is shown as "Programming" (`SUBJECT_WEBSITE_NAMES` in `src/site/data/courseCatalogue.ts`; `catalogueSearch.ts`, `i18n/hi.ts`). Workbook, generated file and course titles unchanged; `?subject=Coding` links and "coding" searches still work.
+- [x] Verification: `npm test` 40 files / 302 tests passed; `tsc --noEmit` clean; catalogue sync tests 20 passed; lint totals as before; `build:pages` succeeded and all 116 built course pages checked; viewed at 1280px and 375px.

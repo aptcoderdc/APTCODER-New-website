@@ -10,18 +10,16 @@ import {
   type CourseRecord,
 } from "@/site/data/courseCatalogue";
 import { isDisplayable } from "@/site/data/coursePricing";
-import { toFreeClassCourse } from "@/site/data/freeClassCourse";
 import { FIELD_TEXT } from "./formFieldStyles";
 import { CoursePriceSummary } from "./CoursePricing";
-import { useFreeClass } from "./freeClass/FreeClassContext";
 
 const FIELD = `w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 ${FIELD_TEXT} text-gray-900 outline-none focus:border-[#E8401C] focus:ring-2 focus:ring-[#E8401C]/20`;
 const LABEL = "mb-1.5 block text-sm font-bold text-gray-900";
 
 /**
  * Registration for one course: saved in the Google Sheet, tagged with the course ID and title.
- * The selected course and its price (when the workbook has one) sit at the top, next to the free trial and
- * registration buttons.
+ * The selected course and its price (when the workbook has one) sit at the top. The free trial
+ * button is not repeated here: the page's hero, side box and phone bottom bar have it.
  */
 export default function CourseRegistrationCard({
   course,
@@ -32,7 +30,6 @@ export default function CourseRegistrationCard({
   selfRegistrationOpen?: boolean;
 }) {
   const ids = useId();
-  const openFreeClass = useFreeClass();
   const courseGrades = getCourseGrades(course as CourseRecord);
   const gradeChoices = (
     courseGrades.length ? courseGrades : Array.from({ length: 12 }, (_, i) => i + 1)
@@ -115,14 +112,6 @@ export default function CourseRegistrationCard({
         </div>
       </div>
       <CoursePriceSummary course={course as CourseRecord} />
-      <button
-        type="button"
-        onClick={() => openFreeClass(toFreeClassCourse(course as CourseRecord))}
-        aria-haspopup="dialog"
-        className="mt-3 min-h-11 w-full rounded-full border border-gray-300 px-5 text-sm font-bold text-gray-800 hover:border-[#E8401C] hover:text-[#E8401C]"
-      >
-        Book a Free Trial Class
-      </button>
 
       {status === "sent" ? (
         <div role="status" className="mt-4 rounded-xl bg-[#FFF5F2] p-4 text-sm text-gray-800">

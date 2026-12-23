@@ -6,12 +6,13 @@ import {
   programTypeOptions,
   sortOptions,
   subjectOptions,
+  websiteSubjectName,
   type CatalogueFilters,
 } from "./courseCatalogue";
 
 export interface CatalogueUrlSearch extends Record<string, unknown> {
   q?: string;
-  /** Selected subjects as written in the workbook, e.g. "Python,Web Development". */
+  /** Selected subjects as named on the website, e.g. "Python,Web Development". */
   subject?: string;
   model?: string;
   grade?: string;
@@ -29,7 +30,7 @@ export const LEGACY_CATEGORY_SUBJECTS: Readonly<Record<string, readonly string[]
   "ai-data-science": ["AI & ML", "Data Science"],
   vernatics: ["Vernatics (Robotics)"],
   "coding-foundations": [
-    "Coding",
+    "Programming",
     "Block Coding",
     "Programming Fundamentals (Codely)",
     "Computer Fundamentals",
@@ -84,7 +85,7 @@ export function parseCatalogueSearch(search: Record<string, unknown>): Catalogue
     q: typeof search["q"] === "string" ? search["q"].slice(0, 100) : "",
     subjects: [
       ...new Set([
-        ...approvedOptions(readCsv(search["subject"]), subjectOptions),
+        ...approvedOptions(readCsv(search["subject"]).map(websiteSubjectName), subjectOptions),
         // Links made before the subject bar (?category=python) open the matching subjects.
         ...approvedOptions(
           readCsv(search["category"]).flatMap((slug) => LEGACY_CATEGORY_SUBJECTS[slug] ?? []),

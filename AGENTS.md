@@ -53,6 +53,8 @@ something here conflicts with a new request.
 - Short descriptions (≤120 characters) and overviews (80–120 words) live in
   `src/site/data/courseDescriptions.json`, keyed by Record ID; the sync script merges them in.
 - Filters:
+  - The workbook's "Coding" subject is shown as "Programming" everywhere on the site
+    (`SUBJECT_WEBSITE_NAMES` in `courseCatalogue.ts`); the workbook and generated file keep "Coding".
   - The horizontal subject bar on /courses is the Subject filter. It supports multi-select, and its
     order comes from `SUBJECT_BAR_ORDER` in `src/site/data/courseCatalogue.ts`. The URL form is
     `?subject=a,b`.
