@@ -3,18 +3,22 @@
 /**
  * APTCODER website forms → Google Sheet + email notifications.
  *
- * Account: hello@aptcoder.com owns the sheet, runs this script and sends every email (team
- * notifications and customer confirmations). Sign in as hello@aptcoder.com for all the steps.
+ * Account: hello@aptcoder.com owns the sheet, publishes this script and sends every email (team
+ * notifications and customer confirmations).
  *
- * Paste this whole file into the sheet's Apps Script editor (Extensions → Apps Script),
- * replacing everything there. Then use the "Website Forms" menu in the sheet:
- *   1. "Set up tabs"              – creates one tab per form and the Settings tab, and adds any
- *                                   missing settings to an existing one (safe to run again).
- *   2. Check the Settings tab (team emails, confirmation BCC, reply-to address).
- *   3. "Send test email"          – sends a sample team notification.
- *   4. "Send test confirmation"   – sends a sample customer confirmation (with the BCC).
- * Then deploy it as hello@aptcoder.com: Deploy → New deployment → Web app, Execute as: Me, Who has
- * access: Anyone. The web app URL it shows goes into the website (SHEET_FORMS_URL).
+ * To update it:
+ *   1. Anyone who can edit the sheet: Extensions → Apps Script, replace everything there with this
+ *      file and save. Saving alone does not change the live forms.
+ *   2. Signed in as hello@aptcoder.com: Deploy → Manage deployments → Edit (pencil) → Version: New
+ *      version → Deploy. This keeps the web app URL. The live forms use the new script from then.
+ *      ("New deployment" would make a new URL, which would have to go into SHEET_FORMS_URL.)
+ * New tabs are created with their first submission, and a setting that is not in the Settings tab
+ * uses the value in SETTINGS below, so nothing else has to be run.
+ *
+ * The "Website Forms" menu in the sheet (each item runs as the person who clicks it):
+ *   - "Set up tabs"            – creates all tabs now and adds missing settings (safe to run again).
+ *   - "Send test email"        – sends a sample team notification.
+ *   - "Send test confirmation" – sends a sample customer confirmation (with the BCC).
  *
  * Every submission:
  *   - is added as a new row in its form's tab (with date/time),
@@ -50,9 +54,9 @@ const FORMS = {
       ["Message", "message"],
     ],
     thanks:
-      "Thank you for requesting a free APTCODER class for {studentName}{courseNote}. Our team will contact you on {mobile} to schedule it.",
+      "Thank you for requesting a free APTCODER class for {studentName}{courseNote}.{slotNote} Our team will contact you on {mobile} to schedule it.",
     thanksHi:
-      "{studentName} के लिए APTCODER की मुफ़्त क्लास{courseNote} का अनुरोध करने के लिए धन्यवाद। हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
+      "{studentName} के लिए APTCODER की मुफ़्त क्लास{courseNote} का अनुरोध करने के लिए धन्यवाद।{slotNote} हमारी टीम क्लास तय करने के लिए आपसे {mobile} पर संपर्क करेगी।",
   },
   course_registration: {
     tab: "Course Registration",
@@ -272,7 +276,11 @@ function sendConfirmation(form, fields, lang, settings) {
     const hi = lang === "hi";
     const name = form.greetByName === false ? "" : fields[form.nameField] || "";
     const greeting = hi ? (name ? `नमस्ते ${name},` : "नमस्ते,") : name ? `Hi ${name},` : "Hello,";
-    const message = fill(hi ? form.thanksHi : form.thanks, { ...fields, courseNote: courseNote(fields.interest) });
+    const message = fill(hi ? form.thanksHi : form.thanks, {
+      ...fields,
+      courseNote: courseNote(fields.interest),
+      slotNote: slotNote(fields.preferredTime, hi),
+    });
     const signOff = hi ? "धन्यवाद,<br>टीम APTCODER" : "Warm regards,<br>Team APTCODER";
     const replyTo = settings["Reply-to address"];
     // Sales gets a hidden copy: the customer sees only their own address.
@@ -325,7 +333,14 @@ function setUpTabs() {
       .filter(([key]) => !existing.includes(key))
       .forEach((row) => settings.appendRow(row));
   }
-  Object.keys(FORMS).forEach((key) => ensureTab(FORMS[key]));
+  Object.keys(FORMS).forEach((key) => {
+    const sheet = ensureTab(FORMS[key]);
+    // Tabs made before the website said "Grade" have the older heading.
+    FORMS[key].columns.forEach(([label], i) => {
+      const heading = sheet.getRange(1, i + 2);
+      if (label === "Grade" && heading.getValue() === "Class/Grade") heading.setValue(label);
+    });
+  });
   // Remove the empty default "Sheet1" if it is still there.
   const blank = ss.getSheetByName("Sheet1");
   if (blank && blank.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(blank);
@@ -384,7 +399,10 @@ function ensureTab(form) {
 
 function readSettings() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS_TAB);
+  // Settings that are not in the tab (added in a newer script) use their standard value. A setting
+  // that is there but left empty stays empty.
   const result = {};
+  SETTINGS.slice(1).forEach(([key, value]) => (result[key] = value));
   if (!sheet) return result;
   sheet
     .getRange(2, 1, Math.max(sheet.getLastRow() - 1, 1), 2)
@@ -436,6 +454,15 @@ function courseNote(interest) {
   const course = String(interest || "").match(/^(.+) \([A-Z]+-\d+\)$/);
   if (!course) return "";
   return ` (${course[1]})`;
+}
+
+/**
+ * The date and time asked for, e.g. "Sat, 26 December 2026, 10:00 AM (IST)", repeated in the
+ * parent's email. It is a request: the team still confirms it. Empty for anything else.
+ */
+function slotNote(preferredTime, hi) {
+  if (!/\d{4}, \d{1,2}:\d{2} [AP]M \(IST\)$/.test(preferredTime || "")) return "";
+  return hi ? ` आपका पसंदीदा समय: ${preferredTime}।` : ` Your preferred time is ${preferredTime}.`;
 }
 
 function fill(template, fields) {

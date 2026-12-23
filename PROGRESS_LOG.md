@@ -220,3 +220,9 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 ## Phase 18: Free class times 10:00 AM – 6:30 PM (2026-12-23)
 - [x] Start times are now every half hour from 10:00 AM to 6:30 PM (owner's choice; replaces the hourly 9 AM – 5 PM list of Phase 17): `src/site/data/freeClassSchedule.ts`, `i18n/hi.ts`, tests. The Contact page still says 9:00 AM – 6:00 PM.
 - [x] Verification: `npm test` 40 files / 306 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; time list checked in the browser.
+
+## Phase 19: Sheet script rechecked against the current forms (2026-12-23)
+- [x] `docs/google-sheets-forms/Code.gs`: the parent's free class email repeats the date and time asked for; settings missing from the Settings tab use their standard value, so a new form's team email works without running "Set up tabs"; "Set up tabs" renames old "Class/Grade" headings to "Grade"; update steps rewritten (any editor saves the code, hello@aptcoder.com publishes the new version).
+- [x] `src/site/api/sheetScript.test.ts`: 2 new tests (also: requests from the website version that is live now are still accepted).
+- [x] Verification: `npm test` 40 files / 308 tests passed; `tsc --noEmit` clean; lint totals as before. Not run in Google; the live Sheet could not be opened from here.
+- [ ] OWNER: save Code.gs in the Sheet's script; hello@aptcoder.com publishes it (Manage deployments → Edit → New version). Replaces the open step in Phase 13.

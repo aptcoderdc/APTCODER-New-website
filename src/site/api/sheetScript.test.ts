@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { catalogueCourses } from "@/site/data/courseCatalogue";
 import { freeClassCourseLabel } from "@/site/data/freeClass";
+import { formatFreeClassSlot } from "@/site/data/freeClassSchedule";
 import type { SheetForms } from "./sheetForms";
 
 /** Runs the real Apps Script file (docs/google-sheets-forms/Code.gs) against a pretend Sheet. */
@@ -27,6 +28,7 @@ function startScript(existingTabs: Record<string, unknown[][]> = {}) {
             return range;
           },
           setValue: (value: unknown) => (rows[(row as number) - 1]![column - 1] = value),
+          getValue: () => rows[(row as number) - 1]?.[column - 1] ?? "",
           getValues: () =>
             Array.from({ length: height }, (_, r) =>
               Array.from({ length: width }, (_, c) => {
@@ -184,17 +186,56 @@ describe("the Google Sheet script", () => {
       script.post("free_class", { ...samples.free_class, interest }, lang);
       return script.mails.at(-1)!.htmlBody;
     };
-    expect(confirmation("Python")).toContain("a free APTCODER class for Asha. Our team");
+    expect(confirmation("Python")).toContain("a free APTCODER class for Asha. Your preferred time");
     expect(confirmation("Coding Fundamentals (CRS-001)")).toContain(
-      "a free APTCODER class for Asha (Coding Fundamentals). Our team",
+      "a free APTCODER class for Asha (Coding Fundamentals). Your preferred time",
     );
     expect(confirmation("Coding Fundamentals (CRS-001)", "hi")).toContain(
       "मुफ़्त क्लास (Coding Fundamentals) का अनुरोध",
     );
     for (const course of catalogueCourses) {
       const html = confirmation(freeClassCourseLabel(course)).replaceAll("&amp;", "&");
-      expect(html).toContain(`for Asha (${course.title}). Our team`);
+      expect(html).toContain(`for Asha (${course.title}). Your preferred time`);
     }
+  });
+
+  it("repeats the date and time in the confirmation, and copes with the older choices", () => {
+    const script = startScript();
+    const confirmation = (preferredTime: string, lang?: string) => {
+      script.post("free_class", { ...samples.free_class, preferredTime }, lang);
+      return script.mails.at(-1)!.htmlBody;
+    };
+    const slot = formatFreeClassSlot("2026-12-26", "6:30 PM");
+    expect(confirmation(slot)).toContain(
+      "Your preferred time is Sat, 26 December 2026, 6:30 PM (IST). Our team will contact you",
+    );
+    expect(confirmation(slot, "hi")).toContain(
+      "आपका पसंदीदा समय: Sat, 26 December 2026, 6:30 PM (IST)।",
+    );
+    // The website that is live until the next push still sends these.
+    for (const old of ["Any time", "Weekday evenings", "Weekends"])
+      expect(confirmation(old)).toContain("for Asha. Our team will contact you");
+  });
+
+  it("works right after publishing, without running “Set up tabs”", () => {
+    const script = startScript({
+      Settings: [
+        ["Setting", "Value", "Notes"],
+        ["Sender name", "APTCODER", ""],
+        ["Send customer confirmations", "Yes", ""],
+        ["Confirmation BCC", "", ""],
+        ["Team emails: Contact", "", ""],
+      ],
+    });
+    expect(script.post("course_registration", samples.course_registration)).toEqual({ ok: true });
+    const row = script.lastRow("Course Registration");
+    expect(row).toMatchObject({ Course: "Coding Fundamentals", Grade: "Grade 5" });
+    expect(row["Team Email"]).toBe("Sent");
+    expect(script.mails[0]!.to).toBe("hello@aptcoder.com");
+    // Settings left empty on purpose stay off.
+    expect(row["Confirmation Email"]).toBe("Sent");
+    script.post("contact", samples.contact);
+    expect(script.lastRow("Contact")["Team Email"]).toBe("Not set");
   });
 
   it("“Set up tabs” adds the new tab and setting to an existing Sheet and keeps the rest", () => {
@@ -202,17 +243,23 @@ describe("the Google Sheet script", () => {
       ["Submitted At", "Full Name"],
       ["yesterday", "Ravi"],
     ];
+    const freeClass = [["Submitted At", "Student's Name", "Class/Grade", "Parent/Guardian Name"]];
     const settings = [
       ["Setting", "Value", "Notes"],
       ["Sender name", "APTCODER", ""],
       ["Team emails: Contact", "sales@example.com", ""],
     ];
-    const script = startScript({ Settings: settings, Contact: contact });
+    const script = startScript({ Settings: settings, Contact: contact, "Free Class": freeClass });
     script.setUpTabs();
     const values = Object.fromEntries(script.tabs.get("Settings")!.map(([key, v]) => [key, v]));
     expect(values["Team emails: Contact"]).toBe("sales@example.com");
     expect(values["Team emails: Course Registration"]).toBe("hello@aptcoder.com");
     expect(script.tabs.get("Contact")).toHaveLength(2);
+    expect(script.tabs.get("Free Class")![0]!.slice(1, 4)).toEqual([
+      "Student's Name",
+      "Grade",
+      "Parent/Guardian Name",
+    ]);
     expect(script.tabs.get("Course Registration")![0]!.slice(1, 7)).toEqual([
       "Course",
       "Course ID",
