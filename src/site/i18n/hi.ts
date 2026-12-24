@@ -78,14 +78,19 @@ export const hi: Record<string, string> = {
   "Try again": "फिर से कोशिश करें",
 
   // Tab titles
-  "APTCODER | Home": "APTCODER | होम",
+  "APTCODER | AI, Robotics & Programming Classes for Kids":
+    "APTCODER | बच्चों के लिए AI, रोबोटिक्स और प्रोग्रामिंग क्लास",
   "APTCODER | About Us": "APTCODER | हमारे बारे में",
-  "APTCODER | Courses": "APTCODER | कोर्स",
-  "APTCODER | For Schools": "APTCODER | स्कूलों के लिए",
+  "APTCODER | AI, Robotics & Coding Courses for Grades 1–12":
+    "APTCODER | ग्रेड 1–12 के लिए AI, रोबोटिक्स और कोडिंग कोर्स",
+  "APTCODER | AI, Robotics & Coding Programs for Schools":
+    "APTCODER | स्कूलों के लिए AI, रोबोटिक्स और कोडिंग कार्यक्रम",
   "APTCODER | Contact Us": "APTCODER | संपर्क करें",
   "APTCODER | Careers": "APTCODER | करियर",
-  "APTCODER | Vernatics Robotics": "APTCODER | Vernatics रोबोटिक्स",
-  "APTCODER | C-NAT Coding Olympiad": "APTCODER | C-NAT कोडिंग ओलंपियाड",
+  "APTCODER | Vernatics Robotics Classes for Kids":
+    "APTCODER | बच्चों के लिए Vernatics रोबोटिक्स क्लास",
+  "APTCODER | C-NAT Coding Olympiad for School Students":
+    "APTCODER | स्कूली छात्रों के लिए C-NAT कोडिंग ओलंपियाड",
 
   // ── Homepage ──────────────────────────────────────────────────────────────────────────────
   "CHILDREN · TECHNOLOGY · BRIGHTER TOMORROWS": "बच्चे · तकनीक · उज्ज्वल भविष्य",

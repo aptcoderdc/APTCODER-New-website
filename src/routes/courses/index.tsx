@@ -20,7 +20,7 @@ export const Route = createFileRoute("/courses/")({
   head: () =>
     pageHead({
       path: "/courses",
-      title: "APTCODER | Courses",
+      title: "APTCODER | AI, Robotics & Coding Courses for Grades 1–12",
       description:
         "Browse APTCODER courses in coding, AI, robotics and app development. Filter by subject, grade, language and learning model, then book a free trial class.",
       jsonLd: [

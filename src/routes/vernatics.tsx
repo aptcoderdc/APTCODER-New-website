@@ -4,7 +4,7 @@ import VernaticsPage from "@/site/pages/VernaticsPage";
 
 import { useSiteNavigate } from "@/site/useSiteNavigate";
 
-const TITLE = "APTCODER | Vernatics Robotics";
+const TITLE = "APTCODER | Vernatics Robotics Classes for Kids";
 const DESCRIPTION =
   "Vernatics by APTCODER teaches children coding with a real robot: make it move, explore sensors and light up its LED matrix as their code comes to life.";
 

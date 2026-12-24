@@ -4,7 +4,7 @@ import SchoolPage from "@/site/pages/SchoolPage";
 
 import { useSiteNavigate } from "@/site/useSiteNavigate";
 
-const TITLE = "APTCODER | For Schools";
+const TITLE = "APTCODER | AI, Robotics & Coding Programs for Schools";
 const DESCRIPTION =
   "Partner with APTCODER to bring hands-on coding, AI and robotics education to your school, with a custom plan, teacher training and progress tracking.";
 

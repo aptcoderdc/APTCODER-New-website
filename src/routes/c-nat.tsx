@@ -4,7 +4,7 @@ import CnatPage from "@/site/pages/CnatPage";
 
 import { useSiteNavigate } from "@/site/useSiteNavigate";
 
-const TITLE = "APTCODER | C-NAT Coding Olympiad";
+const TITLE = "APTCODER | C-NAT Coding Olympiad for School Students";
 const DESCRIPTION =
   "C-NAT is India’s Coding Olympiad by APTCODER: choose your track, take the challenge and earn recognition. Think. Code. Compete. Get Recognised.";
 

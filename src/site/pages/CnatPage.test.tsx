@@ -9,7 +9,7 @@ describe("C-NAT page", () => {
   it("lives at /c-nat with its own tab title", () => {
     expect(pagePaths.cnat).toBe("/c-nat");
     expect(readFileSync(resolve(__dirname, "../../routes/c-nat.tsx"), "utf8")).toContain(
-      "APTCODER | C-NAT Coding Olympiad",
+      "APTCODER | C-NAT Coding Olympiad for School Students",
     );
   });
 

@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       // Browser toolbar colour on phones (APTCODER orange).
       { name: "theme-color", content: site.themeColor },
-      // Fallback tab title; every page sets its own ("APTCODER | Home", "APTCODER | About Us"…).
+      // Fallback tab title; every page sets its own ("APTCODER | About Us"…).
       { title: "APTCODER" },
     ],
     links: [

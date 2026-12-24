@@ -251,3 +251,7 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] Verification: 40 files / 318 tests passed (two tests timed out once under heavy load, passed on rerun); catalogue tests 20 passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; built site tried in the browser at 1280px and 375px.
 - Known, not changed: React hydration message (#418) on the 404 page only, already on the live site; the page shows correctly.
 - [ ] OWNER: www certificate; remove the unused `newweb` DNS record; submit the sitemap in Search Console after pushing.
+
+## Phase 23: Page titles that say what we offer (2026-12-24)
+- [x] APTCODER stays first (owner's request): home "AI, Robotics & Programming Classes for Kids", courses "AI, Robotics & Coding Courses for Grades 1–12", schools "AI, Robotics & Coding Programs for Schools", Vernatics "Vernatics Robotics Classes for Kids", C-NAT "C-NAT Coding Olympiad for School Students" (all under 60 characters), with Hindi versions in `i18n/hi.ts`. About, Contact, Careers and legal pages unchanged.
+- [x] Verification: 40 files / 318 tests passed; `tsc --noEmit` clean; lint totals as before (27 + 10); `build:pages` succeeded and the built titles checked. After that only line breaks changed in `hi.ts` (translation tests rerun).

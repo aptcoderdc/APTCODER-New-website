@@ -18,12 +18,12 @@ describe("logo", () => {
 
 describe("browser tab titles", () => {
   it.each([
-    ["routes/index.tsx", "APTCODER | Home"],
+    ["routes/index.tsx", "APTCODER | AI, Robotics & Programming Classes for Kids"],
     ["routes/about.tsx", "APTCODER | About Us"],
-    ["routes/courses/index.tsx", "APTCODER | Courses"],
-    ["routes/school.tsx", "APTCODER | For Schools"],
+    ["routes/courses/index.tsx", "APTCODER | AI, Robotics & Coding Courses for Grades 1–12"],
+    ["routes/school.tsx", "APTCODER | AI, Robotics & Coding Programs for Schools"],
     ["routes/contact.tsx", "APTCODER | Contact Us"],
-    ["routes/vernatics.tsx", "APTCODER | Vernatics Robotics"],
+    ["routes/vernatics.tsx", "APTCODER | Vernatics Robotics Classes for Kids"],
   ])("%s uses “%s”", (file, title) => {
     expect(src(file)).toContain(`"${title}"`);
   });
