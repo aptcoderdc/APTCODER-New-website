@@ -32,7 +32,6 @@ describe("footer links", () => {
     ["Our Offerings", "C-NAT Olympiad", "cnat", undefined],
     ["Our Offerings", "School Partnership", "school", undefined],
     ["Company", "About Us", "about", undefined],
-    ["Company", "Our Team", "about", sectionIds.meetOurTeam],
     ["Company", "Partner With Us", "contact", sectionIds.contactForm],
     ["Company", "Contact Us", "contact", undefined],
   ] as const)("%s → %s goes to %s %s", (col, label, page, section) => {
@@ -185,11 +184,9 @@ describe("header links", () => {
 });
 
 describe("section targets and page buttons", () => {
-  it("About has the Meet Our Team section and Contact has the contact form", () => {
+  it("About has no team section and Contact has the contact form", () => {
     const { container, unmount } = withProviders(<AboutPage navigate={vi.fn()} />);
-    expect(container.querySelector(`#${sectionIds.meetOurTeam}`)).toHaveTextContent(
-      "Meet Our Team",
-    );
+    expect(container).not.toHaveTextContent("Meet Our Team");
     unmount();
     const contact = withProviders(<ContactPage navigate={vi.fn()} />);
     expect(contact.container.querySelector(`#${sectionIds.contactForm}`)).toHaveTextContent(

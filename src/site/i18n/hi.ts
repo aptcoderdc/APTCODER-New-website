@@ -49,7 +49,6 @@ export const hi: Record<string, string> = {
   "School Partnership": "स्कूल साझेदारी",
   "Codely Platform": "Codely प्लेटफ़ॉर्म",
   "About Us": "हमारे बारे में",
-  "Our Team": "हमारी टीम",
   "Partner With Us": "हमारे साथ साझेदारी करें",
   "Privacy Policy": "गोपनीयता नीति",
   "Terms & Conditions": "नियम और शर्तें",
@@ -758,15 +757,6 @@ export const hi: Record<string, string> = {
   "A Bigger Impact": "बड़ा असर",
   "Continuing to scale, reach more schools and enable more children to create with technology.":
     "आगे बढ़ते रहना, और ज़्यादा स्कूलों तक पहुँचना और और ज़्यादा बच्चों को तकनीक से रचने में सक्षम बनाना।",
-  "Meet Our Team": "हमारी टीम से मिलिए",
-  "A passionate team working to make technology education easy, practical and impactful for every child.":
-    "हर बच्चे के लिए तकनीकी शिक्षा को आसान, व्यावहारिक और असरदार बनाने में जुटी एक समर्पित टीम।",
-  "Founder & CEO": "संस्थापक और CEO",
-  "Founding Member & CTO": "संस्थापक सदस्य और CTO",
-  "An alumnus of IIT Bombay and a former EdTech industry professional, Mr. Gaurav Agrawal founded APTCODER with a vision to make coding and technology education accessible to every child.":
-    "IIT बॉम्बे के पूर्व छात्र और EdTech उद्योग के अनुभवी पेशेवर, श्री गौरव अग्रवाल ने कोडिंग और तकनीकी शिक्षा को हर बच्चे तक पहुँचाने के विज़न के साथ APTCODER की स्थापना की।",
-  "An alumnus of IIT Bombay, Ashish Bhatt leads the technical vision and development at APTCODER, helping build engaging and scalable technology-driven learning solutions.":
-    "IIT बॉम्बे के पूर्व छात्र आशीष भट्ट APTCODER में तकनीकी विज़न और डेवलपमेंट का नेतृत्व करते हैं, और दिलचस्प व बड़े स्तर पर चलने वाले तकनीक-आधारित लर्निंग समाधान बनाने में मदद करते हैं।",
   "JOIN OUR MISSION": "हमारे मिशन से जुड़ें",
   "Let's Create Brighter": "आइए मिलकर उज्ज्वल",
   "Futures Together.": "भविष्य बनाएँ।",
@@ -1215,7 +1205,6 @@ export const hiPatterns: [RegExp, (...groups: string[]) => string][] = [
     (p) =>
       `ऑनलाइन पंजीकरण अभी शुरू नहीं हुआ है, इसलिए आपकी जानकारी नहीं भेजी गई। कृपया हमें WhatsApp पर संदेश भेजें या ${p} पर कॉल करें, हम आपको KCC में जोड़ देंगे।`,
   ],
-  [/^Portrait of (.+)$/, (n) => `${n} का चित्र`],
   [/^(.+) logo$/, (n) => `${n} लोगो`],
   [/^View course: (.+)$/, (t) => `कोर्स देखें: ${t}`],
   [/^We will contact you at (.+) or on (.+)\.$/, (e, p) => `हम आपसे ${e} या ${p} पर संपर्क करेंगे।`],

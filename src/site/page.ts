@@ -39,13 +39,12 @@ export const pagePaths: Record<
 
 /**
  * Site navigation: go to a page, optionally to a section on it by its element id
- * (e.g. navigate("about", "meet-our-team") → /about#meet-our-team).
+ * (e.g. navigate("contact", "contact-form") → /contact/#contact-form).
  */
 export type SiteNavigate = (page: Page, section?: string) => void;
 
 /** Section anchors that links point to; the matching elements carry these ids. */
 export const sectionIds = {
-  meetOurTeam: "meet-our-team",
   contactForm: "contact-form",
   courseSearch: "course-search",
   openPositions: "open-positions",

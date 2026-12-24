@@ -3,7 +3,7 @@ import { useLocation } from "@tanstack/react-router";
 
 /**
  * Makes "#section" links dependable: whenever the URL's hash changes (a link from another page,
- * opening /about#meet-our-team directly, or refreshing), scroll that element into view once it
+ * opening /contact/#contact-form directly, or refreshing), scroll that element into view once it
  * exists, below the sticky header (targets use a scroll-margin). A search box target is focused.
  */
 export default function SectionScroller() {

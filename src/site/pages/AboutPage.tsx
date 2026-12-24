@@ -1,7 +1,6 @@
 import type { Page } from "../page";
 import { useLanguage } from "../components/LanguageContext";
 import { partners } from "../data/partners";
-import { team } from "../data/team";
 import { useFreeClass } from "../components/freeClass/FreeClassContext";
 import SocialLinks from "../components/SocialLinks";
 import StatGrid, { type Stat } from "../components/StatGrid";
@@ -272,60 +271,8 @@ export default function AboutPage({ navigate }: Props) {
         </div>
       </section>
 
-      {/* Team */}
-      <section
-        id="meet-our-team"
-        className="scroll-mt-16 py-14 sm:py-20 bg-white"
-        aria-labelledby="team-heading"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <h2 id="team-heading" className="text-3xl font-black text-gray-900 mb-2">
-              Meet Our Team
-            </h2>
-            <p className="text-gray-500">
-              A passionate team working to make technology education easy, practical and impactful
-              for every child.
-            </p>
-          </div>
-
-          {/* Two leaders: equal cards, centred, never stretched across the full width. */}
-          <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
-            {team.map((member) => (
-              <li
-                key={member.id}
-                className="flex flex-col items-center rounded-3xl border border-gray-100 bg-white px-6 pb-8 pt-8 text-center shadow-[0_2px_14px_-6px_rgba(17,24,39,0.18)] sm:px-8 max-sm:flex-row max-sm:items-start max-sm:gap-4 max-sm:p-5 max-sm:text-left"
-                data-team-id={member.id}
-              >
-                {/* Phones: a small photo beside the name and bio. */}
-                <div className="mb-6 shrink-0 rounded-full bg-[#FFF5F2] p-2.5 ring-1 ring-[#FBD9CE] max-sm:mb-0 max-sm:p-1">
-                  <img
-                    src={member.photo}
-                    alt={`Portrait of ${member.name}`}
-                    width={560}
-                    height={560}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-20 w-20 rounded-full object-cover sm:h-48 sm:w-48"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-black text-gray-900 mb-1 max-sm:text-lg">
-                    {member.name}
-                  </h3>
-                  <p className="text-sm font-bold text-[#E8401C] mb-4 max-sm:mb-2">{member.role}</p>
-                  <p className="max-w-sm text-sm leading-relaxed text-gray-500">
-                    {member.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="py-12 sm:py-16 bg-[#FFF5F2]">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div>
