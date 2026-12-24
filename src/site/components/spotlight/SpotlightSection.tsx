@@ -21,6 +21,8 @@ function Thumbnail({ entry }: { entry: NewsEntry }) {
       <img
         src={entry.thumbnail}
         alt={entry.thumbnailAlt}
+        width={720}
+        height={405}
         loading="lazy"
         decoding="async"
         draggable={false}

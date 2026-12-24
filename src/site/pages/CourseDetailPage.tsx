@@ -95,7 +95,7 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
         <nav aria-label="Breadcrumb" className="text-sm text-gray-600">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-0 max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center lg:gap-2">
             <li>
-              <Link to="/courses" className="hover:text-[#E8401C]">
+              <Link to="/courses/" className="hover:text-[#E8401C]">
                 Courses
               </Link>
             </li>
@@ -104,7 +104,7 @@ export default function CourseDetailPage({ course }: { course: CourseRecord }) {
               <>
                 <li>
                   <Link
-                    to="/courses"
+                    to="/courses/"
                     search={{ subject: course.subject }}
                     className="hover:text-[#E8401C]"
                   >

@@ -16,11 +16,11 @@ export default function CourseSubjectLink({
   children: ReactNode;
 }) {
   return subjects.length === 0 ? (
-    <Link to="/courses" className={className}>
+    <Link to="/courses/" className={className}>
       {children}
     </Link>
   ) : (
-    <Link to="/courses" search={{ subject: subjects.join(",") }} className={className}>
+    <Link to="/courses/" search={{ subject: subjects.join(",") }} className={className}>
       {children}
     </Link>
   );

@@ -240,3 +240,14 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] Google shows the site name as "aptcoder". The site already gives "APTCODER" in the WebSite data, og:site_name and title; the inner pages' WebSite data now names it too (`src/site/seo.ts`). The lowercase domain is deliberately not added as an `alternateName`: Google could show that instead.
 - [x] Verification: `npm test` (two halves) 40 files / 315 tests passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded and the built pages checked.
 - [ ] OWNER: after pushing, request indexing of https://aptcoder.com/ in Search Console (URL Inspection). Google decides the site name; it can take days to weeks.
+
+## Phase 22: Technical SEO audit and fixes (2026-12-24)
+- [x] Audited all built pages and the live site (status codes, redirects, titles, descriptions, canonicals, robots, sitemap, structured data, headings, images, internal links).
+- [x] Course pages opened to search engines at the owner's request: all 116 indexed and in `sitemap.xml` (10 → 126 pages). `src/site/data/courseIndexing.json` decides; `offeringApproved` is unchanged.
+- [x] Previous website's addresses still listed by search engines (about, contact, privacy, terms, four course pages) returned 404; now forwarded: `src/site/data/oldPages.json`, `scripts/write-seo-files.mjs`.
+- [x] Internal links go straight to the final address with "/" (were ~1,800 links through a redirect): `src/router.tsx`, `src/site/page.ts`, `useSiteNavigate.ts`.
+- [x] `/courses/` holds a link to every course (70 could not be reached by a crawler; the cards behind "Load more" are now in the page, hidden until used) and an ItemList. Course data gained price and level; long titles drop the brand, two very short descriptions are extended.
+- [x] 404 page: own title, noindex, no home-page canonical. About timeline headings h4 → h3. News picture sizes. Sitemap without a false "last modified". 12 MB source TIFF no longer published.
+- [x] Verification: 40 files / 318 tests passed (two tests timed out once under heavy load, passed on rerun); catalogue tests 20 passed; `tsc --noEmit` clean; lint totals as before; `build:pages` succeeded; built site tried in the browser at 1280px and 375px.
+- Known, not changed: React hydration message (#418) on the 404 page only, already on the live site; the page shows correctly.
+- [ ] OWNER: www certificate; remove the unused `newweb` DNS record; submit the sitemap in Search Console after pushing.

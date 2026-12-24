@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { pagePaths } from "@/site/page";
+import { pageHref, pagePaths } from "@/site/page";
 import { privacyPolicy } from "@/site/data/legal/privacyPolicy";
 import { termsAndConditions } from "@/site/data/legal/termsAndConditions";
 import { LEGAL_LAST_UPDATED } from "@/site/data/legal/types";
@@ -178,7 +178,7 @@ describe("routes and footer", () => {
       ["Terms & Conditions", "terms"],
     ] as const) {
       const link = company.getByRole("link", { name });
-      expect(link).toHaveAttribute("href", pagePaths[page]);
+      expect(link).toHaveAttribute("href", pageHref(page));
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }

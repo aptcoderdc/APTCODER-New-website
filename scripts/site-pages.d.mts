@@ -6,4 +6,6 @@ export type SitePage = {
 };
 
 export function sitePages(): SitePage[];
+/** [old address, new page path] pairs. */
+export function oldPages(): [string, string][];
 export function siteUrl(): string;

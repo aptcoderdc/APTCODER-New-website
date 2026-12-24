@@ -55,6 +55,8 @@ jobs:
         run: |
           # Original thumbnail artwork is not used by the site (it uses course-thumbnails/).
           rm -rf "dist/client/Thumbnail Samples"
+          # Source artwork of the Microsoft logo (12 MB); the site shows the small web version.
+          rm -f dist/client/images/organisations/microsoft.tiff
           # Serve folders that start with "_" as-is (no Jekyll processing).
           touch dist/client/.nojekyll
 

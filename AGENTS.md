@@ -31,8 +31,11 @@ something here conflicts with a new request.
 - `npm run build:pages` also runs `scripts/write-seo-files.mjs`, which writes sitemap.xml and
   robots.txt into the build from the page list in `scripts/site-pages.mjs` (also used for the
   pre-render). Pages marked noindex stay out of the sitemap.
-- Course pages are `noindex` until a course has `offeringApproved: true` (the workbook has no
-  approval column yet, so all of them are noindex for now).
+- Course pages are indexed (owner's decision, 24 Dec 2026). `src/site/data/courseIndexing.json`
+  decides, for the robots tag and the sitemap together; list a route slug in `notIndexed` to keep
+  one course out.
+- `src/site/data/oldPages.json` forwards addresses of the previous website that search engines
+  still list. Links and canonicals end in "/" (`trailingSlash: "always"`, `pageHref`).
 - Header and menu items are real links (`PageLink`), so search engines can follow them.
 
 ## Course catalogue

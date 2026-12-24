@@ -28,7 +28,7 @@ const SPA_SHELL_PATH = "/?spa-shell";
 
 /** Every page of the site (scripts/site-pages.mjs), so the pre-render does not depend on links. */
 function staticPages(): { path: string }[] {
-  return sitePages().map(({ path }) => ({ path }));
+  return sitePages().map(({ path }) => ({ path: path.replace(/\/?$/, "/") }));
 }
 
 export default defineConfig({

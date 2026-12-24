@@ -23,27 +23,31 @@ const MAIN_PAGES = [
 
 /**
  * Every page of the site. `indexable` is false for pages that tell search engines not to index
- * them (courses not yet approved for the website, see offeringApproved), which therefore stay out
- * of the sitemap.
+ * them, which therefore stay out of the sitemap. For courses, src/site/data/courseIndexing.json
+ * decides (the course pages' robots tag follows the same file).
  */
 export function sitePages() {
-  const catalogue = JSON.parse(read("src/site/data/courseCatalogue.generated.json"));
-  const courses = catalogue.courses.map((course) => ({
-    path: `/courses/${course.routeSlug}`,
-    indexable: course.offeringApproved === true,
+  const { indexCourses, notIndexed } = JSON.parse(read("src/site/data/courseIndexing.json"));
+  const course = (slug, approved) => ({
+    path: `/courses/${slug}`,
+    indexable: !notIndexed.includes(slug) && (indexCourses || approved),
     changefreq: "monthly",
     priority: 0.7,
-  }));
+  });
+  const catalogue = JSON.parse(read("src/site/data/courseCatalogue.generated.json"));
+  const courses = catalogue.courses.map((c) => course(c.routeSlug, c.offeringApproved === true));
   // The hand-added Vernatics courses (Robo Star, Orbit, Galaxy) are not in the generated file.
   const vernatics = read("src/site/data/vernaticsCourses.ts");
   const vernaticsApproved = /offeringApproved:\s*true/.test(vernatics);
-  const handAdded = [...vernatics.matchAll(/slug: "([a-z0-9-]+)"/g)].map((match) => ({
-    path: `/courses/${match[1]}`,
-    indexable: vernaticsApproved,
-    changefreq: "monthly",
-    priority: 0.7,
-  }));
+  const handAdded = [...vernatics.matchAll(/slug: "([a-z0-9-]+)"/g)].map((match) =>
+    course(match[1], vernaticsApproved),
+  );
   return [...MAIN_PAGES.map((page) => ({ ...page, indexable: true })), ...courses, ...handAdded];
+}
+
+/** Addresses of the previous website that search engines still list, and their new pages. */
+export function oldPages() {
+  return Object.entries(JSON.parse(read("src/site/data/oldPages.json")));
 }
 
 /** The site's public address (src/site/data/site.json), without a trailing slash. */

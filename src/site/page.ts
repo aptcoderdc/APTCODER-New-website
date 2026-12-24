@@ -51,6 +51,9 @@ export const sectionIds = {
   openPositions: "open-positions",
 } as const;
 
-/** URL for a page (including the site base path), optionally with a section anchor. */
+/**
+ * URL for a page (including the site base path), optionally with a section anchor. It ends in "/",
+ * the address GitHub Pages serves, so links do not go through a redirect.
+ */
 export const pageHref = (page: Page, section?: string) =>
-  assetUrl(section ? `${pagePaths[page]}#${section}` : pagePaths[page]);
+  assetUrl(`${pagePaths[page].replace(/\/?$/, "/")}${section ? `#${section}` : ""}`);

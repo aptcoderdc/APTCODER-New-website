@@ -344,7 +344,7 @@ export default function CoursesPage({ filters, onFiltersChange }: Props) {
         <div className="relative mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 sm:py-4 lg:px-8">
           {/* All Courses resets the catalogue: no subjects, search or sidebar filters. */}
           <Link
-            to="/courses"
+            to="/courses/"
             search={{}}
             aria-current={selectedSubjects.length === 0 ? "page" : undefined}
             className={`min-h-11 shrink-0 rounded-full px-5 py-3 text-sm font-bold transition-colors ${selectedSubjects.length === 0 ? "bg-[#E8401C] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
@@ -356,7 +356,7 @@ export default function CoursesPage({ filters, onFiltersChange }: Props) {
             return (
               <Link
                 key={item}
-                to="/courses"
+                to="/courses/"
                 search={serializeCatalogueSearch({ ...filters, subjects: toggleSubject(item) })}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-3 text-sm font-bold transition-colors ${selected ? "bg-[#E8401C] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
                 data-subject={item}
@@ -481,8 +481,12 @@ export default function CoursesPage({ filters, onFiltersChange }: Props) {
                 {/* Two cards per row up to 1280px (next to the filter sidebar), so both card buttons fit
                     on one line; three from 1280px. */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {results.slice(0, visibleCount).map((course) => (
-                    <CourseCard key={course.id} course={course} />
+                  {/* The cards "Load more" reveals are already in the page (hidden), so search
+                      engines find a link to every course. Their pictures load once shown. */}
+                  {results.map((course, i) => (
+                    <div key={course.id} className={i < visibleCount ? "contents" : "hidden"}>
+                      <CourseCard course={course} />
+                    </div>
                   ))}
                 </div>
                 {results.length > visibleCount && (

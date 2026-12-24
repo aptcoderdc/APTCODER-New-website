@@ -10,6 +10,9 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // GitHub Pages serves every page at an address ending in "/"; links go there directly instead
+    // of through a redirect.
+    trailingSlash: "always",
   });
 
   return router;

@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import CoursesPage from "@/site/pages/CoursesPage";
-import { pageHead } from "@/site/seo";
-import { emptyCatalogueFilters } from "@/site/data/courseCatalogue";
+import { absoluteUrl, pageHead } from "@/site/seo";
+import { catalogueCourses, emptyCatalogueFilters } from "@/site/data/courseCatalogue";
 import { useHydrated } from "@/site/useHydrated";
 import {
   parseCatalogueSearch,
@@ -23,6 +23,17 @@ export const Route = createFileRoute("/courses/")({
       title: "APTCODER | Courses",
       description:
         "Browse APTCODER courses in coding, AI, robotics and app development. Filter by subject, grade, language and learning model, then book a free trial class.",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: catalogueCourses.map((course, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: absoluteUrl(`/courses/${course.routeSlug}`),
+          })),
+        },
+      ],
     }),
   component: CoursesCatalogueRoute,
 });

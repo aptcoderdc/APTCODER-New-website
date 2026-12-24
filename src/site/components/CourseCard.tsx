@@ -92,7 +92,7 @@ export default function CourseCard({ course }: { course: CourseRecord }) {
           data-translate="no"
         >
           <Link
-            to="/courses/$slug"
+            to="/courses/$slug/"
             params={{ slug: course.routeSlug }}
             aria-label={`View course: ${course.title}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"

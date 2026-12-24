@@ -262,7 +262,7 @@ export default function AboutPage({ navigate }: Props) {
                     {j.year.replace("+", "")}
                   </div>
                   <div className="max-sm:pt-1">
-                    <h4 className="font-bold text-gray-900 text-sm mb-1">{j.title}</h4>
+                    <h3 className="font-bold text-gray-900 text-sm mb-1">{j.title}</h3>
                     <p className="text-xs text-gray-500 leading-relaxed max-sm:text-sm">{j.desc}</p>
                   </div>
                 </div>

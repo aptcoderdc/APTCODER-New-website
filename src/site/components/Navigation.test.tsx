@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { pageHref, pagePaths, sectionIds } from "@/site/page";
+import { pageHref, sectionIds } from "@/site/page";
 import { CODELY_PORTAL_URL, SIGN_IN_URL } from "@/site/data/contact";
 import { LanguageProvider } from "./LanguageContext";
 import { KccJoinProvider } from "./kcc/KccContext";
@@ -53,8 +53,8 @@ describe("footer links", () => {
   it("opens the legal pages and Codely in new tabs", () => {
     withProviders(<Footer navigate={vi.fn()} />);
     for (const [name, href] of [
-      ["Privacy Policy", pagePaths.privacy],
-      ["Terms & Conditions", pagePaths.terms],
+      ["Privacy Policy", pageHref("privacy")],
+      ["Terms & Conditions", pageHref("terms")],
       [/Codely Platform/, CODELY_PORTAL_URL],
       [/Student Login \/ Sign Up/, SIGN_IN_URL],
     ] as const) {

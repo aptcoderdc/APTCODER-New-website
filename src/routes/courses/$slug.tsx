@@ -6,6 +6,7 @@ import {
   getCatalogueCourseByRouteSlug,
   type CourseRecord,
 } from "@/site/data/courseCatalogue";
+import { isCourseIndexed } from "@/site/data/courseIndexing";
 import { breadcrumbJsonLd, pageHead, SITE_NAME, SITE_URL } from "@/site/seo";
 
 export const Route = createFileRoute("/courses/$slug")({
@@ -45,9 +46,10 @@ export function courseHead(course: CourseRecord) {
   const qualifiers = [grades, ...(twins.length ? [shown(course.language), model] : [])].filter(
     Boolean,
   );
-  const title =
-    course.seoTitle ||
-    `${course.title}${qualifiers.length ? ` (${qualifiers.join(", ")})` : ""} — ${SITE_NAME}`;
+  const name = `${course.title}${qualifiers.length ? ` (${qualifiers.join(", ")})` : ""}`;
+  const branded = `${name} — ${SITE_NAME}`;
+  // Google shows about 60–65 characters (and the site name above them): the brand gives way first.
+  const title = course.seoTitle || (branded.length <= 65 ? branded : name);
   const facts = [
     grades,
     shown(course.ageGroup),
@@ -56,7 +58,12 @@ export function courseHead(course: CourseRecord) {
   ].filter(Boolean);
   const description =
     course.seoDescription ||
-    course.shortDescription ||
+    (course.shortDescription && course.shortDescription.length >= 70
+      ? course.shortDescription
+      : undefined) ||
+    (course.shortDescription
+      ? `${course.shortDescription} ${facts.length ? `${facts.join(", ")}. ` : ""}Book a free class with ${SITE_NAME}.`
+      : undefined) ||
     `${course.title}: ${subject ? `a ${subject} ` : "a "}${
       course.programType?.toLocaleLowerCase() ?? "course"
     } from ${SITE_NAME}${facts.length ? ` (${facts.join(", ")})` : ""}. Book a free class to get started.`;
@@ -65,8 +72,7 @@ export function courseHead(course: CourseRecord) {
     path,
     title,
     description,
-    // Courses are indexed only once approved for the website (offeringApproved).
-    noindex: !course.offeringApproved,
+    noindex: !isCourseIndexed(course),
     image: course.thumbnailUrl
       ? { url: course.thumbnailUrl, width: 1280, height: 720, alt: course.title }
       : undefined,
@@ -79,6 +85,19 @@ export function courseHead(course: CourseRecord) {
         url: `${SITE_URL}${path}/`,
         ...(subject ? { about: subject } : {}),
         ...(shown(course.language) ? { inLanguage: shown(course.language) } : {}),
+        ...(course.level && shown(course.level) ? { educationalLevel: course.level } : {}),
+        // The same price as on the page.
+        ...(course.priceAmount
+          ? {
+              offers: {
+                "@type": "Offer",
+                category: "Paid",
+                price: course.priceAmount,
+                priceCurrency: "INR",
+                url: `${SITE_URL}${path}/`,
+              },
+            }
+          : {}),
         ...(course.thumbnailUrl ? { image: `${SITE_URL}${course.thumbnailUrl}` } : {}),
         provider: { "@type": "Organization", name: SITE_NAME, sameAs: `${SITE_URL}/` },
       },

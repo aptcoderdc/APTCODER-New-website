@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { absoluteUrl, organizationJsonLd, pageHead, SITE_URL } from "./seo";
 import { catalogueCourses } from "./data/courseCatalogue";
+import { isCourseIndexed } from "./data/courseIndexing";
 import { courseHead } from "@/routes/courses/$slug";
-import { sitePages } from "../../scripts/site-pages.mjs";
+import { oldPages, sitePages } from "../../scripts/site-pages.mjs";
 
 const metaContent = (head: ReturnType<typeof pageHead>, key: string) =>
   (head.meta as Record<string, string>[]).find((m) => m["name"] === key || m["property"] === key)?.[
@@ -67,6 +68,25 @@ describe("course page head tags", () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
+  it("keeps titles and descriptions a useful length, and lets every course be indexed", () => {
+    for (const course of catalogueCourses) {
+      const head = courseHead(course);
+      const title = metaContent(head, "og:title")!;
+      // A long title leaves the brand out (Google shows the site name separately).
+      if (title.length > 65) expect(title, course.id).not.toContain("APTCODER");
+      const description = metaContent(head, "description")!;
+      expect(description.length, course.id).toBeGreaterThanOrEqual(70);
+      expect(description.length, course.id).toBeLessThanOrEqual(160);
+      expect(metaContent(head, "robots"), course.id).toMatch(/^index, follow/);
+    }
+  });
+
+  it("gives the page's own price in the structured data", () => {
+    const course = catalogueCourses.find((c) => c.id === "CRS-001")!;
+    const data = JSON.parse(courseHead(course).scripts[0]!.children);
+    expect(data.offers).toMatchObject({ price: course.priceAmount, priceCurrency: "INR" });
+  });
+
   it("includes Course and breadcrumb structured data", () => {
     const head = courseHead(catalogueCourses[0]!);
     const types = head.scripts.map((script) => JSON.parse(script.children)["@type"]);
@@ -75,15 +95,23 @@ describe("course page head tags", () => {
 });
 
 describe("site page list (pre-render and sitemap)", () => {
-  it("lists every course page once and keeps unapproved courses out of the sitemap", () => {
+  it("lists every course page once and lists in the sitemap exactly the courses that may be indexed", () => {
     const pages = sitePages();
     const paths = pages.map((page) => page.path);
     expect(new Set(paths).size).toBe(paths.length);
     for (const course of catalogueCourses) {
       const page = pages.find((p) => p.path === `/courses/${course.routeSlug}`);
       expect(page, course.routeSlug).toBeDefined();
-      expect(page!.indexable).toBe(course.offeringApproved);
+      expect(page!.indexable).toBe(isCourseIndexed(course));
     }
     expect(pages.filter((page) => page.indexable).map((page) => page.path)).toContain("/");
+  });
+
+  it("forwards the old website's addresses to pages that exist, never over a current page", () => {
+    const paths = sitePages().map((page) => page.path);
+    for (const [from, to] of oldPages()) {
+      expect(paths, from).toContain(to);
+      expect(paths, from).not.toContain(from);
+    }
   });
 });

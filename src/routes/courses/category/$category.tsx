@@ -9,7 +9,7 @@ import { validateCatalogueSearch } from "@/site/data/catalogueSearch";
 export const Route = createFileRoute("/courses/category/$category")({
   beforeLoad: ({ params, search }) => {
     throw redirect({
-      to: "/courses",
+      to: "/courses/",
       search: validateCatalogueSearch({
         ...(search as Record<string, unknown>),
         category: params.category,

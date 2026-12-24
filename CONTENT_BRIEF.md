@@ -17,8 +17,7 @@
 
 ## 3. SEO & Indexing Targets
 - **Course Detail Indexing (`src/site/seo.ts`, `src/site/data/courseCatalogue.generated.json`, `src/site/data/vernaticsCourses.ts`):**
-  - Currently all courses have `offeringApproved: false`, which forces `noindex, follow` and excludes them from `sitemap.xml`.
-  - Once courses are approved for public search, enable `offeringApproved: true` so `scripts/write-seo-files.mjs` includes them in `sitemap.xml`.
+  - All course pages are indexed and in `sitemap.xml` since 24 Dec 2026. `src/site/data/courseIndexing.json` controls this; `offeringApproved` stays `false` and no longer decides it.
 - **Meta Descriptions (Target: 130–155 characters):**
   - Expand short descriptions on `/` (86 chars), `/courses/` (97), `/school/` (57), `/about/` (76), and `/contact/` (62).
   - Trim `/vernatics/` (176 chars) to 155 characters or fewer to prevent search snippet truncation.

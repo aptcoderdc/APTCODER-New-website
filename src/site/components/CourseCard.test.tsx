@@ -15,7 +15,7 @@ vi.mock("@tanstack/react-router", () => ({
     params?: { slug: string };
     children?: ReactNode;
   }) => (
-    <a href={to === "/courses/$slug" ? `/courses/${params?.slug ?? ""}` : to} {...props}>
+    <a href={to === "/courses/$slug/" ? `/courses/${params?.slug ?? ""}/` : to} {...props}>
       {children}
     </a>
   ),
@@ -56,7 +56,7 @@ describe("CourseCard", () => {
 
     expect(screen.getByRole("link", { name: "View course: Approved test course" })).toHaveAttribute(
       "href",
-      "/courses/approved-test-course",
+      "/courses/approved-test-course/",
     );
     expect(screen.getByRole("img", { name: "Approved test course" })).toBeInTheDocument();
     expect(screen.getByText("Grade 4–6")).toBeInTheDocument();

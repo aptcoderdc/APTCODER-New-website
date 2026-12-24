@@ -29,7 +29,7 @@
 - `src/site/data/contact.ts` — Contact details, Codely portal URL, Sign In / Sign Up URLs
 - `src/site/data/groupBrands.ts` & `src/site/components/legal/LegalPage.tsx` — Brand & legal links
 - `src/site/data/site.json` & `src/site/seo.ts` — Canonical base URL, meta tags, Open Graph, JSON-LD
-- `src/site/data/courseCatalogue.ts` & `src/site/data/vernaticsCourses.ts` — Course catalogue & `offeringApproved` indexing flag
+- `src/site/data/courseCatalogue.ts` & `src/site/data/vernaticsCourses.ts` — Course catalogue (search indexing: `src/site/data/courseIndexing.json`)
 - `src/site/pages/HomePage.tsx` — Hero section, project builder, ecosystem cards, FAQs
 - `src/site/components/spotlight/SpotlightSection.tsx` & `src/site/data/partners.ts` — Partner/organisation logos
 - `scripts/write-seo-files.mjs` & `scripts/site-pages.mjs` — Prerendered routes, `sitemap.xml`, `robots.txt`
