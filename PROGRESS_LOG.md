@@ -257,6 +257,6 @@ Track every implementation step incrementally. Update status (`[ ]` -> `[x]`) an
 - [x] Verification: 40 files / 318 tests passed; `tsc --noEmit` clean; lint totals as before (27 + 10); `build:pages` succeeded and the built titles checked. After that only line breaks changed in `hi.ts` (translation tests rerun).
 
 ## Phase 24: "Meet Our Team" removed (2026-12-24)
-- [x] Removed at the owner's request: the About section, the footer link "Our Team", `src/site/data/team.ts`, its test and Hindi texts. The closing About section is now white, so it stands apart from "Our Journey" above it. The portraits in `public/images/team` are kept (no page uses them) until the owner decides.
+- [x] Removed at the owner's request: the About section, the footer link "Our Team", `src/site/data/team.ts`, its test and Hindi texts. The closing About section is now white, so it stands apart from "Our Journey" above it. The portraits in `public/images/team` and `scripts/build-team-photos.py` were then deleted too, with the owner's OK.
 - [x] Google's lowercase "aptcoder" rechecked on the live site: title, og:site_name, WebSite and organisation data and manifest all say "APTCODER". Nothing to change in the code; see the owner step in Phase 21. `https://www.aptcoder.com` still fails on its certificate.
 - [x] Verification: 39 files / 315 tests passed; `tsc --noEmit` clean; lint totals as before (27 + 10); `build:pages` succeeded; About checked on the built site at desktop width and 375px.
